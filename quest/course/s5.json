@@ -16,7 +16,8 @@
       ],
       "hint": "ber- 常用於表達狀態、擁有或自發動作，不接直接受詞。",
       "why": "ber- 核心功能即為不及物動詞化：main (玩) -> bermain (在玩耍)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:1": {
       "id": "u5:c:1",
@@ -33,7 +34,8 @@
       ],
       "hint": "注意：不是 berajar 喔！它是極少數 r 轉 l 的同化字。",
       "why": "ajar + ber- 產生異化作用變成 belajar，表示主動「學習」。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:2": {
       "id": "u5:c:2",
@@ -50,7 +52,8 @@
       ],
       "hint": "ber- 加名詞常表示「擁有」或「使用該工具」。",
       "why": "ber- + 名詞 = 擁有某物，例如 bermobil (有車/開車)、bersepeda (騎自行車)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:3": {
       "id": "u5:c:3",
@@ -67,7 +70,8 @@
       ],
       "hint": "bicara 是談話之意。",
       "why": "bicara + ber- -> berbicara (交談/發言)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:4": {
       "id": "u5:c:4",
@@ -84,7 +88,8 @@
       ],
       "hint": "K, T, S, P 四大易脫落清輔音口訣：T 遇 meN- 變成 men-！",
       "why": "口訣 KTSP 遇 meN- 皆同化脫落：tulis -> me + n + ulis = menulis。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:5": {
       "id": "u5:c:5",
@@ -101,7 +106,8 @@
       ],
       "hint": "B 是雙唇濁音，搭配雙唇鼻音 m，字母保留不脫落。",
       "why": "濁輔音 B 不脫落：beli -> membeli。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:6": {
       "id": "u5:c:6",
@@ -118,7 +124,8 @@
       ],
       "hint": "KTSP 規則：K 脫落，變成 meng-！",
       "why": "kirim -> me + ng + irim = mengirim。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:7": {
       "id": "u5:c:7",
@@ -135,7 +142,8 @@
       ],
       "hint": "KTSP 規則：S 遇 meN- 脫落同化為 meny-！",
       "why": "sapu -> me + ny + apu = menyapu。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:8": {
       "id": "u5:c:8",
@@ -152,7 +160,8 @@
       ],
       "hint": "berbeda 表示具備差異的狀態。",
       "why": "beda (差別) + ber- = berbeda (不同、各異)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:9": {
       "id": "u5:c:9",
@@ -169,7 +178,8 @@
       ],
       "hint": "Senang bertemu dengan Anda = 很高興遇見你。",
       "why": "temu + ber- -> bertemu (相遇、見面)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:10": {
       "id": "u5:c:10",
@@ -186,7 +196,8 @@
       ],
       "hint": "濁輔音 B, D, G 都不脫落！只有清輔音 K, T, S, P 才會脫落。",
       "why": "D 為濁音，保留不脫落：dengar -> mendengar。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:11": {
       "id": "u5:c:11",
@@ -203,7 +214,8 @@
       ],
       "hint": "所有母音 a, e, i, o, u 開頭的字根，meN- 規則一律接 meng-！",
       "why": "母音前綴規則：ambil -> mengambil, atur -> mengatur。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:12": {
       "id": "u5:c:12",
@@ -220,7 +232,8 @@
       ],
       "hint": "Dokter 是職業名詞。否定名詞必用 bukan！",
       "why": "否定金律：bukan 否定名詞/代名詞；tidak 否定動詞與形容詞。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:c:13": {
       "id": "u5:c:13",
@@ -237,7 +250,8 @@
       ],
       "hint": "Suka 是喜歡 (動詞)。否定動詞用 tidak！",
       "why": "Suka 為動詞，否定必須用 tidak suka，不能用 bukan suka。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:c:14": {
       "id": "u5:c:14",
@@ -254,7 +268,8 @@
       ],
       "hint": "Mahal 是昂貴 (形容詞)。否定形容詞用 tidak！",
       "why": "形容詞否定必用 tidak。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:c:15": {
       "id": "u5:c:15",
@@ -271,7 +286,8 @@
       ],
       "hint": "指稱責任、過錯歸屬時用 bukan。",
       "why": "bukan salah kamu 表示這不是你的責任/錯誤。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:c:16": {
       "id": "u5:c:16",
@@ -288,7 +304,8 @@
       ],
       "hint": "bisa (能夠) 是助動詞，否定必須用 tidak bisa！",
       "why": "助動詞/能力動詞否定一律使用 tidak bisa，不可用 bukan bisa。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:c:17": {
       "id": "u5:c:17",
@@ -305,7 +322,8 @@
       ],
       "hint": "uang (錢) 是名詞。否定名詞一律用 bukan！",
       "why": "名詞否定標準規則：bukan uang saya。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:c:18": {
       "id": "u5:c:18",
@@ -322,7 +340,8 @@
       ],
       "hint": "ber- 加名詞表示「擁有/具備」該狀態。",
       "why": "berkeluarga 表示具備家庭狀態、已成家立業。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:19": {
       "id": "u5:c:19",
@@ -339,7 +358,8 @@
       ],
       "hint": "ber- 構成表示從事該活動的不及物動詞。",
       "why": "belanja -> berbelanja (在購物/去採買)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:20": {
       "id": "u5:c:20",
@@ -356,7 +376,8 @@
       ],
       "hint": "KTSP 清輔音同化口訣：P 脫落變成 mem-！",
       "why": "pakai -> me + m + akai = memakai (穿著/使用)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:21": {
       "id": "u5:c:21",
@@ -373,7 +394,8 @@
       ],
       "hint": "KTSP 規則：T 脫落同化為 men-！",
       "why": "tolong -> me + n + olong = menolong (援助/幫助)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:c:22": {
       "id": "u5:c:22",
@@ -390,7 +412,8 @@
       ],
       "hint": "kopi 是具體名詞。否定名詞一律只能用 bukan！",
       "why": "不是咖啡 -> bukan kopi。否定名詞絕不可用 tidak。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:c:23": {
       "id": "u5:c:23",
@@ -407,7 +430,8 @@
       ],
       "hint": "capek 是形容詞 (累)。否定形容詞必用 tidak！",
       "why": "不累 -> tidak capek。否定形容詞必須用 tidak。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:b:0": {
       "id": "u5:b:0",
@@ -427,7 +451,8 @@
       "answer": "Mereka sedang bekerja di kantor",
       "hint": "bekerja 是 kerja 加 ber- 形成的不及物動詞。",
       "why": "ber- + kerja -> bekerja。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:b:1": {
       "id": "u5:b:1",
@@ -447,7 +472,8 @@
       "answer": "Kami berjalan kaki ke sekolah",
       "hint": "berjalan kaki = 走路",
       "why": "ber- + jalan -> berjalan (走)。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:b:2": {
       "id": "u5:b:2",
@@ -468,7 +494,8 @@
       "answer": "Ibu sedang memasak nasi di dapur",
       "hint": "masak 首字母 m，直接加 me- 成為 memasak。",
       "why": "及物動詞 memasak 接受詞 nasi。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:b:3": {
       "id": "u5:b:3",
@@ -488,7 +515,8 @@
       "answer": "Saya membantu ayah mencuci mobil",
       "hint": "cuci 首字母 c 不脫落，變 mencuci。",
       "why": "c 不脫落：cuci -> mencuci。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:b:4": {
       "id": "u5:b:4",
@@ -507,7 +535,8 @@
       "answer": "Ini bukan tas saya",
       "hint": "tas 是名詞，否定必須用 bukan！",
       "why": "bukan + 名詞否定。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:b:5": {
       "id": "u5:b:5",
@@ -527,7 +556,8 @@
       "answer": "Dia tidak mau ikut rapat",
       "hint": "mau 是助動詞想要，否定用 tidak。",
       "why": "tidak mau = 不想。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:b:6": {
       "id": "u5:b:6",
@@ -548,7 +578,8 @@
       "answer": "Kami bertemu di stasiun kereta api",
       "hint": "bertemu = 見面相遇, stasiun = 火車站",
       "why": "bertemu 常用句型。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:b:7": {
       "id": "u5:b:7",
@@ -569,7 +600,8 @@
       "answer": "Dia membaca buku cerita setiap hari",
       "hint": "membaca 是 baca 的主動及物動詞形式。",
       "why": "baca -> membaca (閱讀)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:b:8": {
       "id": "u5:b:8",
@@ -590,7 +622,8 @@
       "answer": "Ini bukan masalah besar untuk kita",
       "hint": "masalah 是名詞問題，否定用 bukan。",
       "why": "bukan masalah besar = 不是大問題。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:b:9": {
       "id": "u5:b:9",
@@ -612,7 +645,8 @@
       "answer": "Atlet itu berlatih bulu tangkis setiap hari",
       "hint": "berlatih = 練習訓練",
       "why": "latih + ber- -> berlatih (鍛鍊/練習)。",
-      "level": 3
+      "level": 3,
+      "skill": "affix"
     },
     "u5:b:10": {
       "id": "u5:b:10",
@@ -633,7 +667,8 @@
       "answer": "Kami saling menolong teman yang kesusahan",
       "hint": "menolong = 幫助 (tolong 加 meN-)",
       "why": "及物動詞 menolong 接受詞 teman。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u5:b:11": {
       "id": "u5:b:11",
@@ -655,6 +690,113 @@
       "answer": "Buku di meja itu bukan milik saya",
       "hint": "milik saya = 我的所有物 (名詞/身分歸屬否定用 bukan)",
       "why": "否定產權所有：bukan milik saya。",
+      "level": 3,
+      "skill": "skeleton"
+    },
+    "ultra:s5:l:1": {
+      "id": "ultra:s5:l:1",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Setiap pagi saya berolahraga di taman sebelum berangkat kerja.",
+      "prompt": "【S5 聽力補完 · ber- 狀態動詞】聽音辨意：講者每天早上上班前做什麼？",
+      "options": [
+        "在公園運動（berolahraga）",
+        "在辦公室開會（berdiskusi）",
+        "在市場購物（berbelanja）"
+      ],
+      "answer": "在公園運動（berolahraga）",
+      "hint": "olahraga = 運動，加上 ber- 變動詞「從事運動」；sebelum = 在……之前。",
+      "why": "補齊進階階段聽力！熟悉 ber- 動詞在自然語速中的節奏。",
+      "level": 3
+    },
+    "ultra:s5:r:1": {
+      "id": "ultra:s5:r:1",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Walaupun sudah lama bekerja di kota besar, dia tetap sering berbicara dengan keluarganya di desa setiap malam.",
+      "contextZh": "雖然已經在大城市工作很久，他每晚仍常和鄉下的家人通電話聊天。",
+      "audio": "Walaupun sudah lama bekerja di kota besar, dia tetap sering berbicara dengan keluarganya di desa setiap malam.",
+      "prompt": "【詞綴閱讀解碼】文中「bekerja」與「berbicara」兩個 ber- 動詞分別對應什麼意思？",
+      "options": [
+        "工作；交談說話",
+        "買東西；寫信",
+        "休息；睡覺"
+      ],
+      "answer": "工作；交談說話",
+      "hint": "字根 kerja（工作）→ bekerja（例外省 r）；bicara（說話）→ berbicara。",
+      "why": "在真實連貫長句裡同時運用讓步骨架 walaupun 與 ber- 動詞解碼！",
+      "level": 3
+    },
+    "ultra:s5:l:2": {
+      "id": "ultra:s5:l:2",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Saya sudah mengirim laporan dan menulis catatan penting untuk rapat besok.",
+      "prompt": "【S5 聽力補完 · meN- 鼻音同化】講者已經完成哪兩件事？",
+      "options": [
+        "寄出報告（mengirim）並寫下重點筆記（menulis）",
+        "刪除報告並取消會議",
+        "買了咖啡並叫了摩托車"
+      ],
+      "answer": "寄出報告（mengirim）並寫下重點筆記（menulis）",
+      "hint": "kirim → mengirim（K 脫落）；tulis → menulis（T 脫落）。",
+      "why": "聽力直接辨識鼻音同化後的動詞原型，是進階聽懂職場與新聞的關鍵！",
+      "level": 3
+    },
+    "ultra:s5:o:1": {
+      "id": "ultra:s5:o:1",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Saya menulis ...",
+      "audio": "Saya menulis surat.",
+      "prompt": "【主動輸出 · KTSP 同化】請用正確的 meN- 變化輸入或說出：「我寫信。」（字根 tulis, 信 = surat）",
+      "answer": "Saya menulis surat.",
+      "alternatives": [
+        "Saya menulis surat",
+        "Aku menulis surat",
+        "Saya sedang menulis surat"
+      ],
+      "hint": "T 遇 meN- 脫落同化：meN- + tulis = menulis（不是 mentulis！）。",
+      "why": "親手輸出一次 menulis，永久根治 mentulis 錯誤！",
+      "level": 3
+    },
+    "ultra:s5:l:3": {
+      "id": "ultra:s5:l:3",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Ini bukan kopi saya, karena saya tidak minum kopi manis.",
+      "prompt": "【S5 聽力補完 · bukan vs tidak】聽懂這兩句的邏輯：為什麼這不是他的咖啡？",
+      "options": [
+        "因為他不喝甜咖啡（tidak minum kopi manis）",
+        "因為他還沒付錢",
+        "因為咖啡已經冷掉了"
+      ],
+      "answer": "因為他不喝甜咖啡（tidak minum kopi manis）",
+      "hint": "bukan kopi（否定名詞），tidak minum（否定動詞），karena（因為）。",
+      "why": "一口氣把 bukan、tidak 與 karena 的真實聽覺反射鎖死！",
+      "level": 3
+    },
+    "ultra:s5:o:2": {
+      "id": "ultra:s5:o:2",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Dia bukan ...",
+      "audio": "Dia bukan dokter.",
+      "prompt": "【主動輸出 · 否定反射】不看選項直接說出或輸入：「他不是醫生。」",
+      "answer": "Dia bukan dokter.",
+      "alternatives": [
+        "Dia bukan dokter",
+        "Dia bukan seorang dokter",
+        "Beliau bukan dokter"
+      ],
+      "hint": "dokter 是名詞身分，必須用 bukan，禁用 tidak！",
+      "why": "口訣：否定名詞找 bukan，動詞形容交給 tidak！",
       "level": 3
     }
   },
@@ -662,7 +804,7 @@
     "u5-1": {
       "guide": {
         "title": "前綴 ber- 的狀態動詞魔法",
-        "content": "ber- 表示處於某種狀態、從事某動作或「擁有某物」。例如：bermain (玩耍)、belajar (學習)、bekerja (工作)、bermobil (開著車)。"
+        "content": "ber- 表示處於某種狀態、從事某動作或「擁有某物」。例如：bermain (玩耍)、belajar (學習)、bekerja (工作)、bermobil (開著車)。\n\n【超速學習秘訣】同時鍛鍊「聽覺辨識 meN-/ber-」與「閱讀秒剝字根」，別只做靜默選擇題！"
       },
       "nodes": {
         "u5-1:word": [
@@ -680,6 +822,7 @@
           "u5:b:9"
         ],
         "u5-1:listen": [
+          "ultra:s5:l:1",
           "u5:c:0",
           "u5:c:1",
           "u5:c:2",
@@ -700,6 +843,8 @@
           "u5:b:9"
         ],
         "u5-1:drill": [
+          "ultra:s5:r:1",
+          "ultra:s5:l:1",
           "u5:c:0",
           "u5:c:1",
           "u5:c:2",
@@ -714,6 +859,8 @@
           "u5:b:9"
         ],
         "u5-1:boss": [
+          "ultra:s5:r:1",
+          "ultra:s5:l:1",
           "u5:c:0",
           "u5:c:1",
           "u5:c:2",
@@ -732,7 +879,7 @@
     "u5-2": {
       "guide": {
         "title": "及物動詞 meN- 六大鼻音同化",
-        "content": "meN- 是接直接受詞的主動及物標誌。注意 KTSP 四字根首音脫落同化：K->meng-, T->men-, S->meny-, P->mem-。例如 tulis -> menulis, sapu -> menyapu。"
+        "content": "meN- 是接直接受詞的主動及物標誌。注意 KTSP 四字根首音脫落同化：K->meng-, T->men-, S->meny-, P->mem-。例如 tulis -> menulis, sapu -> menyapu。\n\n【超速學習秘訣】同時鍛鍊「聽覺辨識 meN-/ber-」與「閱讀秒剝字根」，別只做靜默選擇題！"
       },
       "nodes": {
         "u5-2:word": [
@@ -750,6 +897,7 @@
           "u5:b:10"
         ],
         "u5-2:listen": [
+          "ultra:s5:l:2",
           "u5:c:4",
           "u5:c:5",
           "u5:c:6",
@@ -764,12 +912,15 @@
           "u5:b:10"
         ],
         "u5-2:build": [
+          "ultra:s5:o:1",
           "u5:b:2",
           "u5:b:3",
           "u5:b:7",
           "u5:b:10"
         ],
         "u5-2:drill": [
+          "ultra:s5:o:1",
+          "ultra:s5:l:2",
           "u5:c:4",
           "u5:c:5",
           "u5:c:6",
@@ -784,6 +935,8 @@
           "u5:b:10"
         ],
         "u5-2:boss": [
+          "ultra:s5:o:1",
+          "ultra:s5:l:2",
           "u5:c:4",
           "u5:c:5",
           "u5:c:6",
@@ -802,7 +955,7 @@
     "u5-3": {
       "guide": {
         "title": "否定雙雄：tidak 與 bukan 終極分辨",
-        "content": "記住終極鐵律：bukan 只能否定「名詞」與「身分」（如 Bukan dokter, Bukan saya）；tidak 否定「動詞」與「形容詞」（如 Tidak suka, Tidak mahal）。"
+        "content": "記住終極鐵律：bukan 只能否定「名詞」與「身分」（如 Bukan dokter, Bukan saya）；tidak 否定「動詞」與「形容詞」（如 Tidak suka, Tidak mahal）。\n\n【超速學習秘訣】同時鍛鍊「聽覺辨識 meN-/ber-」與「閱讀秒剝字根」，別只做靜默選擇題！"
       },
       "nodes": {
         "u5-3:word": [
@@ -820,6 +973,7 @@
           "u5:b:11"
         ],
         "u5-3:listen": [
+          "ultra:s5:l:3",
           "u5:c:12",
           "u5:c:13",
           "u5:c:14",
@@ -834,12 +988,15 @@
           "u5:b:11"
         ],
         "u5-3:build": [
+          "ultra:s5:o:2",
           "u5:b:4",
           "u5:b:5",
           "u5:b:8",
           "u5:b:11"
         ],
         "u5-3:drill": [
+          "ultra:s5:o:2",
+          "ultra:s5:l:3",
           "u5:c:12",
           "u5:c:13",
           "u5:c:14",
@@ -854,6 +1011,8 @@
           "u5:b:11"
         ],
         "u5-3:boss": [
+          "ultra:s5:o:2",
+          "ultra:s5:l:3",
           "u5:c:12",
           "u5:c:13",
           "u5:c:14",

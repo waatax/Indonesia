@@ -43,8 +43,8 @@ vm.runInNewContext(source.replace('  const escape =', '  globalThis.records = pa
 const pages = context.records;
 const expected = [...html.matchAll(/<section id="([\w-]+)-view" class="view/g)].map(m => m[1]);
 assert.deepEqual([...pages.map(p=>p[0])].sort(), expected.sort());
-console.log('1 PASS: all 17 existing views have curriculum knowledge coverage.');
-assert.equal(new Set(pages.map(p=>p[0])).size, 17);
+console.log(`1 PASS: all ${expected.length} existing and Ultralearning views have curriculum knowledge coverage.`);
+assert.equal(new Set(pages.map(p=>p[0])).size, 21);
 for (const page of pages) {
   assert.ok(page[4].length > 15);
   assert.ok(page[5].length >= 3);
@@ -58,10 +58,10 @@ assert.ok(!html.includes('動詞原形永遠不變'));
 assert.ok(!html.includes('嚴格對標國際權威 BIPA 標準與真實語料庫'));
 console.log('3 PASS: original source corrections and level-claim clarification.');
 mount();
-assert.equal(mounted.length,17);
-assert.equal(mounted.flatMap(p=>p.figures).length,4);
+assert.equal(mounted.length,21);
+assert.equal(mounted.flatMap(p=>p.figures).length,6);
 mounted.forEach(p=>assert.ok(p.innerHTML.includes('<caption>')));
-console.log('4 PASS: 17 comparison tables, 17 learning flows and 4 accessible SVG diagrams mounted.');
+console.log('4 PASS: 21 comparison tables, 21 learning flows and 6 accessible SVG diagrams mounted.');
 for (const panel of mounted) {
   panel.buttons[1].click(); assert.ok(panel.feedback.textContent.startsWith('↻'));
   panel.buttons[0].click(); assert.ok(panel.feedback.textContent.startsWith('✓'));
@@ -78,5 +78,5 @@ assert.ok(html.includes('src="knowledge.js"') && html.includes('href="knowledge.
 console.log('6 PASS: mobile zoom, theme token, keyboard focus, live feedback and asset integration.');
 assert.equal(data.situational_modules.length,30);
 assert.equal(data.grammar_modules.length,16);
-for (const file of ['app.js','knowledge.js','scripts/refine_curriculum.cjs']) new vm.Script(read(file));
-console.log(`7 PASS: syntax and original dataset preserved; ${pages.reduce((sum,p)=>sum+p[5].length,0)} authored knowledge points. Visual browser QA remains unverified.`);
+for (const file of ['app.js','knowledge.js','ultra-engine.js','game-juice.js','scripts/refine_curriculum.cjs']) new vm.Script(read(file));
+console.log(`7 PASS: syntax and original dataset preserved; ${pages.reduce((sum,p)=>sum+p[5].length,0)} authored knowledge points across 21 views.`);

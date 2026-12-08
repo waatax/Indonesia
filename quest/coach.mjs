@@ -12,7 +12,10 @@ export function answerText(it) {
   if (it.type === 'listen') {
     return `${it.answer}${it.audio && it.audio !== it.answer ? ` (原文: ${it.audio})` : ''}`;
   }
-  if (it.type === 'input') {
+  if (it.type === 'input' || it.type === 'recall') {
+    return String(it.answer ?? '');
+  }
+  if (it.type === 'read') {
     return String(it.answer ?? '');
   }
   return String(it.answer ?? '');
@@ -126,12 +129,24 @@ export function correctionTip(it, value) {
     specificDiagnosis = '🔍 盲點診斷：印尼俗諺 (Peribahasa) 重在象徵寓意：觀察自然萬物比喻做人道理。請對照字面隱喻與深層哲理！';
   }
 
+  // 10. Aspect belum vs tidak & D-M word order traps (Chinese direct translation interference)
+  if (!specificDiagnosis && (ansStr.includes('belum') || it.why?.includes('belum'))) {
+    specificDiagnosis = '🔍 盲點診斷：表達「還沒做但未來可能發生」時，印尼語必用 belum（例如 Saya belum makan），不要套用中文直譯 tidak！';
+  }
+  if (!specificDiagnosis && (it.why?.includes('D-M') || it.hint?.includes('D-M') || it.why?.includes('後置'))) {
+    specificDiagnosis = '🔍 盲點診斷：小心華語詞序干擾！印尼語採 D-M 修飾後置（中心名詞在前，形容詞與 ini/itu 在後），例如 kopi panas（熱咖啡）、baju putih（白衣服）、ide ini（這個點子）。';
+  }
+
   // Base coach tip by question type
   let baseTip = '';
   if (it.type === 'match') {
     baseTip = '先將每個印尼單字與中文念過一次，找出有把握的字詞配對。答錯的字卡會再次練習！';
   } else if (it.type === 'build') {
     baseTip = '注意印尼語修飾詞後置 (D-M 法則) 與 SVO 主謂賓順序，對照上方正確詞序後朗讀一次。本題已重新排入隊列末尾！';
+  } else if (it.type === 'recall') {
+    baseTip = `對比你的主動輸出「${String(value ?? '')}」與道地正解！請點擊「🙈 蓋掉答案閉書重說」憑記憶大聲重說一遍，完成三步防錯閉環！本題已排入隊列末尾！`;
+  } else if (it.type === 'read') {
+    baseTip = '閱讀時先鎖定高頻骨架詞（tapi / karena / kalau / belum / sudah）與詞綴字根，不要急著逐字翻譯！本題已重新排入隊列末尾。';
   } else if (it.type === 'input') {
     baseTip = `比對你的拼寫「${String(value ?? '')}」與正解，留意字母拼讀、前綴鼻音同化與字尾截斷。本題已重新排入隊列末尾，過關前會再次出現讓你征服！`;
   } else if (it.type === 'listen') {

@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-29.indo.v2",
+  "version": "2026-12-08.indo.v3-ultra",
   "language": "id",
   "targetLangName": "Bahasa Indonesia",
   "sections": [
@@ -1176,6 +1176,27 @@
       "icon": "💼",
       "level": "B1",
       "section": "s7"
+    },
+    {
+      "id": "story-06",
+      "title": "平行閱讀實戰：雅加達混亂的早晨",
+      "icon": "🚌",
+      "level": "A1–A2 · 平行閱讀",
+      "section": "s2"
+    },
+    {
+      "id": "story-07",
+      "title": "新聞 3+ 高頻速讀：雅加達 MRT 數位升級",
+      "icon": "📰",
+      "level": "A2–B1 · 新聞閱讀",
+      "section": "s5"
+    },
+    {
+      "id": "story-08",
+      "title": "旅遊突發溝通修復：搭錯往萬隆的火車",
+      "icon": "🚆",
+      "level": "A2 · 聽說讀整合",
+      "section": "s3"
     }
   ]
 }

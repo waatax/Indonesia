@@ -365,6 +365,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         saveStats();
         if (navigator.vibrate) navigator.vibrate([20, 30, 20]);
     }
+    window.indoAudioEngine = audioEngine;
+    window.indoAddPoints = addPoints;
 
     // ==========================================================================
     // 2. Fetch Data & Initialize All Modules
@@ -474,6 +476,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         moreDrawerModal?.addEventListener('click', (e) => {
             if (e.target === moreDrawerModal) moreDrawerModal.classList.remove('active');
         });
+
+        // Support deep-link URL hashes (e.g. #skeleton-view, #reading-view, #output-drill-view, #ultralearning-view)
+        function applyHashView() {
+            const hashId = (window.location.hash || '').replace(/^#/, '').trim();
+            if (hashId && document.getElementById(hashId)?.classList.contains('view')) {
+                switchView(hashId);
+            }
+        }
+        window.addEventListener('hashchange', applyHashView);
+        applyHashView();
     }
 
     // ==========================================================================
@@ -496,7 +508,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
         startBtn?.addEventListener('click', () => {
             modal?.classList.remove('active');
-            window.indoSwitchView('alphabet-view');
+            window.indoSwitchView('skeleton-view');
             addPoints(10);
         });
     }

@@ -16,7 +16,8 @@
       ],
       "hint": "字面意思：有糖的地方就有螞蟻。",
       "why": "Ada gula ada semut.（有糖的地方就有螞蟻。）：比喻繁華發達之地或有利可圖之處，四方之人都會趨之若鶩。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:0": {
       "id": "u8:b:0",
@@ -35,7 +36,8 @@
       "answer": "Ada gula ada semut",
       "hint": "Gula 是糖，Semut 是螞蟻。",
       "why": "比喻繁華發達之地或有利可圖之處，四方之人都會趨之若鶩。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:1": {
       "id": "u8:c:1",
@@ -52,7 +54,8 @@
       ],
       "hint": "字面意思：划竹筏到上游，游水到岸邊。",
       "why": "Berakit-rakit ke hulu, berenang-renang ke tepian.（划竹筏到上游，游水到岸邊。）：印尼家喻戶曉勉勵學子與奮鬥者的名言，相當於「苦盡甘來」。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:1": {
       "id": "u8:b:1",
@@ -73,7 +76,8 @@
       "answer": "Berakit-rakit ke hulu berenang-renang ke tepian",
       "hint": "經典後半句：Bersakit-sakit dahulu, bersenang-senang kemudian.",
       "why": "印尼家喻戶曉勉勵學子與奮鬥者的名言，相當於「苦盡甘來」。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:2": {
       "id": "u8:c:2",
@@ -90,7 +94,8 @@
       ],
       "hint": "字面意思：榫頭比柱子還要粗大。",
       "why": "Besar pasak daripada tiang.（榫頭比柱子還要粗大。）：勸誡人們理財要量入為出，切勿過度揮霍。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:2": {
       "id": "u8:b:2",
@@ -109,7 +114,8 @@
       "answer": "Besar pasak daripada tiang",
       "hint": "pasak 是木樁榫釘，tiang 是房屋樑柱。",
       "why": "勸誡人們理財要量入為出，切勿過度揮霍。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:3": {
       "id": "u8:c:3",
@@ -126,7 +132,8 @@
       ],
       "hint": "字面意思：一邊潛水一邊喝水。",
       "why": "Sambil menyelam minum air.（一邊潛水一邊喝水。）：比喻在做一件事的同時，順便把另一件有利的事也完成了。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:3": {
       "id": "u8:b:3",
@@ -145,7 +152,8 @@
       "answer": "Sambil menyelam minum air",
       "hint": "Menyelam 是潛水，minum air 是喝水。",
       "why": "比喻在做一件事的同時，順便把另一件有利的事也完成了。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:4": {
       "id": "u8:c:4",
@@ -162,7 +170,8 @@
       ],
       "hint": "字面意思：平靜的水流往往最深沉、能把人沖走。",
       "why": "Air tenang menghanyutkan.（平靜的水流往往最深沉、能把人沖走。）：警惕不要因外表平靜少言而輕視他人深厚的實力。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:4": {
       "id": "u8:b:4",
@@ -180,7 +189,8 @@
       "answer": "Air tenang menghanyutkan",
       "hint": "Tenang = 平靜，Menghanyutkan = 沖走。",
       "why": "警惕不要因外表平靜少言而輕視他人深厚的實力。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:5": {
       "id": "u8:c:5",
@@ -197,7 +207,8 @@
       ],
       "hint": "字面意思：宛如椰子殼下遮蔽的青蛙。",
       "why": "Bagai katak dalam tempurung.（宛如椰子殼下遮蔽的青蛙。）：形容目光短淺不知天高地厚。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:5": {
       "id": "u8:b:5",
@@ -216,7 +227,8 @@
       "answer": "Bagai katak dalam tempurung",
       "hint": "tempurung 是堅硬的半邊椰子殼。",
       "why": "形容目光短淺不知天高地厚。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:6": {
       "id": "u8:c:6",
@@ -233,7 +245,8 @@
       ],
       "hint": "字面意思：不同田地有不同蚱蜢，不同水潭有不同魚類。",
       "why": "Lain ladang lain belalang, lain lubuk lain ikannya.（不同田地有不同蚱蜢，不同水潭有不同魚類。）：印尼萬島之國各族群文化相異，此句是尊重多元文化的至理名言。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:7": {
       "id": "u8:c:7",
@@ -250,7 +263,8 @@
       ],
       "hint": "字面意思：重物一同扛肩上，輕物一同提手裡。",
       "why": "Berat sama dipikul, ringan sama dijinjing.（重物一同扛肩上，輕物一同提手裡。）：體現印尼深層核心價值觀 Gotong Royong (互助共榮)。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:7": {
       "id": "u8:b:7",
@@ -271,7 +285,8 @@
       "answer": "Berat sama dipikul ringan sama dijinjing",
       "hint": "Pikul = 肩扛, Jinjing = 手提。",
       "why": "體現印尼深層核心價值觀 Gotong Royong (互助共榮)。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:8": {
       "id": "u8:c:8",
@@ -288,7 +303,8 @@
       ],
       "hint": "字面意思：水面漣漪喧鬧，表示水深不深。",
       "why": "Air beriak tanda tak dalam.（水面漣漪喧鬧，表示水深不深。）：告誡人要謙遜沉穩，話多誇大者往往缺乏真才實學。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:8": {
       "id": "u8:b:8",
@@ -308,7 +324,8 @@
       "answer": "Air beriak tanda tak dalam",
       "hint": "Beriak 是表面起波浪漣漪，Tak dalam 是不深。",
       "why": "告誡人要謙遜沉穩，話多誇大者往往缺乏真才實學。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:9": {
       "id": "u8:c:9",
@@ -325,7 +342,8 @@
       ],
       "hint": "字面意思：空水桶敲起來聲音最響亮。",
       "why": "Tong kosong nyaring bunyinya.（空水桶敲起來聲音最響亮。）：印尼最家喻戶曉諷刺吹噓之人的經典成語。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:9": {
       "id": "u8:b:9",
@@ -344,7 +362,8 @@
       "answer": "Tong kosong nyaring bunyinya",
       "hint": "Tong = 鐵桶木桶, Kosong = 空的, Nyaring = 響亮清脆。",
       "why": "印尼最家喻戶曉諷刺吹噓之人的經典成語。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:10": {
       "id": "u8:c:10",
@@ -361,7 +380,8 @@
       ],
       "hint": "字面意思：有濃煙必有烈火。",
       "why": "Ada asap ada api.（有濃煙必有烈火。）：傳言謠言或某事發生，背後必定有其真實的根源。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:10": {
       "id": "u8:b:10",
@@ -380,7 +400,8 @@
       "answer": "Ada asap ada api",
       "hint": "Asap 是煙霧，Api 是火。",
       "why": "傳言謠言或某事發生，背後必定有其真實的根源。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:11": {
       "id": "u8:c:11",
@@ -397,7 +418,8 @@
       ],
       "hint": "字面意思：眼皮前的大象看不見。",
       "why": "Gajah di pelupuk mata tidak tampak.（眼皮前的大象看不見。）：深刻揭示人性盲點的印尼國寶級警世格言。",
-      "level": 4
+      "level": 4,
+      "skill": "skeleton"
     },
     "u8:b:11": {
       "id": "u8:b:11",
@@ -418,7 +440,8 @@
       "answer": "Gajah di pelupuk mata tidak tampak",
       "hint": "Gajah = 大象, Pelupuk mata = 眼皮眼睫。",
       "why": "深刻揭示人性盲點的印尼國寶級警世格言。",
-      "level": 4
+      "level": 4,
+      "skill": "skeleton"
     },
     "u8:c:12": {
       "id": "u8:c:12",
@@ -435,7 +458,8 @@
       ],
       "hint": "字面意思：腳踩在哪一方土地，頭頂就當敬重哪一片青天。",
       "why": "Di mana bumi dipijak di situ langit dijunjung.（腳踩在哪一方土地，頭頂就當敬重哪一片青天。）：印尼跨族群跨島嶼交往最重要的最高指導原則。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:13": {
       "id": "u8:c:13",
@@ -452,7 +476,8 @@
       ],
       "hint": "字面意思：縱有千般相異，本質合為一體。",
       "why": "Bhinneka Tunggal Ika.（縱有千般相異，本質合為一體。）：印尼最核心的文化國家精神：多元一體，包容並蓄。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:13": {
       "id": "u8:b:13",
@@ -470,7 +495,8 @@
       "answer": "Bhinneka Tunggal Ika",
       "hint": "源自爪哇古語，凝聚全印尼上千族群的和諧之魂。",
       "why": "印尼最核心的文化國家精神：多元一體，包容並蓄。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:14": {
       "id": "u8:c:14",
@@ -487,7 +513,8 @@
       ],
       "hint": "字面意思：平靜的水流，切勿以為沒有鱷魚潛伏。",
       "why": "Air yang tenang jangan disangka tiada buaya.（平靜的水流，切勿以為沒有鱷魚潛伏。）：印尼海島沼澤地理所孕育的經典安全警世哲學。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:15": {
       "id": "u8:c:15",
@@ -504,7 +531,8 @@
       ],
       "hint": "字面意思：好心贈與純潔牛奶，卻被以有毒的草汁回報。",
       "why": "Air susu dibalas dengan air tuba.（好心贈與純潔牛奶，卻被以有毒的草汁回報。）：勸誡世人警惕人心險惡，形容忘恩負義之徒。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:b:15": {
       "id": "u8:b:15",
@@ -525,7 +553,8 @@
       "answer": "Air susu dibalas dengan air tuba",
       "hint": "Tuba 是印尼傳統用來毒魚的有毒植物汁液。",
       "why": "勸誡世人警惕人心險惡，形容忘恩負義之徒。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:c:16": {
       "id": "u8:c:16",
@@ -542,7 +571,8 @@
       ],
       "hint": "字面意思：水因竹管而聚流，意志因共同協商而達成一致。",
       "why": "Bulat air oleh pembuluh, bulat kata oleh mufakat.（水因竹管而聚流，意志因共同協商而達成一致。）：印尼村社民主協商 Musyawarah 的憲政哲學基石。",
-      "level": 4
+      "level": 4,
+      "skill": "reading"
     },
     "u8:match:1": {
       "id": "u8:match:1",
@@ -571,6 +601,95 @@
       "answer": "matched",
       "hint": "Semut 是螞蟻，Menyelam 是潛水。",
       "why": "文化哲理深沉圓滿！",
+      "level": 4,
+      "skill": "reading"
+    },
+    "ultra:s8:l:1": {
+      "id": "ultra:s8:l:1",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Seperti ilmu padi, kian berisi kian merunduk.",
+      "prompt": "【S8 文化聽辨】這句印尼國寶級格言用「飽滿低垂的稻穗」比喻哪種品格？",
+      "options": [
+        "越有學識與成就，為人越謙虛低調",
+        "賺越多錢就越要大方請客",
+        "做事應該越快越好不要猶豫"
+      ],
+      "answer": "越有學識與成就，為人越謙虛低調",
+      "hint": "ilmu padi = 稻穗哲學；berisi = 飽滿；merunduk = 低頭彎腰。",
+      "why": "無論在演講、新聞還是社群迷因（Tetap Ilmu Padi 🌾）都極常聽到！",
+      "level": 4
+    },
+    "ultra:s8:r:1": {
+      "id": "ultra:s8:r:1",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Dalam belajar bahasa baru, hasilnya tidak muncul dalam satu malam. Seperti pepatah, sedikit demi sedikit lama-lama menjadi bukit.",
+      "contextZh": "學習新語言的成果不會一夜出現。正如俗諺所說，一點一滴累積，久而久之便成為山丘（積沙成塔）。",
+      "audio": "Dalam belajar bahasa baru, hasilnya tidak muncul dalam satu malam. Sedikit demi sedikit lama-lama menjadi bukit.",
+      "prompt": "【高階短文閱讀】文中引用的諺語「sedikit demi sedikit lama-lama menjadi bukit」想傳達什麼？",
+      "options": [
+        "每天一點一滴持續累積，終將成大山（積少成多）",
+        "爬山比學語言還困難",
+        "必須一口氣背完一萬個字才有用"
+      ],
+      "answer": "每天一點一滴持續累積，終將成大山（積少成多）",
+      "hint": "sedikit = 一點點，lama-lama = 久而久之，bukit = 山丘。",
+      "why": "與 Ultralearning「間隔重複＋長期低成本維護」理念完美呼應！",
+      "level": 4
+    },
+    "ultra:s8:l:2": {
+      "id": "ultra:s8:l:2",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Sambil menyelam minum air, belajar sambil mendengarkan cerita jauh lebih efisien.",
+      "prompt": "【S8 聽力補完 · 俗諺實戰應用】聽講者如何運用俗諺，他的核心建議是？",
+      "options": [
+        "一舉兩得：一邊聽故事一邊學語言效率高得多",
+        "不要一邊潛水一邊講話很危險",
+        "學語言時絕對不能喝水"
+      ],
+      "answer": "一舉兩得：一邊聽故事一邊學語言效率高得多",
+      "hint": "Sambil menyelam minum air = 一舉兩得；efisien = 有效率。",
+      "why": "聽懂母語者在現代演講與文章裡活用成語的語氣與上下文！",
+      "level": 4
+    },
+    "ultra:s8:l:3": {
+      "id": "ultra:s8:l:3",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Di Indonesia kita menjunjung semangat gotong royong: berat sama dipikul, ringan sama dijinjing.",
+      "prompt": "【S8 文化聽辨】講者提到的「Gotong Royong」精神代表什麼？",
+      "options": [
+        "守望相助、同甘共苦的互助共榮文化",
+        "個人主義與激烈競爭",
+        "準時下班絕不加班的規定"
+      ],
+      "answer": "守望相助、同甘共苦的互助共榮文化",
+      "hint": "berat sama dipikul（重物同扛），ringan sama dijinjing（輕物同提）。",
+      "why": "理解 Gotong Royong，就讀懂了印尼人際互動與職場協作的核心價值！",
+      "level": 4
+    },
+    "ultra:s8:o:1": {
+      "id": "ultra:s8:o:1",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Sedikit demi sedikit ...",
+      "audio": "Sedikit demi sedikit lama-lama menjadi bukit.",
+      "prompt": "【C1–C2 主動輸出】請憑記憶輸入或說出印尼最經典的「積少成多」前半句或全句：",
+      "answer": "Sedikit demi sedikit lama-lama menjadi bukit.",
+      "alternatives": [
+        "Sedikit demi sedikit lama-lama menjadi bukit",
+        "Sedikit demi sedikit, lama-lama menjadi bukit.",
+        "Sedikit demi sedikit"
+      ],
+      "hint": "一點又一點 = Sedikit demi sedikit，久了變山丘 = lama-lama menjadi bukit。",
+      "why": "把這句變成你自己的座右銘，跟印尼朋友聊學習時說出來會驚豔全場！",
       "level": 4
     }
   },
@@ -578,7 +697,7 @@
     "u8-1": {
       "guide": {
         "title": "印尼處世哲學與成語俗諺",
-        "content": "印尼俗諺 (Peribahasa) 深具南洋海島人際和諧與處世智慧。例如「Ada gula ada semut」(有糖有蟻) 與「Berakit-rakit」(苦盡甘來)。"
+        "content": "印尼俗諺 (Peribahasa) 深具南洋海島人際和諧與處世智慧。例如「Ada gula ada semut」(有糖有蟻) 與「Berakit-rakit」(苦盡甘來)。\n\n【超速學習秘訣】把文化俗諺當成完整「高階語塊」與閱讀畫面記憶，並套入費曼白話自我解釋！"
       },
       "nodes": {
         "u8-1:word": [
@@ -596,6 +715,7 @@
           "u8:match:1"
         ],
         "u8-1:listen": [
+          "ultra:s8:l:1",
           "u8:c:0",
           "u8:b:0",
           "u8:c:1",
@@ -617,6 +737,8 @@
           "u8:b:9"
         ],
         "u8-1:drill": [
+          "ultra:s8:r:1",
+          "ultra:s8:l:1",
           "u8:c:0",
           "u8:b:0",
           "u8:c:1",
@@ -631,6 +753,8 @@
           "u8:match:1"
         ],
         "u8-1:boss": [
+          "ultra:s8:r:1",
+          "ultra:s8:l:1",
           "u8:c:0",
           "u8:b:0",
           "u8:c:1",
@@ -649,7 +773,7 @@
     "u8-2": {
       "guide": {
         "title": "自然萬物與河流的智慧",
-        "content": "從水流觀察人性的諺語：Air tenang menghanyutkan (靜水流深，大智若愚)；Sambil menyelam minum air (一舉兩得)；Bagai katak dalam tempurung (井底之蛙)。"
+        "content": "從水流觀察人性的諺語：Air tenang menghanyutkan (靜水流深，大智若愚)；Sambil menyelam minum air (一舉兩得)；Bagai katak dalam tempurung (井底之蛙)。\n\n【超速學習秘訣】把文化俗諺當成完整「高階語塊」與閱讀畫面記憶，並套入費曼白話自我解釋！"
       },
       "nodes": {
         "u8-2:word": [
@@ -668,6 +792,7 @@
           "u8:match:1"
         ],
         "u8-2:listen": [
+          "ultra:s8:l:2",
           "u8:c:3",
           "u8:b:3",
           "u8:c:4",
@@ -691,6 +816,7 @@
           "u8:b:15"
         ],
         "u8-2:drill": [
+          "ultra:s8:l:2",
           "u8:c:3",
           "u8:b:3",
           "u8:c:4",
@@ -706,6 +832,7 @@
           "u8:match:1"
         ],
         "u8-2:boss": [
+          "ultra:s8:l:2",
           "u8:c:3",
           "u8:b:3",
           "u8:c:4",
@@ -725,7 +852,7 @@
     "u8-3": {
       "guide": {
         "title": "雙城記與文化核心價值",
-        "content": "從語言看民族精神：Lain ladang lain belalang (入境隨俗，尊重各族群多元文化)；Berat sama dipikul (Gotong Royong 互助共榮)。"
+        "content": "從語言看民族精神：Lain ladang lain belalang (入境隨俗，尊重各族群多元文化)；Berat sama dipikul (Gotong Royong 互助共榮)。\n\n【超速學習秘訣】把文化俗諺當成完整「高階語塊」與閱讀畫面記憶，並套入費曼白話自我解釋！"
       },
       "nodes": {
         "u8-3:word": [
@@ -739,6 +866,7 @@
           "u8:match:1"
         ],
         "u8-3:listen": [
+          "ultra:s8:l:3",
           "u8:c:6",
           "u8:c:7",
           "u8:b:7",
@@ -749,6 +877,7 @@
           "u8:match:1"
         ],
         "u8-3:build": [
+          "ultra:s8:o:1",
           "u8:c:6",
           "u8:c:7",
           "u8:b:7",
@@ -759,6 +888,8 @@
           "u8:match:1"
         ],
         "u8-3:drill": [
+          "ultra:s8:o:1",
+          "ultra:s8:l:3",
           "u8:c:6",
           "u8:c:7",
           "u8:b:7",
@@ -769,6 +900,8 @@
           "u8:match:1"
         ],
         "u8-3:boss": [
+          "ultra:s8:o:1",
+          "ultra:s8:l:3",
           "u8:c:6",
           "u8:c:7",
           "u8:b:7",

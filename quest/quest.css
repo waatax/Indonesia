@@ -1511,3 +1511,137 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 30px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* ==========================================================================
+   Ultralearning 3.0 Upgrades: Parallel Reading, Active Voice Recall,
+   Closed-Book Re-Speak Shield & Direct-Then-Drill Bottleneck Grid
+   ========================================================================== */
+.quest-reading-card {
+  width: 100%;
+  background: var(--soft);
+  border: 2px solid var(--sky);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.quest-reading-card.anti-dict {
+  border-color: var(--orange);
+}
+
+.quest-reading-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  margin-bottom: 8px;
+}
+
+.quest-mini-pill {
+  border: 1.5px solid var(--line-d);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.quest-mini-pill:hover {
+  border-color: var(--sky);
+  color: var(--sky-d);
+}
+
+.quest-reading-passage {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.quest-reading-zh {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-d);
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.quest-starter-pill {
+  background: var(--violet-l);
+  color: var(--ink);
+  border: 1.5px solid var(--violet);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.quest-voice-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.audio-btn.recording {
+  background: var(--red);
+  border-color: var(--red-d);
+  color: #fff;
+}
+
+.quest-mic-hint {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.closed-book-box {
+  background: var(--violet-l);
+  border: 2px dashed var(--violet);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 6px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.drill-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+}
+
+.drill-skill-card {
+  text-align: left;
+  background: var(--soft);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.drill-skill-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .drill-skill-grid {
+    grid-template-columns: 1fr;
+  }
+}

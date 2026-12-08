@@ -16,7 +16,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "satu 就是數字 1 (一)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:0": {
       "id": "u2-1:l:0",
@@ -33,7 +34,8 @@
       ],
       "hint": "代表中文的 1 (一)",
       "why": "聽音辨數：satu = 1 (一)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:1": {
       "id": "u2-1:c:1",
@@ -50,7 +52,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "dua 就是數字 2 (二)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:1": {
       "id": "u2-1:l:1",
@@ -67,7 +70,8 @@
       ],
       "hint": "代表中文的 2 (二)",
       "why": "聽音辨數：dua = 2 (二)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:2": {
       "id": "u2-1:c:2",
@@ -84,7 +88,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "tiga 就是數字 3 (三)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:2": {
       "id": "u2-1:l:2",
@@ -101,7 +106,8 @@
       ],
       "hint": "代表中文的 3 (三)",
       "why": "聽音辨數：tiga = 3 (三)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:3": {
       "id": "u2-1:c:3",
@@ -118,7 +124,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "empat 就是數字 4 (四)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:3": {
       "id": "u2-1:l:3",
@@ -135,7 +142,8 @@
       ],
       "hint": "代表中文的 4 (四)",
       "why": "聽音辨數：empat = 4 (四)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:4": {
       "id": "u2-1:c:4",
@@ -152,7 +160,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "lima 就是數字 5 (五)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:4": {
       "id": "u2-1:l:4",
@@ -169,7 +178,8 @@
       ],
       "hint": "代表中文的 5 (五)",
       "why": "聽音辨數：lima = 5 (五)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:5": {
       "id": "u2-1:c:5",
@@ -186,7 +196,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "enam 就是數字 6 (六)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:5": {
       "id": "u2-1:l:5",
@@ -203,7 +214,8 @@
       ],
       "hint": "代表中文的 6 (六)",
       "why": "聽音辨數：enam = 6 (六)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:6": {
       "id": "u2-1:c:6",
@@ -220,7 +232,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "tujuh 就是數字 7 (七)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:6": {
       "id": "u2-1:l:6",
@@ -237,7 +250,8 @@
       ],
       "hint": "代表中文的 7 (七)",
       "why": "聽音辨數：tujuh = 7 (七)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:7": {
       "id": "u2-1:c:7",
@@ -254,7 +268,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "delapan 就是數字 8 (八)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:7": {
       "id": "u2-1:l:7",
@@ -271,7 +286,8 @@
       ],
       "hint": "代表中文的 8 (八)",
       "why": "聽音辨數：delapan = 8 (八)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:8": {
       "id": "u2-1:c:8",
@@ -288,7 +304,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "sembilan 就是數字 9 (九)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:8": {
       "id": "u2-1:l:8",
@@ -305,7 +322,8 @@
       ],
       "hint": "代表中文的 9 (九)",
       "why": "聽音辨數：sembilan = 9 (九)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:9": {
       "id": "u2-1:c:9",
@@ -322,7 +340,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "sepuluh 就是數字 10 (十)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:9": {
       "id": "u2-1:l:9",
@@ -339,7 +358,8 @@
       ],
       "hint": "代表中文的 10 (十)",
       "why": "聽音辨數：sepuluh = 10 (十)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:10": {
       "id": "u2-1:c:10",
@@ -356,7 +376,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "sebelas 就是數字 11 (十一)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:10": {
       "id": "u2-1:l:10",
@@ -373,7 +394,8 @@
       ],
       "hint": "代表中文的 11 (十一)",
       "why": "聽音辨數：sebelas = 11 (十一)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:11": {
       "id": "u2-1:c:11",
@@ -390,7 +412,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "dua puluh 就是數字 20 (二十)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:11": {
       "id": "u2-1:l:11",
@@ -407,7 +430,8 @@
       ],
       "hint": "代表中文的 20 (二十)",
       "why": "聽音辨數：dua puluh = 20 (二十)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:12": {
       "id": "u2-1:c:12",
@@ -424,7 +448,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "dua puluh lima ribu 就是數字 25,000 (二萬五千)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:12": {
       "id": "u2-1:l:12",
@@ -441,7 +466,8 @@
       ],
       "hint": "代表中文的 25,000 (二萬五千)",
       "why": "聽音辨數：dua puluh lima ribu = 25,000 (二萬五千)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:13": {
       "id": "u2-1:c:13",
@@ -458,7 +484,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "lima puluh ribu 就是數字 50,000 (五萬)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:13": {
       "id": "u2-1:l:13",
@@ -475,7 +502,8 @@
       ],
       "hint": "代表中文的 50,000 (五萬)",
       "why": "聽音辨數：lima puluh ribu = 50,000 (五萬)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:14": {
       "id": "u2-1:c:14",
@@ -492,7 +520,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "seratus 就是數字 100 (一百)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:14": {
       "id": "u2-1:l:14",
@@ -509,7 +538,8 @@
       ],
       "hint": "代表中文的 100 (一百)",
       "why": "聽音辨數：seratus = 100 (一百)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:15": {
       "id": "u2-1:c:15",
@@ -526,7 +556,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "seribu 就是數字 1,000 (一千)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:15": {
       "id": "u2-1:l:15",
@@ -543,7 +574,8 @@
       ],
       "hint": "代表中文的 1,000 (一千)",
       "why": "聽音辨數：seribu = 1,000 (一千)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:16": {
       "id": "u2-1:c:16",
@@ -560,7 +592,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "sepuluh ribu 就是數字 10,000 (一萬)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:16": {
       "id": "u2-1:l:16",
@@ -577,7 +610,8 @@
       ],
       "hint": "代表中文的 10,000 (一萬)",
       "why": "聽音辨數：sepuluh ribu = 10,000 (一萬)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:17": {
       "id": "u2-1:c:17",
@@ -594,7 +628,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "satu juta 就是數字 1,000,000 (一百萬)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:17": {
       "id": "u2-1:l:17",
@@ -611,7 +646,8 @@
       ],
       "hint": "代表中文的 1,000,000 (一百萬)",
       "why": "聽音辨數：satu juta = 1,000,000 (一百萬)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:18": {
       "id": "u2-1:c:18",
@@ -628,7 +664,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "lima ratus 就是數字 500 (五百)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:18": {
       "id": "u2-1:l:18",
@@ -645,7 +682,8 @@
       ],
       "hint": "代表中文的 500 (五百)",
       "why": "聽音辨數：lima ratus = 500 (五百)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:19": {
       "id": "u2-1:c:19",
@@ -662,7 +700,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "dua ratus ribu 就是數字 200,000 (二十萬)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:19": {
       "id": "u2-1:l:19",
@@ -679,7 +718,8 @@
       ],
       "hint": "代表中文的 200,000 (二十萬)",
       "why": "聽音辨數：dua ratus ribu = 200,000 (二十萬)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:20": {
       "id": "u2-1:c:20",
@@ -696,7 +736,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "goceng 就是數字 5,000 (市集口語五千)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:20": {
       "id": "u2-1:l:20",
@@ -713,7 +754,8 @@
       ],
       "hint": "代表中文的 5,000 (市集口語五千)",
       "why": "聽音辨數：goceng = 5,000 (市集口語五千)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:c:21": {
       "id": "u2-1:c:21",
@@ -730,7 +772,8 @@
       ],
       "hint": "聽發音，這是印尼數字基礎計數。",
       "why": "ceban 就是數字 10,000 (市集口語一萬)。在印尼買東西必用！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-1:l:21": {
       "id": "u2-1:l:21",
@@ -747,7 +790,8 @@
       ],
       "hint": "代表中文的 10,000 (市集口語一萬)",
       "why": "聽音辨數：ceban = 10,000 (市集口語一萬)",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u2-1:match:1": {
       "id": "u2-1:match:1",
@@ -776,7 +820,8 @@
       "answer": "matched",
       "hint": "Satu 是 1，Lima 是 5，Sepuluh 是 10。",
       "why": "數字計算精確！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u2-2:c:0": {
       "id": "u2-2:c:0",
@@ -793,7 +838,8 @@
       ],
       "hint": "Kami 排除對方，Kita 包含對方。口訣：Ki-ta 是一體的！",
       "why": "印尼語嚴格區分 Kita（包含對方）與 Kami（排除對方）。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:c:1": {
       "id": "u2-2:c:1",
@@ -810,7 +856,8 @@
       ],
       "hint": "Bapak 原意是父親，廣泛尊稱年長或成年男性。",
       "why": "Bapak (簡稱 Pak) 是最普遍、最受尊重的成年男性稱謂。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:c:2": {
       "id": "u2-2:c:2",
@@ -827,7 +874,8 @@
       ],
       "hint": "Kak 是跨性別中性親切稱謂。",
       "why": "年輕平輩可用 Mbak 或 Kakak (Kak) 親切稱呼。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:c:3": {
       "id": "u2-2:c:3",
@@ -844,7 +892,8 @@
       ],
       "hint": "Saya 是標準禮貌的「我」。",
       "why": "初學者與職場對話一律使用 Saya 最安全合宜。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:c:4": {
       "id": "u2-2:c:4",
@@ -861,7 +910,8 @@
       ],
       "hint": "Kamu 只能指單數的一個人。",
       "why": "第二人稱複數「你們」必須使用 Kalian。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:c:5": {
       "id": "u2-2:c:5",
@@ -878,7 +928,8 @@
       ],
       "hint": "Beliau 展現崇高的敬意與教養。",
       "why": "Beliau 是專門敬稱德高望重之長輩、師長或領袖的第三人稱。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:c:6": {
       "id": "u2-2:c:6",
@@ -895,7 +946,8 @@
       ],
       "hint": "源自爪哇語兄姐，現已普及為全印尼國民親切稱謂。",
       "why": "稱呼 Mas 或 Mbak 既得體又充滿人情味！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:c:7": {
       "id": "u2-2:c:7",
@@ -912,7 +964,8 @@
       ],
       "hint": "荷蘭借詞已深植印尼現代都市社交語言中。",
       "why": "在都會區中產家庭中，叫長輩 Om 與 Tante 非常親近溫馨。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:b:0": {
       "id": "u2-2:b:0",
@@ -932,7 +985,8 @@
       "answer": "Mereka makan bersama di restoran",
       "hint": "Mereka = 他們, bersama = 一起",
       "why": "標準代名詞主詞句型。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:b:1": {
       "id": "u2-2:b:1",
@@ -951,7 +1005,8 @@
       "answer": "Kita pergi sekarang ya",
       "hint": "Kita = 大家一起的我們, pergi = 出發",
       "why": "邀約大家一起出發用 Kita。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:b:2": {
       "id": "u2-2:b:2",
@@ -970,7 +1025,8 @@
       "answer": "Beliau adalah dosen saya",
       "hint": "Beliau = 尊貴的他, dosen = 大學講師教授",
       "why": "用 Beliau 表達對恩師的敬意。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:b:3": {
       "id": "u2-2:b:3",
@@ -990,7 +1046,8 @@
       "answer": "Kalian belajar bahasa Indonesia bersama",
       "hint": "Kalian = 你們, belajar = 學習",
       "why": "複數人稱 Kalian 搭配動詞。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-2:b:4": {
       "id": "u2-2:b:4",
@@ -1010,7 +1067,8 @@
       "answer": "Kami sekeluarga tinggal di Bali",
       "hint": "Kami 排除聽話者, sekeluarga = 全家",
       "why": "描述家庭成員時使用排除性代名詞 Kami。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:0": {
       "id": "u2-3:b:0",
@@ -1028,7 +1086,8 @@
       "answer": "Jam berapa sekarang",
       "hint": "Jam(鐘/點) + berapa(多少) + sekarang(現在)",
       "why": "問時間標準句：Jam berapa sekarang?",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:0": {
       "id": "u2-3:c:0",
@@ -1045,7 +1104,8 @@
       ],
       "hint": "Jam(鐘/點) + berapa(多少) + sekarang(現在)",
       "why": "問時間標準句：Jam berapa sekarang?",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:1": {
       "id": "u2-3:b:1",
@@ -1064,7 +1124,8 @@
       "answer": "Sekarang jam tujuh pagi",
       "hint": "七點 = jam tujuh, 早上 = pagi",
       "why": "印尼時間：先說鐘點 Jam X，再加時段 pagi/siang/sore/malam。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:1": {
       "id": "u2-3:c:1",
@@ -1081,7 +1142,8 @@
       ],
       "hint": "七點 = jam tujuh, 早上 = pagi",
       "why": "印尼時間：先說鐘點 Jam X，再加時段 pagi/siang/sore/malam。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:2": {
       "id": "u2-3:b:2",
@@ -1100,7 +1162,8 @@
       "answer": "Sekarang jam setengah delapan",
       "hint": "注意！Setengah delapan 是 7:30，不是 8:30！",
       "why": "印尼時間大陷阱：Setengah delapan 是「差半小時就八點」，也就是 7:30！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:2": {
       "id": "u2-3:c:2",
@@ -1117,7 +1180,8 @@
       ],
       "hint": "注意！Setengah delapan 是 7:30，不是 8:30！",
       "why": "印尼時間大陷阱：Setengah delapan 是「差半小時就八點」，也就是 7:30！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:3": {
       "id": "u2-3:b:3",
@@ -1136,7 +1200,8 @@
       "answer": "Hari ini hari Senin",
       "hint": "Hari = 日子/天, Senin = 星期一",
       "why": "星期一到日：Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:3": {
       "id": "u2-3:c:3",
@@ -1153,7 +1218,8 @@
       ],
       "hint": "Hari = 日子/天, Senin = 星期一",
       "why": "星期一到日：Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:4": {
       "id": "u2-3:b:4",
@@ -1174,7 +1240,8 @@
       "answer": "Saya bangun jam setengah enam pagi",
       "hint": "Setengah enam = 5:30！",
       "why": "bangun (起床) + jam setengah enam pagi (5:30 am)。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:4": {
       "id": "u2-3:c:4",
@@ -1191,7 +1258,8 @@
       ],
       "hint": "Setengah enam = 5:30！",
       "why": "bangun (起床) + jam setengah enam pagi (5:30 am)。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:5": {
       "id": "u2-3:b:5",
@@ -1211,7 +1279,8 @@
       "answer": "Kemarin sore hujan lebat sekali",
       "hint": "Kemarin = 昨天, lebat = 傾盆大雨",
       "why": "時間副詞放句首清晰自然。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:5": {
       "id": "u2-3:c:5",
@@ -1228,7 +1297,8 @@
       ],
       "hint": "Kemarin = 昨天, lebat = 傾盆大雨",
       "why": "時間副詞放句首清晰自然。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:6": {
       "id": "u2-3:b:6",
@@ -1248,7 +1318,8 @@
       "answer": "Besok malam kita ada janji",
       "hint": "Besok malam = 明晚, janji = 約定",
       "why": "約定必備句型。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:6": {
       "id": "u2-3:c:6",
@@ -1265,7 +1336,8 @@
       ],
       "hint": "Besok malam = 明晚, janji = 約定",
       "why": "約定必備句型。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:7": {
       "id": "u2-3:b:7",
@@ -1286,7 +1358,8 @@
       "answer": "Kemarin lusa saya tiba di Jakarta",
       "hint": "kemarin lusa = 前天, tiba = 抵達",
       "why": "前天是 kemarin lusa，後天是 besok lusa。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:7": {
       "id": "u2-3:c:7",
@@ -1303,7 +1376,8 @@
       ],
       "hint": "kemarin lusa = 前天, tiba = 抵達",
       "why": "前天是 kemarin lusa，後天是 besok lusa。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:8": {
       "id": "u2-3:b:8",
@@ -1325,7 +1399,8 @@
       "answer": "Besok lusa kita kumpul lagi di sini",
       "hint": "besok lusa = 後天, kumpul = 聚會相聚",
       "why": "安排後天行程標準句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:8": {
       "id": "u2-3:c:8",
@@ -1342,7 +1417,8 @@
       ],
       "hint": "besok lusa = 後天, kumpul = 聚會相聚",
       "why": "安排後天行程標準句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:b:9": {
       "id": "u2-3:b:9",
@@ -1364,7 +1440,8 @@
       "answer": "Kereta api berangkat tepat waktu jam delapan",
       "hint": "tepat waktu = 準時, berangkat = 出發",
       "why": "日常守時重要片語：tepat waktu。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u2-3:c:9": {
       "id": "u2-3:c:9",
@@ -1381,14 +1458,132 @@
       ],
       "hint": "tepat waktu = 準時, berangkat = 出發",
       "why": "日常守時重要片語：tepat waktu。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
+    },
+    "ultra:s2:r:1": {
+      "id": "ultra:s2:r:1",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Harga kopi ini dua puluh lima ribu rupiah. Kalau beli dua, totalnya jadi empat puluh ribu.",
+      "contextZh": "這杯咖啡價格兩萬五千盾。如果買兩杯，總共變成四萬盾。",
+      "audio": "Harga kopi ini dua puluh lima ribu rupiah. Kalau beli dua, totalnya jadi empat puluh ribu.",
+      "prompt": "【閱讀理解】依這段店內促銷說明，買「兩杯」咖啡總共多少印尼盾？",
+      "options": [
+        "Rp 40.000（四萬盾）",
+        "Rp 25.000（兩萬五盾）",
+        "Rp 50.000（五萬盾）"
+      ],
+      "answer": "Rp 40.000（四萬盾）",
+      "hint": "empat puluh ribu = 四十個千 = 40,000。",
+      "why": "同時驗證價格閱讀（ribu 千位）與條件骨架 kalau... jadi...！",
+      "level": 1
+    },
+    "ultra:s2:o:1": {
+      "id": "ultra:s2:o:1",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Berapa ...?",
+      "audio": "Berapa harganya?",
+      "prompt": "【主動開口／盲打】在市場問價必備句：「這個多少錢？（它的價格是多少？）」",
+      "answer": "Berapa harganya?",
+      "alternatives": [
+        "Berapa harganya",
+        "Ini berapa harganya",
+        "Harganya berapa",
+        "Harganya berapa?",
+        "Berapa harga ini",
+        "Berapa harga ini?"
+      ],
+      "hint": "Berapa = 多少，harga = 價格，加上 -nya 表「它的」。",
+      "why": "黏著代詞 -nya 放在名詞後（harganya）是印尼語最高頻的骨架結構！",
+      "level": 1
+    },
+    "ultra:s2:r:2": {
+      "id": "ultra:s2:r:2",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Kami baru tiba dari Taipei kemarin malam. Besok pagi kita bisa bertemu di lobi hotel ya, Pak.",
+      "contextZh": "我們（不含您）昨晚剛從台北抵達。明天早上我們（含您）可以在飯店大廳見面喔，先生。",
+      "audio": "Kami baru tiba dari Taipei kemarin malam. Besok pagi kita bisa bertemu di lobi hotel ya, Pak.",
+      "prompt": "【閱讀精準解碼】這則訊息中，第一句用「Kami」而第二句改用「kita」，原因是什麼？",
+      "options": [
+        "從台北抵達的是發訊方（不含對方），但明天見面包含對方",
+        "兩個詞意思完全一樣只是隨機換字",
+        "Kami 專指男性，kita 專指女性"
+      ],
+      "answer": "從台北抵達的是發訊方（不含對方），但明天見面包含對方",
+      "hint": "口訣：Ka-mi 不帶你，Ki-ta 是一體的！",
+      "why": "真實商務與旅遊訊息裡，一秒辨識 kami 與 kita 就不會搞錯對象範圍！",
+      "level": 1
+    },
+    "ultra:s2:o:2": {
+      "id": "ultra:s2:o:2",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Kita pergi ...",
+      "audio": "Kita pergi bersama.",
+      "prompt": "【主動開口／盲打】邀約對方「我們一起去。」（注意包含對方！）：",
+      "answer": "Kita pergi bersama.",
+      "alternatives": [
+        "Kita pergi bersama",
+        "Kita pergi bareng",
+        "Kita pergi bareng.",
+        "Mari kita pergi bersama",
+        "Yuk kita pergi bareng"
+      ],
+      "hint": "包含聽者的我們 = kita，去 = pergi，一起 = bersama / bareng。",
+      "why": "口語常說 bareng，標準語說 bersama，兩者都超級自然！",
+      "level": 1
+    },
+    "ultra:s2:l:1": {
+      "id": "ultra:s2:l:1",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Rapat kita mulai jam setengah delapan pagi, jangan terlambat ya.",
+      "prompt": "【時間陷阱盲聽】同事提醒會議時間，請問幾點開始？",
+      "options": [
+        "07:30（七點半）",
+        "08:30（八點半）",
+        "08:00（八點整）"
+      ],
+      "answer": "07:30（七點半）",
+      "hint": "setengah delapan = 差半小時就八點！",
+      "why": "口訣：Setengah X = X 點減 30 分鐘！聽力必須練到條件反射才不會大遲到！",
+      "level": 1
+    },
+    "ultra:s2:o:3": {
+      "id": "ultra:s2:o:3",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Sekarang saya sedang ...",
+      "audio": "Sekarang saya sedang bekerja.",
+      "prompt": "【主動開口／盲打】用體貌骨架詞表達：「我現在正在工作。」",
+      "answer": "Sekarang saya sedang bekerja.",
+      "alternatives": [
+        "Sekarang saya sedang bekerja",
+        "Saya sedang bekerja sekarang",
+        "Saya sedang kerja",
+        "Aku lagi kerja",
+        "Sekarang aku lagi kerja",
+        "Saya sedang bekerja"
+      ],
+      "hint": "現在 = sekarang，正在 = sedang（口語 lagi），工作 = bekerja / kerja。",
+      "why": "印尼語沒有 -ing 變化，只要在動詞前放 sedang / lagi 就立刻變成現在進行式！",
+      "level": 1
     }
   },
   "units": {
     "u2-1": {
       "guide": {
         "title": "印尼數字與貨幣面額指南",
-        "content": "印尼盾 (Rupiah) 面額大，萬位數常用 Ribu (千)，例如 Rp 25.000 (dua puluh lima ribu)。百萬是 Juta。熟練 1 到 10 就能延伸組出所有大數字！"
+        "content": "印尼盾 (Rupiah) 面額大，萬位數常用 Ribu (千)，例如 Rp 25.000 (dua puluh lima ribu)。百萬是 Juta。熟練 1 到 10 就能延伸組出所有大數字！\n\n【超速學習秘訣】分清 kita/kami、用 setengah X = X-0.5 建立時間反射，搭配主動開口輸出取代死背！"
       },
       "nodes": {
         "u2-1:word": [
@@ -1441,6 +1636,7 @@
           "u2-1:l:21"
         ],
         "u2-1:build": [
+          "ultra:s2:o:1",
           "u2-1:c:0",
           "u2-1:l:0",
           "u2-1:c:1",
@@ -1488,6 +1684,8 @@
           "u2-1:match:1"
         ],
         "u2-1:drill": [
+          "ultra:s2:o:1",
+          "ultra:s2:r:1",
           "u2-1:c:0",
           "u2-1:l:0",
           "u2-1:c:1",
@@ -1535,6 +1733,8 @@
           "u2-1:match:1"
         ],
         "u2-1:boss": [
+          "ultra:s2:o:1",
+          "ultra:s2:r:1",
           "u2-1:c:0",
           "u2-1:l:0",
           "u2-1:c:1",
@@ -1586,7 +1786,7 @@
     "u2-2": {
       "guide": {
         "title": "人稱代名詞與禮貌社交稱謂",
-        "content": "印尼語嚴格區分 Kita (包含聽者大家一起) 與 Kami (排除聽者的我們)。初次見面稱成年男性為 Pak / Bapak，女性為 Bu / Ibu，平輩稱呼親切的 Kak，敬重長輩用 Beliau！"
+        "content": "印尼語嚴格區分 Kita (包含聽者大家一起) 與 Kami (排除聽者的我們)。初次見面稱成年男性為 Pak / Bapak，女性為 Bu / Ibu，平輩稱呼親切的 Kak，敬重長輩用 Beliau！\n\n【超速學習秘訣】分清 kita/kami、用 setengah X = X-0.5 建立時間反射，搭配主動開口輸出取代死背！"
       },
       "nodes": {
         "u2-2:word": [
@@ -1620,6 +1820,7 @@
           "u2-2:b:4"
         ],
         "u2-2:build": [
+          "ultra:s2:o:2",
           "u2-2:b:0",
           "u2-2:b:1",
           "u2-2:b:2",
@@ -1627,6 +1828,7 @@
           "u2-2:b:4"
         ],
         "u2-2:drill": [
+          "ultra:s2:r:2",
           "u2-2:c:0",
           "u2-2:c:1",
           "u2-2:c:2",
@@ -1642,6 +1844,8 @@
           "u2-2:b:4"
         ],
         "u2-2:boss": [
+          "ultra:s2:o:2",
+          "ultra:s2:r:2",
           "u2-2:c:0",
           "u2-2:c:1",
           "u2-2:c:2",
@@ -1661,7 +1865,7 @@
     "u2-3": {
       "guide": {
         "title": "時間表達與半點陷阱 (Setengah)",
-        "content": "注意印尼語表達半點的特殊邏輯：Jam setengah delapan 字面是「半個八點」，實際意思是「差半小時就八點」，也就是 7:30！時間時段 pagi, siang, sore, malam 放在數字之後。"
+        "content": "注意印尼語表達半點的特殊邏輯：Jam setengah delapan 字面是「半個八點」，實際意思是「差半小時就八點」，也就是 7:30！時間時段 pagi, siang, sore, malam 放在數字之後。\n\n【超速學習秘訣】分清 kita/kami、用 setengah X = X-0.5 建立時間反射，搭配主動開口輸出取代死背！"
       },
       "nodes": {
         "u2-3:word": [
@@ -1687,6 +1891,7 @@
           "u2-3:c:9"
         ],
         "u2-3:listen": [
+          "ultra:s2:l:1",
           "u2-3:c:0",
           "u2-3:c:1",
           "u2-3:c:2",
@@ -1699,6 +1904,7 @@
           "u2-3:c:9"
         ],
         "u2-3:build": [
+          "ultra:s2:o:3",
           "u2-3:b:0",
           "u2-3:b:1",
           "u2-3:b:2",
@@ -1711,6 +1917,7 @@
           "u2-3:b:9"
         ],
         "u2-3:drill": [
+          "ultra:s2:l:1",
           "u2-3:b:0",
           "u2-3:c:0",
           "u2-3:b:1",
@@ -1733,6 +1940,8 @@
           "u2-3:c:9"
         ],
         "u2-3:boss": [
+          "ultra:s2:o:3",
+          "ultra:s2:l:1",
           "u2-3:b:0",
           "u2-3:c:0",
           "u2-3:b:1",

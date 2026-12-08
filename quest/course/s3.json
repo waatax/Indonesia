@@ -21,7 +21,8 @@
       "answer": "Saya mau pesan nasi goreng spesial satu",
       "hint": "mau(要) + pesan(點餐)",
       "why": "在餐廳點餐必備金句：Saya mau pesan ...",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:0": {
       "id": "u3-1:c:0",
@@ -38,7 +39,8 @@
       ],
       "hint": "mau(要) + pesan(點餐)",
       "why": "在餐廳點餐必備金句：Saya mau pesan ...",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:0": {
       "id": "u3-1:l:0",
@@ -55,7 +57,8 @@
       ],
       "hint": "mau(要) + pesan(點餐)",
       "why": "Saya mau pesan nasi goreng spesial satu. 意思為：我要點一份特製印尼炒飯。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:1": {
       "id": "u3-1:b:1",
@@ -75,7 +78,8 @@
       "answer": "Tolong buat pedas sedang ya",
       "hint": "pedas(辣) + sedang(中等)",
       "why": "印尼辣椒狠辣，不吃辣一定要說 Tidak pedas 或 pedas sedang。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:1": {
       "id": "u3-1:c:1",
@@ -92,7 +96,8 @@
       ],
       "hint": "pedas(辣) + sedang(中等)",
       "why": "印尼辣椒狠辣，不吃辣一定要說 Tidak pedas 或 pedas sedang。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:1": {
       "id": "u3-1:l:1",
@@ -109,7 +114,8 @@
       ],
       "hint": "pedas(辣) + sedang(中等)",
       "why": "Tolong buat pedas sedang ya. 意思為：請幫我做中辣喔。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:2": {
       "id": "u3-1:b:2",
@@ -130,7 +136,8 @@
       "answer": "Minta es teh manis satu gelas",
       "hint": "Es teh manis 是印尼的國民救命甜飲料。",
       "why": "印尼最受歡迎解辣飲品，點餐必喊！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:2": {
       "id": "u3-1:c:2",
@@ -147,7 +154,8 @@
       ],
       "hint": "Es teh manis 是印尼的國民救命甜飲料。",
       "why": "印尼最受歡迎解辣飲品，點餐必喊！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:2": {
       "id": "u3-1:l:2",
@@ -164,7 +172,8 @@
       ],
       "hint": "Es teh manis 是印尼的國民救命甜飲料。",
       "why": "Minta es teh manis satu gelas. 意思為：請給我一杯甜冰茶。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:3": {
       "id": "u3-1:b:3",
@@ -182,7 +191,8 @@
       "answer": "Berapa harganya semuanya",
       "hint": "Berapa(多少) + harganya(價錢) + semuanya(全部)",
       "why": "結帳買單必用語。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:3": {
       "id": "u3-1:c:3",
@@ -199,7 +209,8 @@
       ],
       "hint": "Berapa(多少) + harganya(價錢) + semuanya(全部)",
       "why": "結帳買單必用語。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:3": {
       "id": "u3-1:l:3",
@@ -216,7 +227,8 @@
       ],
       "hint": "Berapa(多少) + harganya(價錢) + semuanya(全部)",
       "why": "Berapa harganya semuanya? 意思為：全部總共多少錢？",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:4": {
       "id": "u3-1:b:4",
@@ -238,7 +250,8 @@
       "answer": "Saya mau coba ayam bakar khas Solo",
       "hint": "ayam bakar = 烤雞, khas = 特色",
       "why": "印尼各地方烤雞甜醬香氣十足。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:4": {
       "id": "u3-1:c:4",
@@ -255,7 +268,8 @@
       ],
       "hint": "ayam bakar = 烤雞, khas = 特色",
       "why": "印尼各地方烤雞甜醬香氣十足。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:4": {
       "id": "u3-1:l:4",
@@ -272,7 +286,8 @@
       ],
       "hint": "ayam bakar = 烤雞, khas = 特色",
       "why": "Saya mau coba ayam bakar khas Solo. 意思為：我想嚐嚐梭羅特色的烤雞。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:5": {
       "id": "u3-1:b:5",
@@ -293,7 +308,8 @@
       "answer": "Mau makan di sini atau dibungkus",
       "hint": "dibungkus = 外帶打包, makan di sini = 內用",
       "why": "小吃攤老闆點餐必問名句：內用還是外帶？",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:5": {
       "id": "u3-1:c:5",
@@ -310,7 +326,8 @@
       ],
       "hint": "dibungkus = 外帶打包, makan di sini = 內用",
       "why": "小吃攤老闆點餐必問名句：內用還是外帶？",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:5": {
       "id": "u3-1:l:5",
@@ -327,7 +344,8 @@
       ],
       "hint": "dibungkus = 外帶打包, makan di sini = 內用",
       "why": "Mau makan di sini atau dibungkus? 意思為：請問要內用還是外帶包裝？",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:6": {
       "id": "u3-1:b:6",
@@ -349,7 +367,8 @@
       "answer": "Minta jus alpukat satu tanpa es ya",
       "hint": "tanpa = 不含/去, es = 冰塊",
       "why": "客製飲料去冰說法：tanpa es。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:6": {
       "id": "u3-1:c:6",
@@ -366,7 +385,8 @@
       ],
       "hint": "tanpa = 不含/去, es = 冰塊",
       "why": "客製飲料去冰說法：tanpa es。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:6": {
       "id": "u3-1:l:6",
@@ -383,7 +403,8 @@
       ],
       "hint": "tanpa = 不含/去, es = 冰塊",
       "why": "Minta jus alpukat satu, tanpa es ya. 意思為：請給我一杯酪梨果汁，去冰喔。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:7": {
       "id": "u3-1:b:7",
@@ -403,7 +424,8 @@
       "answer": "Bisa tolong tambah sambal sedikit",
       "hint": "tambah = 增加/加, sambal = 辣醬",
       "why": "印尼小吃靈魂 Sambal，想要多一點直接說 tambah sambal。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:7": {
       "id": "u3-1:c:7",
@@ -420,7 +442,8 @@
       ],
       "hint": "tambah = 增加/加, sambal = 辣醬",
       "why": "印尼小吃靈魂 Sambal，想要多一點直接說 tambah sambal。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:7": {
       "id": "u3-1:l:7",
@@ -437,7 +460,8 @@
       ],
       "hint": "tambah = 增加/加, sambal = 辣醬",
       "why": "Bisa tolong tambah sambal sedikit? 意思為：可以幫我多加一點辣椒醬嗎？",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:8": {
       "id": "u3-1:b:8",
@@ -459,7 +483,8 @@
       "answer": "Minta es teh tawar satu tanpa gula",
       "hint": "teh tawar = 無糖茶, tanpa gula = 不加糖",
       "why": "印尼茶飲預設極甜，喝無糖必喊 Teh tawar！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:8": {
       "id": "u3-1:c:8",
@@ -476,7 +501,8 @@
       ],
       "hint": "teh tawar = 無糖茶, tanpa gula = 不加糖",
       "why": "印尼茶飲預設極甜，喝無糖必喊 Teh tawar！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:8": {
       "id": "u3-1:l:8",
@@ -493,7 +519,8 @@
       ],
       "hint": "teh tawar = 無糖茶, tanpa gula = 不加糖",
       "why": "Minta es teh tawar satu tanpa gula. 意思為：請給我一杯無糖冰茶，不要加糖。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:9": {
       "id": "u3-1:b:9",
@@ -513,7 +540,8 @@
       "answer": "Tolong sambal sedikit saja ya",
       "hint": "sedikit saja = 只要一點點",
       "why": "不耐辣者的點餐救星句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:9": {
       "id": "u3-1:c:9",
@@ -530,7 +558,8 @@
       ],
       "hint": "sedikit saja = 只要一點點",
       "why": "不耐辣者的點餐救星句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:9": {
       "id": "u3-1:l:9",
@@ -547,7 +576,8 @@
       ],
       "hint": "sedikit saja = 只要一點點",
       "why": "Tolong sambal sedikit saja ya. 意思為：請辣椒醬只要放一點點就好。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:b:10": {
       "id": "u3-1:b:10",
@@ -569,7 +599,8 @@
       "answer": "Tolong dibungkus untuk dibawa pulang ya Mas",
       "hint": "dibawa pulang = 帶回家",
       "why": "夜市小吃打包外帶最客氣說法。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:c:10": {
       "id": "u3-1:c:10",
@@ -586,7 +617,8 @@
       ],
       "hint": "dibawa pulang = 帶回家",
       "why": "夜市小吃打包外帶最客氣說法。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-1:l:10": {
       "id": "u3-1:l:10",
@@ -603,7 +635,8 @@
       ],
       "hint": "dibawa pulang = 帶回家",
       "why": "Tolong dibungkus untuk dibawa pulang ya Mas. 意思為：小哥，請幫我外帶打包帶回家。",
-      "level": 2
+      "level": 2,
+      "skill": "listening"
     },
     "u3-1:match:1": {
       "id": "u3-1:match:1",
@@ -632,7 +665,8 @@
       "answer": "matched",
       "hint": "Sate 是沙嗲烤肉，Rendang 是世界第一美味燉牛肉。",
       "why": "美食達人認證通過！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u3-2:b:0": {
       "id": "u3-2:b:0",
@@ -652,7 +686,8 @@
       "answer": "Penjemputan sesuai titik ya Kak",
       "hint": "titik 是地圖定位點，sesuai 是符合/依照。",
       "why": "叫 Gojek/Grab 司機傳訊第一句百分之九十是這句！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:c:0": {
       "id": "u3-2:c:0",
@@ -669,7 +704,8 @@
       ],
       "hint": "titik 是地圖定位點，sesuai 是符合/依照。",
       "why": "叫 Gojek/Grab 司機傳訊第一句百分之九十是這句！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:b:1": {
       "id": "u3-2:b:1",
@@ -691,7 +727,8 @@
       "answer": "Saya sudah di depan lobi otw keluar",
       "hint": "otw = On The Way (在路上了)",
       "why": "印尼年輕人傳訊超愛用 otw！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:c:1": {
       "id": "u3-2:c:1",
@@ -708,7 +745,8 @@
       ],
       "hint": "otw = On The Way (在路上了)",
       "why": "印尼年輕人傳訊超愛用 otw！",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:b:2": {
       "id": "u3-2:b:2",
@@ -730,7 +768,8 @@
       "answer": "Saya pakai jaket hijau dan helm hitam",
       "hint": "hijau(綠色), hitam(黑色)",
       "why": "司機描述自身特徵方便認車。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:c:2": {
       "id": "u3-2:c:2",
@@ -747,7 +786,8 @@
       ],
       "hint": "hijau(綠色), hitam(黑色)",
       "why": "司機描述自身特徵方便認車。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:b:3": {
       "id": "u3-2:b:3",
@@ -769,7 +809,8 @@
       "answer": "Plat nomor motor saya B 1234 XYZ",
       "hint": "plat nomor = 車牌號碼",
       "why": "確認車牌防上錯車。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:c:3": {
       "id": "u3-2:c:3",
@@ -786,7 +827,8 @@
       ],
       "hint": "plat nomor = 車牌號碼",
       "why": "確認車牌防上錯車。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:b:4": {
       "id": "u3-2:b:4",
@@ -808,7 +850,8 @@
       "answer": "Tunggu sebentar Pak saya lagi turun lift",
       "hint": "turun = 下去, lift = 電梯",
       "why": "住高樓公寓大廈告知司機必備。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:c:4": {
       "id": "u3-2:c:4",
@@ -825,7 +868,8 @@
       ],
       "hint": "turun = 下去, lift = 電梯",
       "why": "住高樓公寓大廈告知司機必備。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:b:5": {
       "id": "u3-2:b:5",
@@ -846,7 +890,8 @@
       "answer": "Terima kasih banyak Pak bintang lima",
       "hint": "bintang lima = 五顆星",
       "why": "司機最喜歡聽到的暖心感謝。",
-      "level": 2
+      "level": 2,
+      "skill": "register"
     },
     "u3-2:c:5": {
       "id": "u3-2:c:5",
@@ -863,7 +908,8 @@
       ],
       "hint": "bintang lima = 五顆星",
       "why": "司機最喜歡聽到的暖心感謝。",
-      "level": 2
+      "level": 2,
+      "skill": "register"
     },
     "u3-2:b:6": {
       "id": "u3-2:b:6",
@@ -885,7 +931,8 @@
       "answer": "Pak minta helm yang bersih satu ya",
       "hint": "helm = 安全帽, bersih = 乾淨",
       "why": "搭 GoRide 摩托車保護頭部安全必說句子。",
-      "level": 2
+      "level": 2,
+      "skill": "register"
     },
     "u3-2:c:6": {
       "id": "u3-2:c:6",
@@ -902,7 +949,8 @@
       ],
       "hint": "helm = 安全帽, bersih = 乾淨",
       "why": "搭 GoRide 摩托車保護頭部安全必說句子。",
-      "level": 2
+      "level": 2,
+      "skill": "register"
     },
     "u3-2:b:7": {
       "id": "u3-2:b:7",
@@ -923,7 +971,8 @@
       "answer": "Apakah kita mau lewat jalan tol",
       "hint": "jalan tol = 高速公路",
       "why": "搭 GoCar 汽車避開市區塞車常用問句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:c:7": {
       "id": "u3-2:c:7",
@@ -940,7 +989,8 @@
       ],
       "hint": "jalan tol = 高速公路",
       "why": "搭 GoCar 汽車避開市區塞車常用問句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:b:8": {
       "id": "u3-2:b:8",
@@ -962,7 +1012,8 @@
       "answer": "Saya sudah menunggu di depan lobby utara",
       "hint": "lobby utara = 北大廳, menunggu = 等候",
       "why": "商場或車站有多個出入口時精準溝通句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-2:c:8": {
       "id": "u3-2:c:8",
@@ -979,7 +1030,8 @@
       ],
       "hint": "lobby utara = 北大廳, menunggu = 等候",
       "why": "商場或車站有多個出入口時精準溝通句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:0": {
       "id": "u3-3:b:0",
@@ -997,7 +1049,8 @@
       "answer": "Di mana toilet",
       "hint": "Di mana = 在哪裡",
       "why": "問地點最核心句型：Di mana + 名詞。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:0": {
       "id": "u3-3:c:0",
@@ -1014,7 +1067,8 @@
       ],
       "hint": "Di mana = 在哪裡",
       "why": "問地點最核心句型：Di mana + 名詞。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:1": {
       "id": "u3-3:b:1",
@@ -1034,7 +1088,8 @@
       "answer": "Jalan lurus lalu belok kanan",
       "hint": "lurus(直), belok kanan(右轉)",
       "why": "問路指示必學：lurus (直行), kanan (右), kiri (左)。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:1": {
       "id": "u3-3:c:1",
@@ -1051,7 +1106,8 @@
       ],
       "hint": "lurus(直), belok kanan(右轉)",
       "why": "問路指示必學：lurus (直行), kanan (右), kiri (左)。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:2": {
       "id": "u3-3:b:2",
@@ -1070,7 +1126,8 @@
       "answer": "Lokasinya dekat stasiun MRT",
       "hint": "dekat(靠近/附近)",
       "why": "dekat 表示距離近，jauh 表示遠。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:2": {
       "id": "u3-3:c:2",
@@ -1087,7 +1144,8 @@
       ],
       "hint": "dekat(靠近/附近)",
       "why": "dekat 表示距離近，jauh 表示遠。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:3": {
       "id": "u3-3:b:3",
@@ -1108,7 +1166,8 @@
       "answer": "Toko itu ada di seberang jalan",
       "hint": "seberang = 對面/跨過",
       "why": "問路極高頻方位詞：di seberang jalan (對面)。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:3": {
       "id": "u3-3:c:3",
@@ -1125,7 +1184,8 @@
       ],
       "hint": "seberang = 對面/跨過",
       "why": "問路極高頻方位詞：di seberang jalan (對面)。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:4": {
       "id": "u3-3:b:4",
@@ -1146,7 +1206,8 @@
       "answer": "Berapa menit jalan kaki dari sini",
       "hint": "jalan kaki = 走路步行, menit = 分鐘",
       "why": "問步行距離必備句型。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:4": {
       "id": "u3-3:c:4",
@@ -1163,7 +1224,8 @@
       ],
       "hint": "jalan kaki = 走路步行, menit = 分鐘",
       "why": "問步行距離必備句型。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:5": {
       "id": "u3-3:b:5",
@@ -1185,7 +1247,8 @@
       "answer": "Tolong putar balik di depan lampu merah",
       "hint": "putar balik = 迴轉, lampu merah = 紅綠燈",
       "why": "搭車導航超高頻指示：putar balik 迴轉。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:5": {
       "id": "u3-3:c:5",
@@ -1202,7 +1265,8 @@
       ],
       "hint": "putar balik = 迴轉, lampu merah = 紅綠燈",
       "why": "搭車導航超高頻指示：putar balik 迴轉。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:6": {
       "id": "u3-3:b:6",
@@ -1224,7 +1288,8 @@
       "answer": "Gedung bank ada di sebelah kiri jalan",
       "hint": "sebelah kiri = 左邊/左側",
       "why": "方位左右側必備句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:6": {
       "id": "u3-3:c:6",
@@ -1241,7 +1306,8 @@
       ],
       "hint": "sebelah kiri = 左邊/左側",
       "why": "方位左右側必備句。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:b:7": {
       "id": "u3-3:b:7",
@@ -1263,7 +1329,8 @@
       "answer": "Lewat lampu merah kedua lalu belok kanan",
       "hint": "lewat = 經過, kedua = 第二個",
       "why": "複雜路況指引實用語。",
-      "level": 2
+      "level": 2,
+      "skill": "skeleton"
     },
     "u3-3:c:7": {
       "id": "u3-3:c:7",
@@ -1280,6 +1347,101 @@
       ],
       "hint": "lewat = 經過, kedua = 第二個",
       "why": "複雜路況指引實用語。",
+      "level": 2,
+      "skill": "skeleton"
+    },
+    "ultra:s3:r:1": {
+      "id": "ultra:s3:r:1",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Warung Bu Rina: Nasi goreng ayam Rp 22.000, Es teh tawar Rp 5.000. Bisa makan di sini atau dibungkus.",
+      "contextZh": "Rina 阿姨小吃攤：雞肉炒飯兩萬二盾、無糖冰茶五千盾。可內用或外帶。",
+      "audio": "Nasi goreng ayam dua puluh dua ribu, es teh tawar lima ribu. Bisa makan di sini atau dibungkus.",
+      "prompt": "【真實菜單閱讀】看招牌資訊：這家店的冰茶有加糖嗎？可以外帶嗎？",
+      "options": [
+        "無糖（tawar），且可以外帶（dibungkus）",
+        "非常甜，且只能內用",
+        "免費贈送，不能外帶"
+      ],
+      "answer": "無糖（tawar），且可以外帶（dibungkus）",
+      "hint": "tawar = 無糖淡味，dibungkus = 打包外帶。",
+      "why": "看懂印尼菜單關鍵詞 tawar / manis / dibungkus，街頭點餐 100% 不踩雷！",
+      "level": 2
+    },
+    "ultra:s3:o:1": {
+      "id": "ultra:s3:o:1",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Sedikit pedas ...",
+      "audio": "Sedikit pedas saja ya.",
+      "prompt": "【主動開口／盲打】跟炒飯老闆說：「微辣就好喔。」",
+      "answer": "Sedikit pedas saja ya.",
+      "alternatives": [
+        "Sedikit pedas saja ya",
+        "Sedikit pedas saja",
+        "Sedikit pedas",
+        "Pedas sedikit saja",
+        "Sedikit pedas ya"
+      ],
+      "hint": "一點點 = sedikit，辣 = pedas，就好 = saja。",
+      "why": "去印尼吃飯最救命的一句客製指令！",
+      "level": 2
+    },
+    "ultra:s3:r:2": {
+      "id": "ultra:s3:r:2",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Driver: Halo Kak, saya sudah di depan lobi utara pakai jaket hijau. Kakak di sebelah mana ya?",
+      "contextZh": "司機：哈囉小姐／先生，我已經穿綠外套在北大廳前了。請問您在哪一邊呢？",
+      "audio": "Halo Kak, saya sudah di depan lobi utara pakai jaket hijau. Kakak di sebelah mana ya?",
+      "prompt": "【Gojek 聊天閱讀】司機現在在哪裡？他問你什麼？",
+      "options": [
+        "他在北大廳前，問你在哪一邊",
+        "他還沒出發，想取消訂單",
+        "他在南門外等了三十分鐘"
+      ],
+      "answer": "他在北大廳前，問你在哪一邊",
+      "hint": "di depan lobi utara = 在北大廳前面；di sebelah mana = 在哪一邊。",
+      "why": "印尼叫車 90% 都會收到類似短訊，學會直接快速掃讀地標與方位詞！",
+      "level": 2
+    },
+    "ultra:s3:o:2": {
+      "id": "ultra:s3:o:2",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Saya di depan ...",
+      "audio": "Saya di depan pintu masuk.",
+      "prompt": "【主動開口／盲打】回覆司機：「我在入口前面。」",
+      "answer": "Saya di depan pintu masuk.",
+      "alternatives": [
+        "Saya di depan pintu masuk",
+        "Aku di depan pintu masuk",
+        "Di depan pintu masuk",
+        "Saya menunggu di depan pintu masuk"
+      ],
+      "hint": "在前面 = di depan（分寫），入口 = pintu masuk。",
+      "why": "記得方位介詞 di 與名詞分寫（di depan），且修飾詞 masuk 放 pintu 後面！",
+      "level": 2
+    },
+    "ultra:s3:l:1": {
+      "id": "ultra:s3:l:1",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Lurus saja sampai lampu merah kedua, lalu belok kiri.",
+      "prompt": "【問路盲聽】路人幫你指路，你應該怎麼走？",
+      "options": [
+        "直走到第二個紅綠燈，然後左轉",
+        "在第一個路口馬上右轉",
+        "立刻迴轉往回走"
+      ],
+      "answer": "直走到第二個紅綠燈，然後左轉",
+      "hint": "lurus = 直走，lampu merah kedua = 第二個紅綠燈，belok kiri = 左轉。",
+      "why": "抓住核心方位骨架 lurus + kedua + belok kiri，聽懂問路超輕鬆！",
       "level": 2
     }
   },
@@ -1287,7 +1449,7 @@
     "u3-1": {
       "guide": {
         "title": "印尼餐廳點餐與調味客製",
-        "content": "印尼料理香料豐富、辣椒生猛。點餐關鍵句是 Saya mau pesan...。內用說 Makan di sini，外帶說 Dibungkus。飲料去冰說 Tanpa es，推薦點一杯國民甜冰茶 Es teh manis 解暑！"
+        "content": "印尼料理香料豐富、辣椒生猛。點餐關鍵句是 Saya mau pesan...。內用說 Makan di sini，外帶說 Dibungkus。飲料去冰說 Tanpa es，推薦點一杯國民甜冰茶 Es teh manis 解暑！\n\n【超速學習秘訣】直接用真實點餐與 Gojek 短訊練「閱讀抓骨架＋盲聽反應」，卡住立刻做 5 分鐘單點鑽研！"
       },
       "nodes": {
         "u3-1:word": [
@@ -1318,6 +1480,7 @@
           "u3-1:l:10"
         ],
         "u3-1:build": [
+          "ultra:s3:o:1",
           "u3-1:b:0",
           "u3-1:b:1",
           "u3-1:b:2",
@@ -1331,6 +1494,8 @@
           "u3-1:b:10"
         ],
         "u3-1:drill": [
+          "ultra:s3:o:1",
+          "ultra:s3:r:1",
           "u3-1:b:0",
           "u3-1:c:0",
           "u3-1:l:0",
@@ -1367,6 +1532,8 @@
           "u3-1:match:1"
         ],
         "u3-1:boss": [
+          "ultra:s3:o:1",
+          "ultra:s3:r:1",
           "u3-1:b:0",
           "u3-1:c:0",
           "u3-1:l:0",
@@ -1407,7 +1574,7 @@
     "u3-2": {
       "guide": {
         "title": "Gojek / Grab 叫車通訊實戰",
-        "content": "在印尼搭摩托車或叫車，司機在 App 內傳訊第一句通常是 Penjemputan sesuai titik ya, Kak?（上車點照地圖定位嗎？）。下樓時說 Lagi turun lift，抵達記得說 Terima kasih banyak！"
+        "content": "在印尼搭摩托車或叫車，司機在 App 內傳訊第一句通常是 Penjemputan sesuai titik ya, Kak?（上車點照地圖定位嗎？）。下樓時說 Lagi turun lift，抵達記得說 Terima kasih banyak！\n\n【超速學習秘訣】直接用真實點餐與 Gojek 短訊練「閱讀抓骨架＋盲聽反應」，卡住立刻做 5 分鐘單點鑽研！"
       },
       "nodes": {
         "u3-2:word": [
@@ -1451,6 +1618,7 @@
           "u3-2:c:8"
         ],
         "u3-2:build": [
+          "ultra:s3:o:2",
           "u3-2:b:0",
           "u3-2:b:1",
           "u3-2:b:2",
@@ -1462,6 +1630,7 @@
           "u3-2:b:8"
         ],
         "u3-2:drill": [
+          "ultra:s3:r:2",
           "u3-2:b:0",
           "u3-2:c:0",
           "u3-2:b:1",
@@ -1482,6 +1651,8 @@
           "u3-2:c:8"
         ],
         "u3-2:boss": [
+          "ultra:s3:o:2",
+          "ultra:s3:r:2",
           "u3-2:b:0",
           "u3-2:c:0",
           "u3-2:b:1",
@@ -1506,7 +1677,7 @@
     "u3-3": {
       "guide": {
         "title": "問路指引與方位空間語法",
-        "content": "問地點句型：Di mana + 地點？指引方向的三大方向詞：Lurus (直走)、Kanan (向右)、Kiri (向左)。表示位置：Di seberang (對面)、Dekat (近)、Jauh (遠)。"
+        "content": "問地點句型：Di mana + 地點？指引方向的三大方向詞：Lurus (直走)、Kanan (向右)、Kiri (向左)。表示位置：Di seberang (對面)、Dekat (近)、Jauh (遠)。\n\n【超速學習秘訣】直接用真實點餐與 Gojek 短訊練「閱讀抓骨架＋盲聽反應」，卡住立刻做 5 分鐘單點鑽研！"
       },
       "nodes": {
         "u3-3:word": [
@@ -1520,6 +1691,7 @@
           "u3-3:c:7"
         ],
         "u3-3:listen": [
+          "ultra:s3:l:1",
           "u3-3:b:0",
           "u3-3:c:0",
           "u3-3:b:1",
@@ -1548,6 +1720,7 @@
           "u3-3:b:7"
         ],
         "u3-3:drill": [
+          "ultra:s3:l:1",
           "u3-3:b:0",
           "u3-3:c:0",
           "u3-3:b:1",
@@ -1566,6 +1739,7 @@
           "u3-3:c:7"
         ],
         "u3-3:boss": [
+          "ultra:s3:l:1",
           "u3-3:b:0",
           "u3-3:c:0",
           "u3-3:b:1",

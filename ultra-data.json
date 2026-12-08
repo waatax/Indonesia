@@ -1,0 +1,4306 @@
+{
+  "version": "2026-12-08.ultra.v1",
+  "meta": {
+    "title": "印尼語高頻骨架 × Ultralearning 超速習得引擎",
+    "subtitle": "先立 50 骨架詞與 20 核心動詞，再用平行閱讀、降維語料與三步防錯閉環攻克聽說讀！"
+  },
+  "fiveNounDemo": {
+    "nouns": [
+      {
+        "id": "kopi",
+        "zh": "咖啡"
+      },
+      {
+        "id": "rumah",
+        "zh": "家"
+      },
+      {
+        "id": "kantor",
+        "zh": "辦公室"
+      },
+      {
+        "id": "teman",
+        "zh": "朋友"
+      },
+      {
+        "id": "waktu",
+        "zh": "時間"
+      }
+    ],
+    "layers": [
+      {
+        "level": 0,
+        "badge": "傳統模式：只背 5 個孤立名詞",
+        "added": [],
+        "desc": "腦袋裡只有 5 塊磚頭，沒有鋼筋與水泥，完全無法溝通。",
+        "sentences": [
+          {
+            "id": "Kopi... rumah... kantor... teman... waktu...",
+            "zh": "（只會一個個念名詞，說不出一句完整思想）"
+          }
+        ]
+      },
+      {
+        "level": 1,
+        "badge": "+ 人稱與核心動詞 (saya, mau, pergi, perlu, punya)",
+        "added": [
+          "saya",
+          "mau",
+          "pergi",
+          "perlu",
+          "punya"
+        ],
+        "desc": "不增加任何新名詞！只加上 5 個骨架與動詞，立刻能表達需求與行動。",
+        "sentences": [
+          {
+            "id": "Saya mau kopi.",
+            "zh": "我想要咖啡。"
+          },
+          {
+            "id": "Saya mau pergi ke kantor.",
+            "zh": "我要去辦公室。"
+          },
+          {
+            "id": "Saya punya teman di kantor.",
+            "zh": "我在辦公室有朋友。"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "badge": "+ 時間體貌與否定 (hari ini, besok, sudah, belum, tidak)",
+        "added": [
+          "hari ini",
+          "besok",
+          "sudah",
+          "belum",
+          "tidak"
+        ],
+        "desc": "印尼語動詞不變形！加上這組時間與否定骨架，馬上掌握過去、現在、未來。",
+        "sentences": [
+          {
+            "id": "Hari ini saya belum minum kopi.",
+            "zh": "今天我還沒喝咖啡。"
+          },
+          {
+            "id": "Saya tidak punya waktu hari ini.",
+            "zh": "我今天沒有時間。"
+          },
+          {
+            "id": "Besok saya mau pergi ke rumah teman.",
+            "zh": "明天我想去朋友家。"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "badge": "+ 邏輯連接詞 (tapi, karena, kalau, jadi)",
+        "added": [
+          "tapi",
+          "karena",
+          "kalau",
+          "jadi"
+        ],
+        "desc": "加入邏輯鋼筋，破碎短句瞬間升級為有因果、轉折、假設的真實對話！",
+        "sentences": [
+          {
+            "id": "Saya mau pergi ke rumah teman, tapi saya tidak punya waktu.",
+            "zh": "我想去朋友家，但我沒有時間。"
+          },
+          {
+            "id": "Saya perlu kopi sekarang karena saya masih di kantor.",
+            "zh": "我現在需要咖啡，因為我還在辦公室。"
+          },
+          {
+            "id": "Kalau besok ada waktu, kita minum kopi di dekat kantor ya.",
+            "zh": "如果明天有時間，我們在辦公室附近喝咖啡吧。"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "badge": "🔥 零高級單字：流利長句與閱讀解碼",
+        "added": [
+          "sudah",
+          "selesai",
+          "dan",
+          "di dekat",
+          "sambil"
+        ],
+        "desc": "同樣只用最基礎的日常詞，靠 50 個高頻骨架詞撐起完整流利敘事！",
+        "sentences": [
+          {
+            "id": "Walaupun hari ini saya sibuk di kantor, kalau nanti sudah ada waktu, saya mau ketemu teman untuk minum kopi sebelum pulang ke rumah.",
+            "zh": "雖然今天我在辦公室很忙，但如果待會有時間，我想在回家前找朋友喝杯咖啡。"
+          }
+        ]
+      }
+    ]
+  },
+  "skeletonGroups": [
+    {
+      "id": "pronouns",
+      "no": 1,
+      "title": "1. 人物與指代詞",
+      "icon": "👤",
+      "mission": "界定「誰在說話」與「對象是誰」，瞬間鎖定句子的主體與受體。",
+      "reflexTip": "印尼語不靠動詞變位辨識人稱，也無他/她性別區分；重點在分清正式/熟人與 kita（含你）vs kami（不含你）。",
+      "words": [
+        {
+          "id": "sk01",
+          "word": "saya",
+          "santai": "aku",
+          "syllables": "sa·ya",
+          "zh": "我（標準禮貌）",
+          "reflex": "對陌生人、客戶、長輩無腦用 saya，永遠安全得體。",
+          "exId": "Saya mau pesan kopi panas.",
+          "exZh": "我想點一杯熱咖啡。",
+          "trap": "正式場合避免用 aku；熟人則用 aku 更親切。"
+        },
+        {
+          "id": "sk02",
+          "word": "aku",
+          "santai": "gue (雅加達)",
+          "syllables": "a·ku",
+          "zh": "我（親友熟人）",
+          "reflex": "和朋友聊天、聽播客與流行歌時，80% 的「我」都是 aku。",
+          "exId": "Aku sudah sampai di depan stasiun.",
+          "exZh": "我已經到車站前面了。",
+          "trap": "寫正式信或對長輩應切回 saya。"
+        },
+        {
+          "id": "sk03",
+          "word": "kamu",
+          "santai": "lu (雅加達)",
+          "syllables": "ka·mu",
+          "zh": "你（平輩熟人）",
+          "reflex": "對同齡朋友用 kamu；對店員/長輩改叫 Kak / Mas / Mbak / Pak / Bu。",
+          "exId": "Kamu sudah makan belum?",
+          "exZh": "你吃過飯了沒？",
+          "trap": "對長輩直呼 kamu 不禮貌，請直接用稱謂 Pak/Bu。"
+        },
+        {
+          "id": "sk04",
+          "word": "Anda",
+          "santai": "Bapak / Ibu / Kak",
+          "syllables": "an·da",
+          "zh": "您（書面/公告/客服）",
+          "reflex": "閱讀公告、App 介面、新聞與商務信件時，Anda 代表禮貌的「您」。",
+          "exId": "Apakah Anda perlu bantuan?",
+          "exZh": "您需要協助嗎？",
+          "trap": "日常口語少用 Anda，對人稱呼 Pak/Bu/Kak 更自然。"
+        },
+        {
+          "id": "sk05",
+          "word": "dia",
+          "santai": "dia",
+          "syllables": "di·a",
+          "zh": "他 / 她（不分性別）",
+          "reflex": "看到 dia 不用煩惱男女，直接依上下文判斷即可。",
+          "exId": "Dia teman kerja saya di Jakarta.",
+          "exZh": "他是我在雅加達的同事。",
+          "trap": "印尼語沒有 he/she 之分，閱讀時靠上下文確認對象。"
+        },
+        {
+          "id": "sk06",
+          "word": "kita",
+          "santai": "kita",
+          "syllables": "ki·ta",
+          "zh": "我們（包含聽者）",
+          "reflex": "一想到「咱們一起」，條件反射立刻吐出 kita！",
+          "exId": "Yuk, kita pergi makan siang bareng.",
+          "exZh": "走吧，我們一起去吃午餐。",
+          "trap": "口訣：Ki-ta 是一體的（帶上對方）。"
+        },
+        {
+          "id": "sk07",
+          "word": "kami",
+          "santai": "kami",
+          "syllables": "ka·mi",
+          "zh": "我們（排除聽者）",
+          "reflex": "代表「我們這一方（不含你）」向對方說明時用 kami。",
+          "exId": "Kami dari Taiwan, baru sampai kemarin.",
+          "exZh": "我們來自台灣，昨天剛到。",
+          "trap": "口訣：Ka-mi 不帶你（向外人介紹自己團體）。"
+        },
+        {
+          "id": "sk08",
+          "word": "mereka",
+          "santai": "mereka",
+          "syllables": "me·re·ka",
+          "zh": "他們 / 她們",
+          "reflex": "指稱多數第三人，動詞完全不需加 s 或變形。",
+          "exId": "Mereka sedang rapat di kantor.",
+          "exZh": "他們正在辦公室開會。",
+          "trap": "後方名詞不需重複，直接接述語即可。"
+        },
+        {
+          "id": "sk09",
+          "word": "-nya",
+          "santai": "-nya",
+          "syllables": "nya",
+          "zh": "他/她的；那個（萬用尾綴）",
+          "reflex": "口語與閱讀最高頻神器！貼在名詞後表「它的/那個特定事物」。",
+          "exId": "Harganya berapa? Orangnya sudah datang.",
+          "exZh": "它的價格多少？那個人已經來了。",
+          "trap": "連寫在字尾（harganya），絕不拆開寫。"
+        },
+        {
+          "id": "sk10",
+          "word": "sendiri",
+          "santai": "sendirian",
+          "syllables": "sen·di·ri",
+          "zh": "自己 / 獨自",
+          "reflex": "放在人稱後面表「親自/自己」，放在動詞後表「獨自一人」。",
+          "exId": "Saya pergi ke Bali sendiri.",
+          "exZh": "我自己一個人去峇里島。",
+          "trap": "sendiri 強調「自己」，sendirian 強調「孤單獨自一人」。"
+        }
+      ]
+    },
+    {
+      "id": "time_aspect",
+      "no": 2,
+      "title": "2. 時間、體貌與頻率詞",
+      "icon": "⏳",
+      "mission": "印尼語沒有動詞時態變位！這 10 個骨架詞就是你完整的過去、現在、未來引擎。",
+      "reflexTip": "直接放在動詞前面即可切換時空（sudah makan 吃過了 / belum makan 還沒吃 / sedang makan 正在吃）。",
+      "words": [
+        {
+          "id": "sk11",
+          "word": "sudah",
+          "santai": "udah",
+          "syllables": "su·dah",
+          "zh": "已經（完成標記）",
+          "reflex": "表達「做完了/過去已經發生」，直接放動詞前！",
+          "exId": "Saya sudah bayar pakai QRIS.",
+          "exZh": "我已經用 QRIS 付完款了。",
+          "trap": "口語常念成 udah，聽力時要瞬間認出。"
+        },
+        {
+          "id": "sk12",
+          "word": "belum",
+          "santai": "belom",
+          "syllables": "be·lum",
+          "zh": "還沒（尚未，未來仍可能）",
+          "reflex": "凡是「還沒吃、還沒到、還沒結婚」，禁用 tidak，必用 belum！",
+          "exId": "Maaf, pesanan saya belum datang.",
+          "exZh": "不好意思，我點的餐還沒來。",
+          "trap": "問「吃飯沒」回答 Belum，比說 Tidak 自然一百倍。"
+        },
+        {
+          "id": "sk13",
+          "word": "sedang",
+          "santai": "lagi",
+          "syllables": "se·dang",
+          "zh": "正在（進行標記）",
+          "reflex": "書面閱讀見 sedang，街頭口語聽 lagi，都代表「正在做某事」。",
+          "exId": "Saya sedang mencari alamat ini. (口語: Lagi cari alamat ini)",
+          "exZh": "我正在找這個地址。",
+          "trap": "口語 lagi 也可表「再一次」（mau lagi），依位置判斷：動詞前=正在，動詞後=再一次。"
+        },
+        {
+          "id": "sk14",
+          "word": "akan",
+          "santai": "mau / bakal",
+          "syllables": "a·kan",
+          "zh": "將會（未來標記）",
+          "reflex": "新聞與正式敘述講未來用 akan，日常口語多用 mau 或 bakal。",
+          "exId": "Kereta akan berangkat jam delapan.",
+          "exZh": "火車將於八點出發。",
+          "trap": "口語直接說 Saya mau pergi besok 就很自然。"
+        },
+        {
+          "id": "sk15",
+          "word": "masih",
+          "santai": "masih",
+          "syllables": "ma·sih",
+          "zh": "仍然 / 還在",
+          "reflex": "一看到 masih 就知道狀態「持續到現在還沒結束」。",
+          "exId": "Apakah toko ini masih buka?",
+          "exZh": "這家店還開著嗎？",
+          "trap": "常與 belum 搭配對比：masih kerja（還在上班）。"
+        },
+        {
+          "id": "sk16",
+          "word": "sekarang",
+          "santai": "sekarang",
+          "syllables": "se·ka·rang",
+          "zh": "現在 / 立刻",
+          "reflex": "錨定當下時間點，可放句首或句尾。",
+          "exId": "Sekarang saya di jalan menuju hotel.",
+          "exZh": "我現在正在前往飯店的路上。",
+          "trap": "搭配 sampai sekarang（直到現在）閱讀超常見。"
+        },
+        {
+          "id": "sk17",
+          "word": "nanti",
+          "santai": "ntar",
+          "syllables": "nan·ti",
+          "zh": "等一下 / 稍後",
+          "reflex": "「待會聯絡、晚點再說」的萬用時間錨點。",
+          "exId": "Nanti saya hubungi kamu lagi ya.",
+          "exZh": "待會我再聯絡你喔。",
+          "trap": "口語常縮讀成 ntar，聽起來像「恩達」。"
+        },
+        {
+          "id": "sk18",
+          "word": "kemarin",
+          "santai": "kemarin",
+          "syllables": "ke·ma·rin",
+          "zh": "昨天（對照 hari ini 今天 / besok 明天）",
+          "reflex": "一放上 kemarin，整句自動變過去式，動詞零變形！",
+          "exId": "Kemarin hujan deras di Jakarta.",
+          "exZh": "昨天雅加達下大雨。",
+          "trap": "記住黃金時間鐵三角：kemarin（昨）· hari ini（今）· besok（明）。"
+        },
+        {
+          "id": "sk19",
+          "word": "sebelum",
+          "santai": "sebelum",
+          "syllables": "se·be·lum",
+          "zh": "在……之前（對照 setelah/sesudah 之後）",
+          "reflex": "看到 sebelum 立刻抓「先後順序」，後可直接接動詞或子句。",
+          "exId": "Sebelum makan, mari kita cuci tangan.",
+          "exZh": "吃飯之前，我們先洗手吧。",
+          "trap": "閱讀長句常以 Sebelum... / Setelah... 開頭切分事件軸。"
+        },
+        {
+          "id": "sk20",
+          "word": "biasanya",
+          "santai": "biasanya",
+          "syllables": "bi·a·sa·nya",
+          "zh": "通常 / 平常",
+          "reflex": "描述日常習慣與規律時，用 biasanya 起頭最道地。",
+          "exId": "Biasanya saya minum kopi tanpa gula.",
+          "exZh": "平常我都喝無糖咖啡。",
+          "trap": "字根是 biasa（平常）+ -nya；對照 sering（常常）、jarang（很少）。"
+        }
+      ]
+    },
+    {
+      "id": "connectors",
+      "no": 3,
+      "title": "3. 邏輯與連接詞",
+      "icon": "🔗",
+      "mission": "賦予句子靈魂！把破碎短語一秒升級成有因果、轉折、假設的成熟對話與長句閱讀。",
+      "reflexTip": "訓練條件反射：一聽到 tapi 準備反轉、聽到 karena 準備接理由、聽到 kalau 準備聽條件！",
+      "words": [
+        {
+          "id": "sk21",
+          "word": "dan",
+          "santai": "sama",
+          "syllables": "dan",
+          "zh": "和 / 而且",
+          "reflex": "並列兩個詞或子句；口語連接兩件事物時常改說 sama。",
+          "exId": "Saya pesan nasi goreng dan es teh tawar.",
+          "exZh": "我點一份炒飯和一杯無糖冰茶。",
+          "trap": "閱讀新聞幾乎全用 dan；口語點餐常聽 nasi sama ayam。"
+        },
+        {
+          "id": "sk22",
+          "word": "tapi",
+          "santai": "tapi",
+          "baku": "tetapi",
+          "syllables": "ta·pi",
+          "zh": "但是 / 不過",
+          "reflex": "看到 tapi 立刻切換「轉折」：前面說 A，後面一定反轉 B！",
+          "exId": "Makanannya enak, tapi agak terlalu pedas.",
+          "exZh": "食物很好吃，但稍微太辣了。",
+          "trap": "書面文章常見 tetapi 或 namun（然而），意思相通。"
+        },
+        {
+          "id": "sk23",
+          "word": "karena",
+          "santai": "soalnya",
+          "syllables": "ka·re·na",
+          "zh": "因為",
+          "reflex": "聽到 karena 或 soalnya，後面緊跟的就是「原因」！",
+          "exId": "Jalanan macet karena hujan deras.",
+          "exZh": "路上塞車是因為下大雨。",
+          "trap": "口語解釋理由超常用 soalnya（問題在於/因為）。"
+        },
+        {
+          "id": "sk24",
+          "word": "jadi",
+          "santai": "jadi / makanya",
+          "syllables": "ja·di",
+          "zh": "所以 / 因此",
+          "reflex": "用來收尾「結果」或重新確認結論（所以我們兩點見？）。",
+          "exId": "Hari ini libur, jadi kantor tutup.",
+          "exZh": "今天放假，所以辦公室沒開。",
+          "trap": "閱讀正式文章常見因此 oleh karena itu / sehingga。"
+        },
+        {
+          "id": "sk25",
+          "word": "kalau",
+          "santai": "kalo",
+          "baku": "jika / bila",
+          "syllables": "ka·lau",
+          "zh": "如果 / 要是 / 至於……",
+          "reflex": "假設條件與切換話題萬用神詞！「如果沒下雨……」「至於我……」。",
+          "exId": "Kalau tidak hujan, kita bisa jalan-jalan.",
+          "exZh": "如果沒下雨，我們可以去逛逛。",
+          "trap": "中文「如果……的話」只用一個 kalau 即可；閱讀常見 jika。"
+        },
+        {
+          "id": "sk26",
+          "word": "waktu",
+          "santai": "pas",
+          "baku": "ketika / saat",
+          "syllables": "wak·tu",
+          "zh": "當……的時候",
+          "reflex": "講故事、描述「當時發生某事」必用！口語極常說 pas。",
+          "exId": "Waktu saya sampai, rapat sudah mulai.",
+          "exZh": "當我到的時候，會議已經開始了。",
+          "trap": "閱讀新聞多用 saat 或 ketika，街頭聊天多用 pas。"
+        },
+        {
+          "id": "sk27",
+          "word": "walaupun",
+          "santai": "walaupun",
+          "baku": "meskipun",
+          "syllables": "wa·lau·pun",
+          "zh": "雖然 / 儘管",
+          "reflex": "看到 walaupun / meskipun，切記後方子句「不需」再加 tapi！",
+          "exId": "Walaupun jauh, tempat ini sangat nyaman.",
+          "exZh": "雖然很遠，這個地方非常舒服。",
+          "trap": "華語陷阱：不要寫成 Walaupun..., tapi...，標準印尼語二選一即可！"
+        },
+        {
+          "id": "sk28",
+          "word": "sambil",
+          "santai": "sambil",
+          "syllables": "sam·bil",
+          "zh": "一邊……一邊……",
+          "reflex": "同一主詞同時做兩個動作時，直接用 sambil 串起來。",
+          "exId": "Saya suka kerja sambil minum kopi.",
+          "exZh": "我喜歡一邊工作一邊喝咖啡。",
+          "trap": "若兩個動作是不同人做的「同時」，改用 sementara / sedangkan。"
+        },
+        {
+          "id": "sk29",
+          "word": "supaya",
+          "santai": "biar",
+          "baku": "agar",
+          "syllables": "su·pa·ya",
+          "zh": "為了 / 以便 / 讓……",
+          "reflex": "表達「目的」：做 A 是為了讓 B 發生。口語極常用 biar！",
+          "exId": "Berangkat lebih pagi supaya tidak macet.",
+          "exZh": "早一點出門以免塞車。",
+          "trap": "聽力聽到 biar cepat（為了快一點）立刻對應 supaya。"
+        },
+        {
+          "id": "sk30",
+          "word": "atau",
+          "santai": "atau",
+          "syllables": "a·tau",
+          "zh": "或者 / 還是",
+          "reflex": "點餐、付款、二選一提問必聽到的選擇連接詞。",
+          "exId": "Mau makan di sini atau dibungkus?",
+          "exZh": "要內用還是外帶？",
+          "trap": "結尾 au 發雙母音「奧」，聽起來流暢連讀。"
+        }
+      ]
+    },
+    {
+      "id": "space_prep",
+      "no": 4,
+      "title": "4. 位置與方向介詞",
+      "icon": "🧭",
+      "mission": "建立空間畫面與動作流向，拒絕死背繁瑣規則，直接綁定生活畫面。",
+      "reflexTip": "鐵三角：di（在某地·靜止）、ke（往某地·去向）、dari（從某地·來源），全部與名詞分開寫！",
+      "words": [
+        {
+          "id": "sk31",
+          "word": "di",
+          "santai": "di",
+          "syllables": "di",
+          "zh": "在……（靜態地點）",
+          "reflex": "接地點名詞時一律分寫（di rumah 在家），接動詞連寫才是被動（dibaca 被讀）。",
+          "exId": "Saya menunggu di depan lobi.",
+          "exZh": "我在大廳前面等。",
+          "trap": "寫作/閱讀必分清：di kantor（分寫=在辦公室）vs ditulis（連寫=被寫）。"
+        },
+        {
+          "id": "sk32",
+          "word": "ke",
+          "santai": "ke",
+          "syllables": "ke",
+          "zh": "去 / 往……（方向）",
+          "reflex": "搭配 pergi（去）、jalan（走）、belok（轉彎）指引移動終點。",
+          "exId": "Bus ini pergi ke bandara.",
+          "exZh": "這班公車開往機場。",
+          "trap": "地點介詞 ke 分寫（ke pasar），序數詞綴連寫（kedua 第二）。"
+        },
+        {
+          "id": "sk33",
+          "word": "dari",
+          "santai": "dari",
+          "syllables": "da·ri",
+          "zh": "從 / 來自 / 比……",
+          "reflex": "除了「來自某處」，也用於比較級 lebih murah dari（比……便宜）。",
+          "exId": "Berapa lama dari sini ke stasiun?",
+          "exZh": "從這裡到車站要多久？",
+          "trap": "也用來標時間起點：dari jam sembilan sampai jam lima。"
+        },
+        {
+          "id": "sk34",
+          "word": "untuk",
+          "santai": "buat",
+          "syllables": "un·tuk",
+          "zh": "為了 / 給……",
+          "reflex": "表達用途或受惠對象；口語極常用 buat 代替 untuk！",
+          "exId": "Kopi ini untuk saya, teh itu untuk kamu.",
+          "exZh": "這杯咖啡給我，那杯茶給你。",
+          "trap": "口語 buat 既是「製作」也是「為了/給」，依語境秒辨。"
+        },
+        {
+          "id": "sk35",
+          "word": "dengan",
+          "santai": "sama / pakai",
+          "syllables": "de·ngan",
+          "zh": "和……一起 / 用（工具）",
+          "reflex": "書面閱讀高頻詞！接人=和某人，接工具/方式=用某種方式。",
+          "exId": "Saya datang dengan teman saya.",
+          "exZh": "我和我的朋友一起來。",
+          "trap": "口語「和某人」常說 sama，「用工具」常說 pakai。"
+        },
+        {
+          "id": "sk36",
+          "word": "tentang",
+          "santai": "soal",
+          "syllables": "ten·tang",
+          "zh": "關於……",
+          "reflex": "討論話題、閱讀新聞標題與文章主旨時的高頻路標詞。",
+          "exId": "Kita perlu bicara tentang rencana besok.",
+          "exZh": "我們需要談談明天的計畫。",
+          "trap": "口語常說 ngobrol soal...（聊關於……的事）。"
+        },
+        {
+          "id": "sk37",
+          "word": "di depan",
+          "santai": "di depan",
+          "syllables": "di de·pan",
+          "zh": "在前面（對照 di belakang 在後面）",
+          "reflex": "叫車找司機、問路定地標最常說的空間骨架！",
+          "exId": "Saya tunggu di depan pintu masuk ya.",
+          "exZh": "我在入口前面等喔。",
+          "trap": "記住成對方位：depan（前）/ belakang（後）/ samping（旁）/ seberang（對面）。"
+        },
+        {
+          "id": "sk38",
+          "word": "di dalam",
+          "santai": "di dalam",
+          "syllables": "di da·lam",
+          "zh": "在裡面（對照 di luar 在外面）",
+          "reflex": "描述物件位置或室內/室外場景。",
+          "exId": "Kunci kamar ada di dalam tas.",
+          "exZh": "房間鑰匙在包包裡面。",
+          "trap": "dalam 單獨作形容詞是「深」，作介詞片語 di dalam 是「在裡面」。"
+        },
+        {
+          "id": "sk39",
+          "word": "di atas",
+          "santai": "di atas",
+          "syllables": "di a·tas",
+          "zh": "在上面（對照 di bawah 在下面）",
+          "reflex": "描述桌面、樓層或高低位置關係。",
+          "exId": "Paspornya ada di atas meja.",
+          "exZh": "護照在桌子上面。",
+          "trap": "di bawah 表示在下方，也常讀作「低於某價格」。"
+        },
+        {
+          "id": "sk40",
+          "word": "antara",
+          "santai": "di antara",
+          "syllables": "an·ta·ra",
+          "zh": "在……之間（對照 di dekat 在附近）",
+          "reflex": "閱讀與定位必備：兩個地點、時間或選項之中。",
+          "exId": "Hotelnya di antara bank dan kafe.",
+          "exZh": "飯店在銀行和咖啡廳之間。",
+          "trap": "常與 dan 連用：antara A dan B（在 A 與 B 之間）。"
+        }
+      ]
+    },
+    {
+      "id": "questions_core",
+      "no": 5,
+      "title": "5. 疑問、指示與核心否定詞",
+      "icon": "❓",
+      "mission": "對話的發動機！隨時提問、指認眼前事物，並精準區分印尼語兩大否定詞。",
+      "reflexTip": "學會這 10 個詞，就能對世界提出任何問題，並避開 90% 初學者最常犯的 tidak/bukan 錯誤。",
+      "words": [
+        {
+          "id": "sk41",
+          "word": "apa",
+          "santai": "apa",
+          "syllables": "a·pa",
+          "zh": "什麼（句首 apakah 表「是否」）",
+          "reflex": "問東西、問字義（Ini apa? 這是什麼？Artinya apa? 什麼意思？）。",
+          "exId": "Ini makanan apa? Rasanya enak sekali!",
+          "exZh": "這是什麼食物？味道超好吃！",
+          "trap": "apa 放句尾最自然（Kamu cari apa?），不必硬套英文倒裝。"
+        },
+        {
+          "id": "sk42",
+          "word": "siapa",
+          "santai": "siapa",
+          "syllables": "si·a·pa",
+          "zh": "誰",
+          "reflex": "問人名、問對方身分、問誰負責。",
+          "exId": "Maaf, nama Bapak siapa?",
+          "exZh": "請問先生您貴姓大名？",
+          "trap": "Siapa nama Anda?（正式）與 Nama kamu siapa?（日常）都正確。"
+        },
+        {
+          "id": "sk43",
+          "word": "di mana",
+          "santai": "di mana",
+          "syllables": "di ma·na",
+          "zh": "在哪裡（ke mana 去哪 / dari mana 從哪）",
+          "reflex": "問地點必備；一換前面介詞就能問「去哪」或「從哪來」。",
+          "exId": "Permisi, stasiun MRT di mana ya?",
+          "exZh": "不好意思，請問 MRT 車站在哪裡？",
+          "trap": "di mana 一定分開寫；放句首或句尾皆可。"
+        },
+        {
+          "id": "sk44",
+          "word": "kapan",
+          "santai": "kapan",
+          "syllables": "ka·pan",
+          "zh": "什麼時候",
+          "reflex": "約時間、問班次、問抵達日期。",
+          "exId": "Kapan pesawatnya berangkat?",
+          "exZh": "班機什麼時候起飛？",
+          "trap": "問具體「幾點」要用 Jam berapa?，問日期/時機用 Kapan。"
+        },
+        {
+          "id": "sk45",
+          "word": "kenapa",
+          "santai": "kenapa",
+          "baku": "mengapa",
+          "syllables": "ke·na·pa",
+          "zh": "為什麼",
+          "reflex": "日常對話 95% 用 kenapa；新聞書面則見 mengapa。",
+          "exId": "Kenapa hari ini jalanan sepi sekali?",
+          "exZh": "為什麼今天路上這麼空曠？",
+          "trap": "搭配回答必接 karena / soalnya（因為）。"
+        },
+        {
+          "id": "sk46",
+          "word": "bagaimana",
+          "santai": "gimana",
+          "syllables": "ba·gai·ma·na",
+          "zh": "怎麼樣 / 如何",
+          "reflex": "問方法、問感想、提建議！口語必聽懂 gimana。",
+          "exId": "Bagaimana cara bayar pakai QRIS? (口語: Gimana cara bayarnya?)",
+          "exZh": "要怎麼用 QRIS 付款？",
+          "trap": "口語幾乎都說 gimana，聽力反應一定要自動化！"
+        },
+        {
+          "id": "sk47",
+          "word": "ini",
+          "santai": "ini",
+          "syllables": "i·ni",
+          "zh": "這 / 這個",
+          "reflex": "遵循 D-M 後置法則！單獨放句首表主詞，修飾名詞時放「後面」：kopi ini。",
+          "exId": "Berapa harga baju ini?",
+          "exZh": "這件衣服多少錢？",
+          "trap": "千萬不要說 ini baju（這衣服），必須說 baju ini！"
+        },
+        {
+          "id": "sk48",
+          "word": "itu",
+          "santai": "itu",
+          "syllables": "i·tu",
+          "zh": "那 / 那個",
+          "reflex": "與 ini 相同，修飾名詞時一律放名詞後方：meja itu（那張桌子）。",
+          "exId": "Restoran itu sangat terkenal di Bandung.",
+          "exZh": "那家餐廳在萬隆非常有名。",
+          "trap": "閱讀長句常以 itu 收尾整個名詞片語（rumah besar yang baru itu）。"
+        },
+        {
+          "id": "sk49",
+          "word": "tidak",
+          "santai": "nggak / gak",
+          "syllables": "ti·dak",
+          "zh": "不（否定動詞/形容詞）",
+          "reflex": "看到動詞或形容詞要否定，立刻抓 tidak（口語 nggak/gak）！",
+          "exId": "Saya tidak mengerti. (口語: Aku nggak ngerti.)",
+          "exZh": "我不明白。",
+          "trap": "絕對不能用 tidak 否定名詞！說「不是老師」要用 bukan。"
+        },
+        {
+          "id": "sk50",
+          "word": "bukan",
+          "santai": "bukan",
+          "syllables": "bu·kan",
+          "zh": "不是（否定名詞/身分）",
+          "reflex": "看到名詞、人名、職業身分要否定，條件反射只選 bukan！",
+          "exId": "Dia bukan turis, dia tinggal di sini.",
+          "exZh": "他不是觀光客，他住在這裡。",
+          "trap": "也可用於反問確認：Enak, bukan?（很好吃，對吧？口語常用 kan?）。"
+        }
+      ]
+    }
+  ],
+  "coreVerbs20": [
+    {
+      "id": "v01",
+      "root": "pergi",
+      "santai": "pergi",
+      "baku": "pergi",
+      "zh": "去",
+      "seed": {
+        "id": "Saya mau pergi.",
+        "zh": "我想去。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Saya mau pergi besok pagi.",
+          "zh": "我想明天早上去。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Saya tidak mau pergi hari ini.",
+          "zh": "我今天不想去。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya mau pergi, tapi tidak punya waktu.",
+          "zh": "我想去，但是沒有時間。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya harus pergi sekarang karena ada rapat.",
+          "zh": "我現在必須走了，因為有會議。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau kamu mau pergi, kita bisa pergi bersama.",
+          "zh": "如果你想去，我們可以一起去。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Aku pengen pergi sih, tapi lagi nggak ada waktu.",
+          "zh": "我是滿想去的啦，但剛好沒時間。"
+        }
+      ]
+    },
+    {
+      "id": "v02",
+      "root": "datang",
+      "santai": "datang / dateng",
+      "baku": "datang",
+      "zh": "來 / 抵達",
+      "seed": {
+        "id": "Dia mau datang.",
+        "zh": "他想來。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Dia sudah datang kemarin sore.",
+          "zh": "他昨天傍晚就來了。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Teman saya belum datang sampai sekarang.",
+          "zh": "我朋友到現在還沒來。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Dia mau datang, tapi jalannya macet sekali.",
+          "zh": "他想來，但是路上非常塞車。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya datang lebih awal karena takut terlambat.",
+          "zh": "我提早來，因為怕遲到。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau kamu bisa datang, kabari saya ya.",
+          "zh": "如果你能來，通知我一聲喔。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Kok dia belum dateng juga ya?",
+          "zh": "他怎麼到現在還沒來啊？"
+        }
+      ]
+    },
+    {
+      "id": "v03",
+      "root": "mau",
+      "santai": "mau / pengen",
+      "baku": "ingin",
+      "zh": "想要 / 打算",
+      "seed": {
+        "id": "Saya mau makan.",
+        "zh": "我想吃東西。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Nanti malam saya mau makan sate ayam.",
+          "zh": "今晚我想吃雞肉沙嗲。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Saya tidak mau yang terlalu pedas.",
+          "zh": "我不要太辣的。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya mau beli ini, tapi harganya terlalu mahal.",
+          "zh": "我想買這個，但價格太貴了。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya mau istirahat karena capek sekali.",
+          "zh": "我想休息，因為非常累。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau mau pesan sekarang, silakan scan QR ini.",
+          "zh": "如果想現在點餐，請掃這個 QR 碼。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Aku lagi pengen es kopi susu aren deh.",
+          "zh": "我現在好想喝棕櫚糖拿鐵喔。"
+        }
+      ]
+    },
+    {
+      "id": "v04",
+      "root": "perlu",
+      "santai": "perlu / butuh",
+      "baku": "memerlukan",
+      "zh": "需要",
+      "seed": {
+        "id": "Saya perlu bantuan.",
+        "zh": "我需要幫忙。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Sekarang saya perlu istirahat sebentar.",
+          "zh": "我現在需要稍微休息一下。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Kamu tidak perlu khawatir, semuanya aman.",
+          "zh": "你不需要擔心，一切都很安全。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya perlu uang tunai, tapi ATM-nya rusak.",
+          "zh": "我需要現金，但提款機壞了。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Kita perlu payung karena langit sudah gelap.",
+          "zh": "我們需要雨傘，因為天已經黑了。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau perlu sesuatu, langsung bilang saya ya.",
+          "zh": "如果需要什麼，直接跟我說喔。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Proyek ini memerlukan waktu sekitar dua minggu.",
+          "zh": "這個專案需要大約兩週時間。"
+        }
+      ]
+    },
+    {
+      "id": "v05",
+      "root": "bisa",
+      "santai": "bisa",
+      "baku": "dapat",
+      "zh": "能 / 會 / 可以",
+      "seed": {
+        "id": "Saya bisa bicara bahasa Indonesia.",
+        "zh": "我會說印尼語。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Sekarang saya sudah bisa membaca berita sederhana.",
+          "zh": "現在我已經能讀簡單的新聞了。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Maaf, saya tidak bisa ikut rapat besok.",
+          "zh": "抱歉，我明天無法參加會議。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya bisa mengerti, tapi masih agak lambat bicara.",
+          "zh": "我聽得懂，但說話還是有點慢。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Bisa bayar pakai QRIS karena dompet saya tertinggal.",
+          "zh": "可以用 QRIS 付嗎，因為我錢包忘記帶了。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau bicara lebih pelan, saya bisa paham.",
+          "zh": "如果說慢一點，我就能聽懂。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Penumpang dapat membeli tiket melalui aplikasi.",
+          "zh": "乘客可以透過應用程式購票。"
+        }
+      ]
+    },
+    {
+      "id": "v06",
+      "root": "punya",
+      "santai": "punya",
+      "baku": "mempunyai / memiliki",
+      "zh": "有 / 擁有",
+      "seed": {
+        "id": "Saya punya ide.",
+        "zh": "我有一個點子。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Hari ini saya tidak punya jadwal sore.",
+          "zh": "我今天下午沒有行程。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Maaf, saya tidak punya uang kecil.",
+          "zh": "不好意思，我沒有零錢。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Dia punya banyak buku, tapi belum sempat baca.",
+          "zh": "他有很多書，但還沒空看。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya senang karena punya teman baru di Surabaya.",
+          "zh": "我很開心，因為在泗水有了新朋友。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau kamu punya rekomendasi restoran, kasih tahu ya.",
+          "zh": "如果你有推薦的餐廳，告訴我喔。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Indonesia memiliki lebih dari tujuh belas ribu pulau.",
+          "zh": "印尼擁有超過一萬七千座島嶼。"
+        }
+      ]
+    },
+    {
+      "id": "v07",
+      "root": "tahu",
+      "santai": "tahu",
+      "baku": "mengetahui",
+      "zh": "知道 / 了解",
+      "seed": {
+        "id": "Saya tahu tempat itu.",
+        "zh": "我知道那個地方。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Saya baru tahu berita itu hari ini.",
+          "zh": "我今天才知道那個消息。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Maaf, saya tidak tahu jalan ke sana.",
+          "zh": "不好意思，我不知道去那裡的路。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya tahu namanya, tapi lupa wajahnya.",
+          "zh": "我知道他的名字，但忘了他的長相。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya tahu kafe ini karena teman saya sering ke sini.",
+          "zh": "我知道這家咖啡店，因為我朋友常來。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau kamu tidak tahu artinya, coba tebak dulu dari konteksnya.",
+          "zh": "如果你不知道意思，先試著從語境猜猜看。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Aku nggak tahu deh dia jadi ikut atau nggak.",
+          "zh": "我也不知道他到底會不會去欸。"
+        }
+      ]
+    },
+    {
+      "id": "v08",
+      "root": "pikir",
+      "santai": "pikir / mikir",
+      "baku": "berpikir",
+      "zh": "想 / 認為 / 思考",
+      "seed": {
+        "id": "Saya pikir itu bagus.",
+        "zh": "我覺得那很好。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Saya masih berpikir tentang tawaran itu.",
+          "zh": "我還在考慮那個提議。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Jangan terlalu banyak berpikir, coba bicara saja!",
+          "zh": "別想太多，直接開口說就對了！"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Awalnya saya pikir susah, tapi ternyata mudah.",
+          "zh": "一開始我以為很難，但其實很簡單。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya pikir kita harus berangkat sekarang karena sudah sore.",
+          "zh": "我覺得我們現在得走了，因為已經傍晚了。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau dipikir-pikir, metode ini jauh lebih cepat.",
+          "zh": "仔細想想，這個方法快多了。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Kita perlu berpikir secara tenang sebelum mengambil keputusan.",
+          "zh": "做決定前我們需要冷靜思考。"
+        }
+      ]
+    },
+    {
+      "id": "v09",
+      "root": "buat",
+      "santai": "bikin",
+      "baku": "membuat",
+      "zh": "做 / 製作 / 造成",
+      "seed": {
+        "id": "Saya mau buat kopi.",
+        "zh": "我想泡咖啡。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Kemarin saya membuat catatan belajar sendiri.",
+          "zh": "昨天我自己做了學習筆記。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Jangan buat masalah yang tidak perlu.",
+          "zh": "不要製造不必要的麻煩。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya mau buat laporan, tapi Wi-Fi kantor mati.",
+          "zh": "我想做報告，但辦公室 Wi-Fi 斷了。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Hujan ini membuat jalanan sangat licin.",
+          "zh": "這場雨讓路面變得非常滑。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau kita membuat jadwal rutin, belajar jadi lebih ringan.",
+          "zh": "如果我們制定固定排程，學習會更輕鬆。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Bikin penasaran banget sih ceritanya!",
+          "zh": "這個故事真的讓人超好奇的啦！"
+        }
+      ]
+    },
+    {
+      "id": "v10",
+      "root": "ambil",
+      "santai": "ambil",
+      "baku": "mengambil",
+      "zh": "拿 / 取 / 拍(照)",
+      "seed": {
+        "id": "Saya mau ambil barang.",
+        "zh": "我想去拿東西。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Nanti sore saya ambil paket di resepsionis.",
+          "zh": "今天傍晚我去櫃檯領包裹。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Saya belum mengambil uang di ATM.",
+          "zh": "我還沒去提款機領錢。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya mau ambil foto, tapi baterai ponsel habis.",
+          "zh": "我想拍照，但手機沒電了。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Dia mengambil payung karena mendung.",
+          "zh": "他拿了雨傘，因為陰天了。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau kamu ke dapur, tolong ambilkan air minum ya.",
+          "zh": "如果你去廚房，幫我拿杯水好嗎？"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Pemerintah mengambil langkah baru untuk mengurangi kemacetan.",
+          "zh": "政府採取新措施以減緩塞車。"
+        }
+      ]
+    },
+    {
+      "id": "v11",
+      "root": "bawa",
+      "santai": "bawa",
+      "baku": "membawa",
+      "zh": "攜帶 / 帶來",
+      "seed": {
+        "id": "Saya bawa tas kecil.",
+        "zh": "我帶了一個小包包。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Besok saya akan membawa oleh-oleh dari Bali.",
+          "zh": "明天我會帶峇里島的伴手禮。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Aduh, saya lupa tidak bawa jaket.",
+          "zh": "哎呀，我忘記帶外套了。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya bawa laptop, tapi chargernya ketinggalan di rumah.",
+          "zh": "我帶了筆電，但充電器忘在家裡。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Bawa botol minum sendiri supaya lebih hemat.",
+          "zh": "自己帶水壺比較省錢。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau bawa koper besar, lebih nyaman naik taksi.",
+          "zh": "如果帶大行李箱，搭計程車比較舒服。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Perubahan ini membawa dampak positif bagi pelaku usaha kecil.",
+          "zh": "這項改變為小型商家帶來正面影響。"
+        }
+      ]
+    },
+    {
+      "id": "v12",
+      "root": "kasih",
+      "santai": "kasih",
+      "baku": "memberi / memberikan",
+      "zh": "給 / 告訴(kasih tahu)",
+      "seed": {
+        "id": "Tolong kasih saya waktu.",
+        "zh": "請給我一點時間。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Tadi sopir sudah kasih tahu lokasi parkirnya.",
+          "zh": "剛剛司機已經告訴我停車位置了。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Jangan kasih terlalu banyak gula ya.",
+          "zh": "不要加太多糖喔。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Dia kasih alamat, tapi titiknya kurang jelas.",
+          "zh": "他給了地址，但定位點不太清楚。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya kasih tip karena pelayanannya sangat ramah.",
+          "zh": "我給了小費，因為服務非常親切。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau sudah sampai, tolong kasih kabar ya.",
+          "zh": "如果到了，請報個平安喔。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Aplikasi ini memberikan informasi jadwal kereta secara langsung.",
+          "zh": "這個應用程式即時提供火車時刻資訊。"
+        }
+      ]
+    },
+    {
+      "id": "v13",
+      "root": "pakai",
+      "santai": "pakai / pake",
+      "baku": "memakai",
+      "zh": "使用 / 穿戴",
+      "seed": {
+        "id": "Saya pakai jaket biru.",
+        "zh": "我穿藍色外套。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Sekarang banyak warung sudah pakai QRIS.",
+          "zh": "現在很多小吃攤都已經用 QRIS 了。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Saya pesan mie goreng tidak pakai udang ya.",
+          "zh": "我點炒麵不要加蝦喔。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya mau pakai aplikasi ini, tapi sinyalnya lemah.",
+          "zh": "我想用這個 App，但訊號很弱。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya pakai sepatu olahraga karena mau jalan jauh.",
+          "zh": "我穿運動鞋，因為要走很多路。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau pakai MRT, dari sini hanya sepuluh menit.",
+          "zh": "如果搭 MRT，從這裡只要十分鐘。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Bisa bayar pake QRIS nggak, Kak?",
+          "zh": "請問可以用 QRIS 付款嗎？"
+        }
+      ]
+    },
+    {
+      "id": "v14",
+      "root": "cari",
+      "santai": "cari",
+      "baku": "mencari",
+      "zh": "尋找",
+      "seed": {
+        "id": "Saya sedang cari hotel.",
+        "zh": "我正在找飯店。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Dari pagi saya mencari kunci motor.",
+          "zh": "從早上起我就在找機車鑰匙。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Kamu cari apa? Kenapa belum ketemu?",
+          "zh": "你在找什麼？怎麼還沒找到？"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya cari kopi tanpa gula, tapi semuanya manis.",
+          "zh": "我找無糖咖啡，但全部都是甜的。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Kita cari tempat duduk dulu karena kafe ini ramai.",
+          "zh": "我們先找座位，因為這家咖啡廳很多人。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau mencari makanan lokal, coba datang ke pasar malam.",
+          "zh": "如果想找在地美食，試試去夜市吧。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Banyak wisatawan mencari pengalaman budaya yang autentik.",
+          "zh": "許多旅客尋找原汁原味的文化體驗。"
+        }
+      ]
+    },
+    {
+      "id": "v15",
+      "root": "lihat",
+      "santai": "lihat / liat",
+      "baku": "melihat",
+      "zh": "看 / 瞧見",
+      "seed": {
+        "id": "Boleh saya lihat menunya?",
+        "zh": "我可以看菜單嗎？"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Saya belum melihat pesan kamu di WhatsApp.",
+          "zh": "我還沒看到你的 WhatsApp 訊息。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Di sini gelap sekali, saya tidak bisa lihat jelas.",
+          "zh": "這裡好暗，我看不清楚。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya sudah lihat peta, tapi masih bingung arahnya.",
+          "zh": "我已經看過地圖，但還是搞不清方向。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya melihat jam terus karena takut ketinggalan kereta.",
+          "zh": "我一直看錶，因為怕錯過火車。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau dilihat dari harganya, barang ini cukup murah.",
+          "zh": "從價格來看，這個商品相當便宜。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Coba liat deh, pemandangannya keren banget!",
+          "zh": "你快看啦，這風景超帥的！"
+        }
+      ]
+    },
+    {
+      "id": "v16",
+      "root": "kerja",
+      "santai": "kerja",
+      "baku": "bekerja",
+      "zh": "工作 / 運作",
+      "seed": {
+        "id": "Saya kerja di Jakarta.",
+        "zh": "我在雅加達工作。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Hari ini saya kerja dari kafe saja.",
+          "zh": "今天我就在咖啡廳遠距工作。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Besok hari Minggu, saya tidak kerja.",
+          "zh": "明天星期天，我不用上班。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Dia bekerja sangat keras, tapi selalu tetap santai.",
+          "zh": "他工作非常努力，但總是保持從容。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya belajar bahasa Indonesia karena ingin bekerja sama dengan tim lokal.",
+          "zh": "我學印尼語是因為想和當地團隊合作。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau sudah selesai kerja, kita makan malam yuk.",
+          "zh": "如果下班了，我們去吃晚餐吧。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Sistem pembayaran digital ini bekerja dengan cepat dan aman.",
+          "zh": "這套數位支付系統運作迅速且安全。"
+        }
+      ]
+    },
+    {
+      "id": "v17",
+      "root": "tunggu",
+      "santai": "tunggu",
+      "baku": "menunggu",
+      "zh": "等待",
+      "seed": {
+        "id": "Tolong tunggu sebentar.",
+        "zh": "請稍等一下。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Saya sudah menunggu dua puluh menit di sini.",
+          "zh": "我已經在這裡等了二十分鐘。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Jangan tunggu saya kalau kamu mau berangkat duluan.",
+          "zh": "如果你想先出發，別等我。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya menunggu balasan, tapi belum ada kabar.",
+          "zh": "我在等回覆，但還沒有消息。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Kita tunggu di dalam saja karena di luar panas sekali.",
+          "zh": "我們在裡面等吧，因為外面非常熱。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau harus menunggu lama, saya pesan minum dulu ya.",
+          "zh": "如果要等很久，我先點杯飲料喔。"
+        },
+        {
+          "tag": "🗣️ 雅加達口語",
+          "id": "Bentar ya, aku lagi nunggu ojol di depan.",
+          "zh": "等一下喔，我正在前面等摩的。"
+        }
+      ]
+    },
+    {
+      "id": "v18",
+      "root": "rasa",
+      "santai": "rasa / ngerasa",
+      "baku": "merasa",
+      "zh": "感覺 / 覺得 / 味道",
+      "seed": {
+        "id": "Saya merasa lebih baik.",
+        "zh": "我感覺好多了。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Hari ini saya merasa jauh lebih percaya diri.",
+          "zh": "今天我覺得更有自信了。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Saya merasa tempat ini tidak terlalu mahal.",
+          "zh": "我覺得這個地方不會太貴。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Badan saya agak capek, tapi hati saya senang.",
+          "zh": "身體有點累，但心情很開心。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya merasa lapar karena tadi pagi belum sarapan.",
+          "zh": "我覺得餓了，因為今天早上還沒吃早餐。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau merasa kurang enak badan, segera istirahat ya.",
+          "zh": "如果覺得身體不舒服，趕快休息喔。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Banyak pembaca merasa cerita ini sangat dekat dengan kehidupan sehari-hari.",
+          "zh": "許多讀者覺得這個故事非常貼近日常生活。"
+        }
+      ]
+    },
+    {
+      "id": "v19",
+      "root": "bilang",
+      "santai": "bilang",
+      "baku": "mengatakan / berkata",
+      "zh": "說 / 告訴",
+      "seed": {
+        "id": "Dia bilang begitu.",
+        "zh": "他是這麼說的。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Tadi dokter bilang saya harus banyak minum air.",
+          "zh": "剛剛醫生說我必須多喝水。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Dia tidak bilang kapan akan pulang.",
+          "zh": "他沒說什麼時候回來。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Sopir bilang dekat, tapi ternyata tiga puluh menit.",
+          "zh": "司機說很近，但其實要三十分鐘。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Saya bilang terima kasih karena dia sangat membantu.",
+          "zh": "我跟他說謝謝，因為他幫了大忙。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau ada yang kurang jelas, langsung bilang saja.",
+          "zh": "如果有不清楚的地方，直接說就好。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Kepala stasiun mengatakan bahwa layanan sudah kembali normal.",
+          "zh": "站長表示服務已恢復正常。"
+        }
+      ]
+    },
+    {
+      "id": "v20",
+      "root": "taruh",
+      "santai": "taruh / taro",
+      "baku": "meletakkan",
+      "zh": "放 / 放置",
+      "seed": {
+        "id": "Taruh di sini saja.",
+        "zh": "放這裡就好。"
+      },
+      "fissions": [
+        {
+          "tag": "+時間詞",
+          "id": "Tadi saya taruh kunci di atas meja.",
+          "zh": "剛剛我把鑰匙放在桌子上了。"
+        },
+        {
+          "tag": "+否定",
+          "id": "Jangan taruh tas di lantai, nanti kotor.",
+          "zh": "不要把包包放地上，待會髒了。"
+        },
+        {
+          "tag": "+轉折 tapi",
+          "id": "Saya ingat taruh di tas, tapi sekarang tidak ada.",
+          "zh": "我記得放包包裡了，但現在不見了。"
+        },
+        {
+          "tag": "+因果 karena",
+          "id": "Taruh di kulkas supaya tetap dingin dan segar.",
+          "zh": "放進冰箱裡，好保持冰涼新鮮。"
+        },
+        {
+          "tag": "+條件 kalau",
+          "id": "Kalau paket sudah datang, tolong taruh di lobi ya.",
+          "zh": "如果包裹到了，請放在大廳喔。"
+        },
+        {
+          "tag": "📖 書面閱讀",
+          "id": "Silakan meletakkan barang bawaan di tempat yang disediakan.",
+          "zh": "請將隨身物品放置於指定位置。"
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "id": "ch01",
+      "category": "觀點起手式",
+      "baku": "Menurut saya, ...",
+      "santai": "Menurutku sih, ...",
+      "zh": "我覺得……／依我看……",
+      "usage": "職場與聊天接過話語權的第一起手式，完全不卡詞！",
+      "subs": [
+        {
+          "id": "Menurut saya, ide itu sangat bagus.",
+          "zh": "我覺得那個點子非常好。"
+        },
+        {
+          "id": "Menurut saya, kita sebaiknya tunggu sebentar.",
+          "zh": "依我看，我們最好先等一下。"
+        },
+        {
+          "id": "Menurutku sih, makanan di warung itu lebih enak.",
+          "zh": "我覺得那家小攤的食物比較好吃。"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "category": "觀點起手式",
+      "baku": "Saya rasa ...",
+      "santai": "Kayaknya ...",
+      "zh": "我感覺……／好像……",
+      "usage": "表達直覺判斷與委婉意見；口語 kayaknya（好像）出場率極高！",
+      "subs": [
+        {
+          "id": "Saya rasa harganya terlalu mahal.",
+          "zh": "我覺得價格太貴了。"
+        },
+        {
+          "id": "Kayaknya hari ini bakal hujan deh.",
+          "zh": "今天好像會下雨欸。"
+        },
+        {
+          "id": "Saya rasa kita perlu lebih banyak waktu.",
+          "zh": "我覺得我們需要更多時間。"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "category": "觀點起手式",
+      "baku": "Setahu saya, ...",
+      "santai": "Setahu aku, ...",
+      "zh": "據我所知……",
+      "usage": "分享資訊時保留彈性，聽起來像受過良好教育的母語者。",
+      "subs": [
+        {
+          "id": "Setahu saya, toko itu tutup jam sembilan.",
+          "zh": "據我所知，那家店九點關門。"
+        },
+        {
+          "id": "Setahu saya, mereka sudah pindah ke Bandung.",
+          "zh": "據我所知，他們已經搬去萬隆了。"
+        },
+        {
+          "id": "Setahu saya, tiketnya bisa dibeli online.",
+          "zh": "據我所知，門票可以在網路上買。"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "category": "觀點起手式",
+      "baku": "Yang penting ...",
+      "santai": "Yang penting ...",
+      "zh": "重要的是……",
+      "usage": "收斂討論焦點、安撫對方情緒的超高頻語塊。",
+      "subs": [
+        {
+          "id": "Yang penting kita sampai dengan selamat.",
+          "zh": "重要的是我們平安抵達。"
+        },
+        {
+          "id": "Yang penting jangan takut salah saat bicara.",
+          "zh": "重要的是開口說時不要怕犯錯。"
+        },
+        {
+          "id": "Yang penting harganya jelas sejak awal.",
+          "zh": "重要的是價格從一開始就講清楚。"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "category": "觀點起手式",
+      "baku": "Maksud saya ...",
+      "santai": "Maksudku ...",
+      "zh": "我的意思是……",
+      "usage": "對方沒聽懂或你想補充澄清時的溝通救命語塊。",
+      "subs": [
+        {
+          "id": "Maksud saya, kita bertemu di pintu utara.",
+          "zh": "我的意思是，我們在北門見面。"
+        },
+        {
+          "id": "Maksud saya bukan mahal, tapi porsinya kecil.",
+          "zh": "我的意思不是貴，而是份量太小。"
+        },
+        {
+          "id": "Maksudku, kamu nggak perlu buru-buru.",
+          "zh": "我的意思是，你不用趕時間。"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "category": "條件與保留",
+      "baku": "Tergantung ...",
+      "santai": "Tergantung ... sih",
+      "zh": "視……而定（It depends on...）",
+      "usage": "萬用緩衝回覆，直接接名詞或子句即可。",
+      "subs": [
+        {
+          "id": "Tergantung cuaca besok ya.",
+          "zh": "看明天的天氣喔。"
+        },
+        {
+          "id": "Tergantung jadwal kerja saya minggu ini.",
+          "zh": "視我這週的工作行程而定。"
+        },
+        {
+          "id": "Tergantung kamu mau makan pedas atau tidak.",
+          "zh": "看你想不想吃辣囉。"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "category": "條件與保留",
+      "baku": "Saya kurang yakin apakah ...",
+      "santai": "Aku nggak yakin ...",
+      "zh": "我不確定是否……",
+      "usage": "比直接說「我不知道」更禮貌且具專業度！",
+      "subs": [
+        {
+          "id": "Saya kurang yakin apakah itu ide yang bagus.",
+          "zh": "我不太確定那是個好主意。"
+        },
+        {
+          "id": "Saya kurang yakin apakah dia akan datang.",
+          "zh": "我不確定他會不會來。"
+        },
+        {
+          "id": "Aku nggak yakin kita punya cukup waktu.",
+          "zh": "我不確定我們時間夠不夠。"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "category": "條件與保留",
+      "baku": "Sebenarnya saya mau ..., tetapi ...",
+      "santai": "Sebenernya aku mau ..., tapi ...",
+      "zh": "其實我想……，但是……",
+      "usage": "委婉拒絕邀約或說明苦衷的黃金公式。",
+      "subs": [
+        {
+          "id": "Sebenarnya saya mau ikut, tetapi besok ada rapat pagi.",
+          "zh": "其實我想參加，但明天早上有會議。"
+        },
+        {
+          "id": "Sebenernya aku mau beli, tapi uangnya belum cukup.",
+          "zh": "其實我想買，但錢還不夠。"
+        },
+        {
+          "id": "Sebenarnya saya mau tinggal lebih lama, tetapi cuti sudah habis.",
+          "zh": "其實我想多待幾天，但特休用完了。"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "category": "條件與保留",
+      "baku": "Kalau tidak salah, ...",
+      "santai": "Kalau nggak salah, ...",
+      "zh": "如果我沒記錯的話……",
+      "usage": "回憶資訊、路線、時間時超常用的自然起手式。",
+      "subs": [
+        {
+          "id": "Kalau tidak salah, stasiunnya di sebelah kanan.",
+          "zh": "沒記錯的話，車站在右邊。"
+        },
+        {
+          "id": "Kalau nggak salah, harganya dua puluh lima ribu.",
+          "zh": "沒記錯的話，價格是兩萬五盾。"
+        },
+        {
+          "id": "Kalau tidak salah, kita pernah bertemu di Jakarta.",
+          "zh": "如果我沒記錯，我們在雅加達見過。"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "category": "解釋與推進",
+      "baku": "Masalahnya adalah ...",
+      "santai": "Masalahnya tuh ... / Soalnya ...",
+      "zh": "問題在於……／因為……",
+      "usage": "點出核心困難！口語 soalnya 幾乎每三句對話就會出現一次。",
+      "subs": [
+        {
+          "id": "Masalahnya adalah jalan menuju bandara sangat macet.",
+          "zh": "問題在於去機場的路非常塞。"
+        },
+        {
+          "id": "Maaf telat, soalnya tadi hujan deras banget.",
+          "zh": "抱歉遲到了，因為剛剛雨超大。"
+        },
+        {
+          "id": "Masalahnya, toko ini hanya menerima pembayaran QRIS.",
+          "zh": "問題是，這家店只接受 QRIS 付款。"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "category": "解釋與推進",
+      "baku": "Oleh karena itu, ...",
+      "santai": "Makanya ...",
+      "zh": "因此……／難怪……",
+      "usage": "書面閱讀見 oleh karena itu，口語必聽懂 makanya！",
+      "subs": [
+        {
+          "id": "Hujan sangat deras; oleh karena itu, acara ditunda.",
+          "zh": "雨下得非常大，因此活動延期。"
+        },
+        {
+          "id": "Oh, jalan ini ditutup! Makanya tadi macet banget.",
+          "zh": "喔這條路封閉了！難怪剛剛那麼塞。"
+        },
+        {
+          "id": "Makanya, besok kita berangkat lebih pagi ya.",
+          "zh": "所以嘛，明天我們早點出門喔。"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "category": "解釋與推進",
+      "baku": "Untungnya ...",
+      "santai": "Untungnya ...",
+      "zh": "幸好……",
+      "usage": "講生活經歷、旅遊小驚險時必備的轉折情緒詞。",
+      "subs": [
+        {
+          "id": "Untungnya saya bawa payung hari ini.",
+          "zh": "幸好我今天帶了雨傘。"
+        },
+        {
+          "id": "Untungnya keretanya belum berangkat.",
+          "zh": "幸好火車還沒開。"
+        },
+        {
+          "id": "Untungnya sopirnya sangat sabar dan ramah.",
+          "zh": "幸好司機非常有耐心又親切。"
+        }
+      ]
+    },
+    {
+      "id": "ch13",
+      "category": "解釋與推進",
+      "baku": "Sayangnya ...",
+      "santai": "Sayangnya ...",
+      "zh": "可惜的是……",
+      "usage": "與 untungnya 成對，委婉帶出遺憾消息。",
+      "subs": [
+        {
+          "id": "Sayangnya tiket untuk hari Sabtu sudah habis.",
+          "zh": "可惜星期六的票已經賣完了。"
+        },
+        {
+          "id": "Sayangnya saya tidak bisa hadir malam ini.",
+          "zh": "可惜我今晚無法出席。"
+        },
+        {
+          "id": "Sayangnya menu favorit saya sedang kosong.",
+          "zh": "可惜我最愛的餐點剛好賣完。"
+        }
+      ]
+    },
+    {
+      "id": "ch14",
+      "category": "互動與修復",
+      "baku": "Bagaimana kalau kita ...?",
+      "santai": "Gimana kalau kita ...?",
+      "zh": "不如我們……怎麼樣？",
+      "usage": "提出具體方案、約吃飯、調整行程最強語塊。",
+      "subs": [
+        {
+          "id": "Bagaimana kalau kita makan siang di dekat sini?",
+          "zh": "不如我們在附近吃午餐怎麼樣？"
+        },
+        {
+          "id": "Gimana kalau kita ketemu jam empat sore?",
+          "zh": "我們下午四點見怎麼樣？"
+        },
+        {
+          "id": "Bagaimana kalau kita coba naik MRT saja?",
+          "zh": "我們直接試試搭 MRT 怎麼樣？"
+        }
+      ]
+    },
+    {
+      "id": "ch15",
+      "category": "互動與修復",
+      "baku": "Apakah boleh kalau ...?",
+      "santai": "Boleh nggak kalau ...?",
+      "zh": "如果……可以嗎？",
+      "usage": "禮貌徵求同意（改口味、換座位、拍照、晚點結帳）。",
+      "subs": [
+        {
+          "id": "Apakah boleh kalau saya duduk di dekat jendela?",
+          "zh": "如果我坐窗邊可以嗎？"
+        },
+        {
+          "id": "Boleh nggak kalau kopinya sedikit es saja?",
+          "zh": "咖啡只要少冰可以嗎？"
+        },
+        {
+          "id": "Boleh nggak kalau kita bayar terpisah?",
+          "zh": "我們可以分開結帳嗎？"
+        }
+      ]
+    },
+    {
+      "id": "ch16",
+      "category": "互動與修復",
+      "baku": "Bisa diulangi lebih pelan?",
+      "santai": "Boleh diulang pelan-pelan, Kak?",
+      "zh": "可以慢一點再說一次嗎？",
+      "usage": "真實聽力實戰第一救命句！千萬別假裝聽懂。",
+      "subs": [
+        {
+          "id": "Maaf, bisa diulangi lebih pelan?",
+          "zh": "不好意思，可以慢一點再說一次嗎？"
+        },
+        {
+          "id": "Maaf, saya masih belajar bahasa Indonesia, bisa bicara lebih pelan?",
+          "zh": "不好意思，我還在學印尼語，可以說慢一點嗎？"
+        },
+        {
+          "id": "Boleh diulang harganya berapa tadi, Mas?",
+          "zh": "請問剛才說價格是多少，可以再說一次嗎？"
+        }
+      ]
+    },
+    {
+      "id": "ch17",
+      "category": "互動與修復",
+      "baku": "Artinya apa ya?",
+      "santai": "Itu artinya apa sih?",
+      "zh": "那是什麼意思啊？",
+      "usage": "把母語者直接變成你的免費老師！",
+      "subs": [
+        {
+          "id": "Kata \"macet\" artinya apa ya?",
+          "zh": "「macet」這個字是什麼意思？"
+        },
+        {
+          "id": "Maaf, kalimat ini artinya apa ya?",
+          "zh": "不好意思，這句話是什麼意思？"
+        },
+        {
+          "id": "Bahasa Indonesianya \"receipt\" apa ya?",
+          "zh": "「收據」的印尼文怎麼說？"
+        }
+      ]
+    },
+    {
+      "id": "ch18",
+      "category": "互動與修復",
+      "baku": "Jadi, kita sepakat ...?",
+      "santai": "Jadi, fix ya ...?",
+      "zh": "所以我們說定了……對吧？",
+      "usage": "對話收尾前重述時間地點，避免誤會！口語 fix 超常見。",
+      "subs": [
+        {
+          "id": "Jadi, kita bertemu jam dua di depan stasiun ya?",
+          "zh": "所以我們兩點在車站前面見對吧？"
+        },
+        {
+          "id": "Jadi, totalnya lima puluh ribu rupiah, benar?",
+          "zh": "所以總共是五萬印尼盾，對嗎？"
+        },
+        {
+          "id": "Jadi, fix ya kita berangkat besok pagi?",
+          "zh": "那確定囉，我們明天早上出發？"
+        }
+      ]
+    },
+    {
+      "id": "ch19",
+      "category": "閱讀邏輯框架",
+      "baku": "Selain itu, ...",
+      "santai": "Selain itu, ...",
+      "zh": "除此之外……",
+      "usage": "印尼新聞、文章與簡報最高頻的資訊疊加路標詞！",
+      "subs": [
+        {
+          "id": "MRT cepat dan bersih. Selain itu, harganya juga terjangkau.",
+          "zh": "MRT 又快又乾淨。除此之外，票價也很親民。"
+        },
+        {
+          "id": "Selain itu, pengunjung juga bisa mencoba kuliner khas daerah.",
+          "zh": "除此之外，遊客也可以品嘗在地特色美食。"
+        },
+        {
+          "id": "Selain kopi, kafe ini juga menjual roti buatan sendiri.",
+          "zh": "除了咖啡之外，這家咖啡廳也賣手工麵包。"
+        }
+      ]
+    },
+    {
+      "id": "ch20",
+      "category": "閱讀邏輯框架",
+      "baku": "Meskipun demikian, ...",
+      "santai": "Meski begitu, ...",
+      "zh": "儘管如此……",
+      "usage": "閱讀段落大轉折訊號：立刻預告作者要提出反面或補充觀點。",
+      "subs": [
+        {
+          "id": "Biayanya cukup tinggi. Meskipun demikian, kualitasnya sangat baik.",
+          "zh": "費用相當高。儘管如此，品質非常好。"
+        },
+        {
+          "id": "Meskipun demikian, banyak warga tetap memilih transportasi umum.",
+          "zh": "儘管如此，許多市民仍選擇大眾運輸。"
+        },
+        {
+          "id": "Meski begitu, kita tetap harus memeriksa jadwal terbaru.",
+          "zh": "話雖如此，我們仍必須確認最新時刻表。"
+        }
+      ]
+    },
+    {
+      "id": "ch21",
+      "category": "閱讀邏輯框架",
+      "baku": "Dengan kata lain, ...",
+      "santai": "Intinya, ...",
+      "zh": "換句話說……／總之……",
+      "usage": "閱讀時看到這個框架，後面就是作者幫你整理好的白話大意！",
+      "subs": [
+        {
+          "id": "Dengan kata lain, kita harus mendaftar sebelum hari Jumat.",
+          "zh": "換句話說，我們必須在週五前報名。"
+        },
+        {
+          "id": "Intinya, kita fokus dulu pada kata-kata yang paling sering muncul.",
+          "zh": "總之，我們先聚焦在最常出現的詞彙。"
+        },
+        {
+          "id": "Dengan kata lain, metode ini menghemat banyak waktu.",
+          "zh": "換句話說，這個方法省下大量時間。"
+        }
+      ]
+    },
+    {
+      "id": "ch22",
+      "category": "閱讀邏輯框架",
+      "baku": "Pada akhirnya, ...",
+      "santai": "Akhirnya, ...",
+      "zh": "最終……／最後終於……",
+      "usage": "故事與新聞報導收尾結論的核心標記。",
+      "subs": [
+        {
+          "id": "Pada akhirnya, mereka berhasil menyelesaikan proyek tepat waktu.",
+          "zh": "最終，他們成功準時完成了專案。"
+        },
+        {
+          "id": "Akhirnya, setelah mencari setengah jam, kami menemukan warung itu.",
+          "zh": "最後找了半小時，我們終於找到那家小吃攤。"
+        },
+        {
+          "id": "Pada akhirnya, kebiasaan harian lebih penting daripada bakat.",
+          "zh": "到頭來，每天的習慣比天賦更重要。"
+        }
+      ]
+    },
+    {
+      "id": "ch23",
+      "category": "閱讀邏輯框架",
+      "baku": "Berdasarkan ...",
+      "santai": "Dari ...",
+      "zh": "根據……",
+      "usage": "新聞報導、公告與商務報告每篇必出現的引用開頭。",
+      "subs": [
+        {
+          "id": "Berdasarkan laporan cuaca, sore ini akan turun hujan.",
+          "zh": "根據天氣預報，今天傍晚將會下雨。"
+        },
+        {
+          "id": "Berdasarkan pengalaman saya, belajar lewat cerita jauh lebih menyenangkan.",
+          "zh": "根據我的經驗，透過故事學習有趣得多。"
+        },
+        {
+          "id": "Berdasarkan data terbaru, pengguna QRIS terus meningkat.",
+          "zh": "根據最新數據，QRIS 使用者持續成長。"
+        }
+      ]
+    },
+    {
+      "id": "ch24",
+      "category": "閱讀邏輯框架",
+      "baku": "Tidak hanya ..., tetapi juga ...",
+      "santai": "Bukan cuma ..., tapi juga ...",
+      "zh": "不僅……而且也……",
+      "usage": "高階閱讀與口語最有說服力的對稱骨架！",
+      "subs": [
+        {
+          "id": "Bahasa Indonesia tidak hanya mudah dibaca, tetapi juga menyenangkan untuk dipelajari.",
+          "zh": "印尼語不僅好讀，學起來也很有趣。"
+        },
+        {
+          "id": "Bukan cuma murah, tapi rasanya juga enak banget!",
+          "zh": "不只便宜，而且味道也超讚！"
+        },
+        {
+          "id": "Aplikasi ini tidak hanya untuk pesan ojek, tetapi juga untuk pesan makanan.",
+          "zh": "這個 App 不只能叫摩的，還能叫外送美食。"
+        }
+      ]
+    }
+  ],
+  "parallelStories": [
+    {
+      "id": "ps-01",
+      "title": "Pagi yang Kacau di Jakarta（雅加達混亂的早晨）",
+      "level": "A1–A2 · 都市生活喜劇（呼應報告經典場景）",
+      "icon": "🚌",
+      "summary": "睡過頭、抓起毛衣衝出門卻在車上發現穿反，一路靠 Gojek、MRT 與熱心路人化解早晨危機！充滿超高頻日常對話與骨架詞。",
+      "paragraphs": [
+        {
+          "no": 1,
+          "zh": "今天早上我睡過頭了，因為昨晚我看電影看到很晚。我看了一眼手機，已經七點半了！我的會議八點半在市中心開始，所以我立刻從床上跳起來，抓起一件藍色毛衣，也沒吃早餐就衝出門。",
+          "id": "Pagi ini saya bangun kesiangan karena tadi malam saya menonton film sampai larut. Saya melihat ponsel, dan ternyata sudah jam setengah delapan! Rapat saya mulai jam setengah sembilan di pusat kota, jadi saya langsung melompat dari tempat tidur, mengambil sweter biru, lalu berlari keluar rumah tanpa sarapan.",
+          "sentences": [
+            {
+              "id": "Pagi ini saya bangun kesiangan karena tadi malam saya menonton film sampai larut.",
+              "zh": "今天早上我睡過頭了，因為昨晚我看電影看到很晚。"
+            },
+            {
+              "id": "Saya melihat ponsel, dan ternyata sudah jam setengah delapan!",
+              "zh": "我看了一眼手機，結果已經七點半了！"
+            },
+            {
+              "id": "Rapat saya mulai jam setengah sembilan di pusat kota, jadi saya langsung melompat dari tempat tidur, mengambil sweter biru, lalu berlari keluar rumah tanpa sarapan.",
+              "zh": "我的會議八點半在市中心開始，所以我立刻從床上跳起來，抓起一件藍色毛衣，也沒吃早餐就衝出門。"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "bangun kesiangan",
+              "question": "結合「看手機已七點半、立刻跳下床」的畫面，bangun kesiangan 是什麼意思？",
+              "options": [
+                "睡過頭（太晚起床）",
+                "吃太多早餐",
+                "提早出門散步"
+              ],
+              "answer": "睡過頭（太晚起床）",
+              "rootNote": "bangun（起床）+ ke-siang-an（太晚/到白天了）"
+            },
+            {
+              "phrase": "jam setengah delapan",
+              "question": "文中說會議在八點半（setengah sembilan），那 jam setengah delapan 是幾點？",
+              "options": [
+                "7:30",
+                "8:30",
+                "8:15"
+              ],
+              "answer": "7:30",
+              "rootNote": "setengah X = 差半小時到 X 點，所以 setengah delapan 是 7:30！"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "kesiangan",
+              "breakdown": "ke- + siang（白天）+ -an",
+              "meaning": "遭受/過度狀態 → 睡到天大亮（睡過頭）"
+            },
+            {
+              "form": "menonton",
+              "breakdown": "meN- + tonton（觀看，T 脫落）",
+              "meaning": "主動及物 → 觀看（電影/電視）"
+            },
+            {
+              "form": "mengambil",
+              "breakdown": "meN- + ambil（拿取）",
+              "meaning": "主動及物 → 抓起、拿取"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "zh": "外面正在下毛毛雨，而且大馬路已經開始塞車。我趕緊打開手機叫摩托車，幸好三分鐘後司機就到了。司機笑著問：「小姐，去哪裡？今天路上滿塞的喔。」我回答：「去 Sudirman 的 MRT 站，請快一點點喔大哥，因為我怕遲到！」",
+          "id": "Di luar sedang hujan gerimis, dan jalan besar sudah mulai macet. Saya segera membuka ponsel untuk memesan ojek, dan untungnya tiga menit kemudian sopir sudah sampai. Sopir bertanya sambil tersenyum, \"Ke mana, Kak? Hari ini jalannya cukup macet lho.\" Saya menjawab, \"Ke stasiun MRT Sudirman ya, Mas, agak cepat sedikit karena saya takut terlambat!\"",
+          "sentences": [
+            {
+              "id": "Di luar sedang hujan gerimis, dan jalan besar sudah mulai macet.",
+              "zh": "外面正在下毛毛雨，而且大馬路已經開始塞車。"
+            },
+            {
+              "id": "Saya segera membuka ponsel untuk memesan ojek, dan untungnya tiga menit kemudian sopir sudah sampai.",
+              "zh": "我趕緊打開手機叫摩托車，幸好三分鐘後司機就到了。"
+            },
+            {
+              "id": "Sopir bertanya sambil tersenyum, \"Ke mana, Kak? Hari ini jalannya cukup macet lho.\"",
+              "zh": "司機笑著問：「小姐，去哪裡？今天路上滿塞的喔。」"
+            },
+            {
+              "id": "Saya menjawab, \"Ke stasiun MRT Sudirman ya, Mas, agak cepat sedikit karena saya takut terlambat!\"",
+              "zh": "我回答：「去 Sudirman 的 MRT 站，請快一點點喔大哥，因為我怕遲到！」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "sambil tersenyum",
+              "question": "從司機親切問話的語氣判斷，sambil tersenyum 是什麼動作？",
+              "options": [
+                "一邊微笑著",
+                "一邊大喊著",
+                "一邊看手機"
+              ],
+              "answer": "一邊微笑著",
+              "rootNote": "sambil（一邊……一邊）+ ter-senyum（微笑）"
+            },
+            {
+              "phrase": "takut terlambat",
+              "question": "她請司機騎快一點，takut terlambat 是怕什麼？",
+              "options": [
+                "怕遲到",
+                "怕迷路",
+                "怕忘記帶錢"
+              ],
+              "answer": "怕遲到",
+              "rootNote": "takut（害怕）+ ter-lambat（延誤/遲到）"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "memesan",
+              "breakdown": "meN- + pesan（預訂/點單，P 脫落）",
+              "meaning": "主動及物 → 預訂、叫車"
+            },
+            {
+              "form": "bertanya",
+              "breakdown": "ber- + tanya（問）",
+              "meaning": "自發動作 → 詢問"
+            },
+            {
+              "form": "menjawab",
+              "breakdown": "meN- + jawab（回答）",
+              "meaning": "主動及物 → 回答"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "zh": "上了 MRT 之後，我終於鬆了一口氣，因為車廂又涼快又準時。然而，當我往車窗玻璃的倒影一看，我才驚覺自己竟然把毛衣穿反了，標籤正掛在胸前！旁邊一位阿姨輕聲提醒我：「妹子，妳的毛衣穿反囉。」我的臉瞬間漲紅，但還是笑著跟她道謝。",
+          "id": "Setelah naik MRT, saya akhirnya merasa lega karena gerbongnya sejuk dan tepat waktu. Namun, ketika saya melihat bayangan di kaca jendela, saya baru menyadari bahwa saya memakai sweter terbalik, dan labelnya tergantung di depan dada! Seorang ibu di sebelah saya berbisik pelan, \"Mbak, sweternya terbalik ya.\" Wajah saya langsung memerah, tetapi saya tetap tersenyum dan mengucapkan terima kasih kepadanya.",
+          "sentences": [
+            {
+              "id": "Setelah naik MRT, saya akhirnya merasa lega karena gerbongnya sejuk dan tepat waktu.",
+              "zh": "上了 MRT 之後，我終於鬆了一口氣，因為車廂又涼快又準時。"
+            },
+            {
+              "id": "Namun, ketika saya melihat bayangan di kaca jendela, saya baru menyadari bahwa saya memakai sweter terbalik, dan labelnya tergantung di depan dada!",
+              "zh": "然而，當我往車窗玻璃的倒影一看，我才驚覺自己竟然把毛衣穿反了，標籤正掛在胸前！"
+            },
+            {
+              "id": "Seorang ibu di sebelah saya berbisik pelan, \"Mbak, sweternya terbalik ya.\"",
+              "zh": "旁邊一位阿姨輕聲提醒我：「妹子，妳的毛衣穿反囉。」"
+            },
+            {
+              "id": "Wajah saya langsung memerah, tetapi saya tetap tersenyum dan mengucapkan terima kasih kepadanya.",
+              "zh": "我的臉瞬間漲紅，但還是笑著跟她道謝。"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "memakai sweter terbalik",
+              "question": "結合「標籤掛在胸前、臉漲紅」的畫面，terbalik 是什麼意思？",
+              "options": [
+                "穿反了／顛倒了",
+                "太小件了",
+                "弄濕了"
+              ],
+              "answer": "穿反了／顛倒了",
+              "rootNote": "ter-（狀態）+ balik（反面/轉回）→ 顛倒、反了"
+            },
+            {
+              "phrase": "baru menyadari",
+              "question": "看到玻璃倒影後，baru menyadari 代表什麼？",
+              "options": [
+                "才意識到／才發現",
+                "剛買了新衣服",
+                "準備要下車"
+              ],
+              "answer": "才意識到／才發現",
+              "rootNote": "baru（剛剛/才）+ meN-sadar-i（S 脫落：意識到）"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "menyadari",
+              "breakdown": "meN- + sadar（清醒/覺察，S 脫落）+ -i",
+              "meaning": "意識到、察覺到"
+            },
+            {
+              "form": "tergantung",
+              "breakdown": "ter- + gantung（掛）",
+              "meaning": "懸掛著（狀態）；也可作「取決於」"
+            },
+            {
+              "form": "mengucapkan",
+              "breakdown": "meN- + ucap（說出）+ -kan",
+              "meaning": "說出、致意（常搭 terima kasih）"
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "zh": "抵達車站後，我趕緊跑進洗手間把毛衣穿正，還順手在轉角買了一杯熱拿鐵。雖然早晨一開始一團混亂，但我竟然提早五分鐘到辦公室。我心想：幸好有 MRT 和那位好心的阿姨，今天一定會是順利的一天！",
+          "id": "Sesampainya di stasiun, saya segera masuk ke toilet untuk membenarkan sweter saya, lalu sempat membeli segelas kopi susu hangat di sudut jalan. Walaupun pagi ini awalnya sangat kacau, ternyata saya tiba di kantor lima menit lebih awal. Saya berpikir dalam hati: untungnya ada MRT dan ibu yang baik hati itu, hari ini pasti akan menjadi hari yang lancar!",
+          "sentences": [
+            {
+              "id": "Sesampainya di stasiun, saya segera masuk ke toilet untuk membenarkan sweter saya, lalu sempat membeli segelas kopi susu hangat di sudut jalan.",
+              "zh": "抵達車站後，我趕緊跑進洗手間把毛衣穿正，還順手在轉角買了一杯熱拿鐵。"
+            },
+            {
+              "id": "Walaupun pagi ini awalnya sangat kacau, ternyata saya tiba di kantor lima menit lebih awal.",
+              "zh": "雖然早晨一開始一團混亂，但我竟然提早五分鐘到辦公室。"
+            },
+            {
+              "id": "Saya berpikir dalam hati: untungnya ada MRT dan ibu yang baik hati itu, hari ini pasti akan menjadi hari yang lancar!",
+              "zh": "我心想：幸好有 MRT 和那位好心的阿姨，今天一定會是順利的一天！"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "lima menit lebih awal",
+              "question": "「雖然一開始混亂，但 ternyata（竟然）...」，lebih awal 是早到還是遲到？",
+              "options": [
+                "提早五分鐘",
+                "遲到五分鐘",
+                "等了五分鐘"
+              ],
+              "answer": "提早五分鐘",
+              "rootNote": "lebih（更）+ awal（早/開頭）→ 更早、提早"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "membenarkan",
+              "breakdown": "meN- + benar（正確）+ -kan",
+              "meaning": "整理好、改正"
+            },
+            {
+              "form": "membeli",
+              "breakdown": "meN- + beli（買）",
+              "meaning": "購買（B 為濁音不脫落）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ps-02",
+      "title": "Rapat Pertama dan Kopi Susu Aren（辦公室第一次簡報與棕櫚糖拿鐵）",
+      "level": "A2–B1 · 職場溝通 × 觀點骨架",
+      "icon": "☕",
+      "summary": "在雅加達與印尼同事開會討論新方案，實戰演練 Menurut saya、Tergantung、Masalahnya 等黃金起手式，以及會議正式語體與午休輕鬆口語的無縫切換。",
+      "paragraphs": [
+        {
+          "no": 1,
+          "zh": "今天是我在雅加達新團隊的第一次會議。開始前我有點緊張，因為大家都要用印尼語討論。同事 Budi 端來兩杯冰棕櫚糖拿鐵說：「先放鬆一下啦，別太緊張，這裡的人都很隨和的。」",
+          "id": "Hari ini adalah rapat pertama saya bersama tim baru di Jakarta. Sebelum mulai, saya agak gugup karena semua orang akan berdiskusi dalam bahasa Indonesia. Rekan kerja saya, Budi, membawa dua gelas es kopi susu aren sambil berkata, \"Santai saja dulu, jangan terlalu tegang, orang-orang di sini ramah semua kok.\"",
+          "sentences": [
+            {
+              "id": "Hari ini adalah rapat pertama saya bersama tim baru di Jakarta.",
+              "zh": "今天是我在雅加達新團隊的第一次會議。"
+            },
+            {
+              "id": "Sebelum mulai, saya agak gugup karena semua orang akan berdiskusi dalam bahasa Indonesia.",
+              "zh": "開始前我有點緊張，因為大家都要用印尼語討論。"
+            },
+            {
+              "id": "Rekan kerja saya, Budi, membawa dua gelas es kopi susu aren sambil berkata, \"Santai saja dulu, jangan terlalu tegang, orang-orang di sini ramah semua kok.\"",
+              "zh": "同事 Budi 端來兩杯冰棕櫚糖拿鐵說：「先放鬆一下啦，別太緊張，這裡的人都很隨和的。」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "agak gugup",
+              "question": "第一次用外語開會，同事勸你「別太緊繃（jangan terlalu tegang）」，agak gugup 是什麼情緒？",
+              "options": [
+                "有點緊張",
+                "非常生氣",
+                "很想睡覺"
+              ],
+              "answer": "有點緊張",
+              "rootNote": "agak（稍微/有點）+ gugup（緊張）"
+            },
+            {
+              "phrase": "rekan kerja",
+              "question": "一起在團隊開會、端咖啡給你的 Budi 是什麼關係？",
+              "options": [
+                "同事",
+                "房東",
+                "計程車司機"
+              ],
+              "answer": "同事",
+              "rootNote": "rekan（夥伴）+ kerja（工作）→ 工作夥伴/同事"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "berdiskusi",
+              "breakdown": "ber- + diskusi（討論）",
+              "meaning": "進行討論"
+            },
+            {
+              "form": "berkata",
+              "breakdown": "ber- + kata（話語）",
+              "meaning": "說道（書面敘述常見，口語常說 bilang）"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "zh": "會議中，主管 Ibu Sari 問我對新時程的看法。我深吸一口氣，用準備好的起手式回答：「依我看，這個方向很好。不過問題在於，我們只剩兩週時間，所以也許可以先完成最重要的部分。」",
+          "id": "Di tengah rapat, atasan kami, Ibu Sari, menanyakan pendapat saya tentang jadwal baru. Saya menarik napas dalam-dalam lalu menjawab dengan tenang, \"Menurut saya, arah ini sudah sangat baik. Namun masalahnya adalah kita hanya punya waktu dua minggu, jadi mungkin kita bisa menyelesaikan bagian yang paling penting terlebih dahulu.\"",
+          "sentences": [
+            {
+              "id": "Di tengah rapat, atasan kami, Ibu Sari, menanyakan pendapat saya tentang jadwal baru.",
+              "zh": "會議中，主管 Ibu Sari 問我對新時程的看法。"
+            },
+            {
+              "id": "Saya menarik napas dalam-dalam lalu menjawab dengan tenang, \"Menurut saya, arah ini sudah sangat baik.\"",
+              "zh": "我深吸一口氣，平靜回答：「依我看，這個方向已經很好了。」"
+            },
+            {
+              "id": "\"Namun masalahnya adalah kita hanya punya waktu dua minggu, jadi mungkin kita bisa menyelesaikan bagian yang paling penting terlebih dahulu.\"",
+              "zh": "「不過問題在於，我們只剩兩週時間，所以也許可以先完成最重要的部分。」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "menanyakan pendapat",
+              "question": "隨後主角用 Menurut saya（依我看）回答，menanyakan pendapat 是問什麼？",
+              "options": [
+                "詢問意見／看法",
+                "詢問薪水",
+                "詢問地址"
+              ],
+              "answer": "詢問意見／看法",
+              "rootNote": "meN-tanya-kan（T 脫落：詢問）+ pendapat（意見，字根 dapat）"
+            },
+            {
+              "phrase": "menyelesaikan",
+              "question": "剩兩週時間，要先 menyelesaikan 最重要的部分，是什麼動作？",
+              "options": [
+                "完成／解決",
+                "取消／放棄",
+                "影印／傳真"
+              ],
+              "answer": "完成／解決",
+              "rootNote": "meN- + selesai（結束/完成，S 脫落）+ -kan → 使完成"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "menarik",
+              "breakdown": "meN- + tarik（拉/吸，T 脫落）",
+              "meaning": "拉、吸（menarik napas 深吸一口氣）"
+            },
+            {
+              "form": "menyelesaikan",
+              "breakdown": "meN- + selesai + -kan",
+              "meaning": "完成某項任務"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "zh": "聽完之後，Ibu Sari 點頭微笑說：「這個建議很務實！那我們就照這個計畫執行，細節等午休後再確認。」走出會議室，Budi 立刻切換成輕鬆口語對我說：「剛剛講得超順欸！中午想吃什麼？不如我們去後面那條街吃巴東飯吧？」",
+          "id": "Setelah mendengar penjelasan itu, Ibu Sari mengangguk sambil tersenyum dan berkata, \"Saran ini sangat praktis! Jadi, kita jalankan sesuai rencana ini ya, detailnya kita pastikan lagi setelah istirahat siang.\" Begitu keluar dari ruang rapat, Budi langsung beralih ke gaya santai dan bilang, \"Tadi lancar banget ngomongnya! Siang ini mau makan apa? Gimana kalau kita makan nasi Padang di jalan belakang?\"",
+          "sentences": [
+            {
+              "id": "Setelah mendengar penjelasan itu, Ibu Sari mengangguk sambil tersenyum dan berkata, \"Saran ini sangat praktis!\"",
+              "zh": "聽完解釋之後，Ibu Sari 點頭微笑說：「這個建議非常務實！」"
+            },
+            {
+              "id": "\"Jadi, kita jalankan sesuai rencana ini ya, detailnya kita pastikan lagi setelah istirahat siang.\"",
+              "zh": "「那我們就照這個計畫執行，細節午休後再確認喔。」"
+            },
+            {
+              "id": "Begitu keluar dari ruang rapat, Budi langsung beralih ke gaya santai dan bilang, \"Tadi lancar banget ngomongnya! Siang ini mau makan apa? Gimana kalau kita makan nasi Padang di jalan belakang?\"",
+              "zh": "一走出會議室，Budi 立刻切換輕鬆口語說：「剛剛講超順的欸！今天中午想吃什麼？不如我們去後面那條街吃巴東飯？」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "penjelasan",
+              "question": "Ibu Sari 聽完主角的 penjelasan 後點頭稱讚，這個名詞字根是 jelas（清楚），意思是？",
+              "options": [
+                "解釋／說明",
+                "抱怨／批評",
+                "電話留言"
+              ],
+              "answer": "解釋／說明",
+              "rootNote": "peN- + jelas（清楚）+ -an → 解釋、說明"
+            },
+            {
+              "phrase": "lancar banget ngomongnya",
+              "question": "Budi 誇讚主角開會表現，lancar banget ngomongnya 是稱讚什麼？",
+              "options": [
+                "說話非常流利順暢",
+                "字寫得很漂亮",
+                "咖啡泡得很好喝"
+              ],
+              "answer": "說話非常流利順暢",
+              "rootNote": "lancar（流暢）+ banget（超/很，口語）+ ngomong（說話，口語）"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "jalankan",
+              "breakdown": "jalan（走/運行）+ -kan",
+              "meaning": "執行、推動（計畫）"
+            },
+            {
+              "form": "pastikan",
+              "breakdown": "pasti（確定）+ -kan",
+              "meaning": "確認、確保"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ps-03",
+      "title": "Salah Naik Kereta ke Bandung（搭錯車的萬隆小插曲）",
+      "level": "A2 · 旅遊突發 × 問路與溝通修復",
+      "icon": "🚆",
+      "summary": "在車站上錯月台、靠「Bisa diulangi lebih pelan?」和站務員溝通改票，體會印尼人的熱情與實用交通閱讀字彙。",
+      "paragraphs": [
+        {
+          "no": 1,
+          "zh": "星期六早上，我打算從雅加達搭火車去萬隆看朋友。車站非常熱鬧，廣播聲又很快，所以我沒聽清楚月台號碼。我跟著一群乘客走上二號月台，差點就搭上往萬丹的車！",
+          "id": "Pada hari Sabtu pagi, saya berencana naik kereta dari Jakarta ke Bandung untuk mengunjungi teman. Stasiun sangat ramai dan pengumumannya cukup cepat, jadi saya tidak mendengar nomor peron dengan jelas. Saya mengikuti sekelompok penumpang ke peron dua, dan hampir saja naik kereta menuju Banten!",
+          "sentences": [
+            {
+              "id": "Pada hari Sabtu pagi, saya berencana naik kereta dari Jakarta ke Bandung untuk mengunjungi teman.",
+              "zh": "星期六早上，我打算從雅加達搭火車去萬隆拜訪朋友。"
+            },
+            {
+              "id": "Stasiun sangat ramai dan pengumumannya cukup cepat, jadi saya tidak mendengar nomor peron dengan jelas.",
+              "zh": "車站非常熱鬧而且廣播相當快，所以我沒聽清楚月台號碼。"
+            },
+            {
+              "id": "Saya mengikuti sekelompok penumpang ke peron dua, dan hampir saja naik kereta menuju Banten!",
+              "zh": "我跟著一群乘客走到二號月台，差點就搭上開往萬丹的火車！"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "pengumumannya",
+              "question": "在熱鬧的車站裡語速很快、讓人沒聽清月台號碼的 pengumuman 是什麼？",
+              "options": [
+                "廣播／公告",
+                "咖啡機",
+                "售票機"
+              ],
+              "answer": "廣播／公告",
+              "rootNote": "peN- + umum（公共/公布）+ -an → 公告、廣播"
+            },
+            {
+              "phrase": "hampir saja",
+              "question": "幸好後來沒搭錯，hampir saja naik kereta 是指？",
+              "options": [
+                "差一點就搭上了",
+                "已經搭了兩小時",
+                "絕對不會搭"
+              ],
+              "answer": "差一點就搭上了",
+              "rootNote": "hampir（幾乎/差點）+ saja（只是/就）"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "mengunjungi",
+              "breakdown": "meN- + kunjung（拜訪，K 脫落）+ -i",
+              "meaning": "拜訪、造訪"
+            },
+            {
+              "form": "mengikuti",
+              "breakdown": "meN- + ikut（跟隨）+ -i",
+              "meaning": "跟隨、參加"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "zh": "幸好我上車前先問了門口的站務員：「不好意思先生，這班車是去萬隆的嗎？」站務員立刻笑著搖頭：「不是喔，這班去萬丹。去萬隆的火車在四號月台，十分鐘後發車！」我因為太緊張沒聽清細節，便禮貌地問：「抱歉，可以慢一點再說一次嗎？」",
+          "id": "Untungnya sebelum masuk kereta, saya bertanya dulu kepada petugas di dekat pintu, \"Permisi Pak, apakah kereta ini ke Bandung?\" Petugas langsung menggeleng sambil tersenyum, \"Bukan, ini ke Banten. Kereta ke Bandung ada di peron empat, berangkat sepuluh menit lagi!\" Karena agak panik saya kurang menangkap detailnya, jadi saya bertanya dengan sopan, \"Maaf Pak, bisa diulangi lebih pelan?\"",
+          "sentences": [
+            {
+              "id": "Untungnya sebelum masuk kereta, saya bertanya dulu kepada petugas di dekat pintu, \"Permisi Pak, apakah kereta ini ke Bandung?\"",
+              "zh": "幸好上車前，我先問了門口的站務員：「不好意思先生，這班車去萬隆嗎？」"
+            },
+            {
+              "id": "Petugas langsung menggeleng sambil tersenyum, \"Bukan, ini ke Banten. Kereta ke Bandung ada di peron empat, berangkat sepuluh menit lagi!\"",
+              "zh": "站務員立刻笑著搖頭：「不是，這班去萬丹。去萬隆的車在四號月台，再十分鐘發車！」"
+            },
+            {
+              "id": "Karena agak panik saya kurang menangkap detailnya, jadi saya bertanya dengan sopan, \"Maaf Pak, bisa diulangi lebih pelan?\"",
+              "zh": "因為有點慌我沒聽清細節，所以我禮貌地問：「抱歉先生，可以慢一點再說一次嗎？」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "petugas",
+              "question": "站在車門邊回答月台資訊並指引乘客的人，字根是 tugas（任務），petugas 是誰？",
+              "options": [
+                "工作人員／站務員",
+                "餐廳廚師",
+                "路邊攤販"
+              ],
+              "answer": "工作人員／站務員",
+              "rootNote": "pe-（人）+ tugas（任務）→ 執勤人員、站務員"
+            },
+            {
+              "phrase": "sepuluh menit lagi",
+              "question": "站務員催你快去四號月台，sepuluh menit lagi 是指？",
+              "options": [
+                "再過十分鐘",
+                "已經過了十分鐘",
+                "只要十分鐘車程"
+              ],
+              "answer": "再過十分鐘",
+              "rootNote": "時間長度 + lagi = 再過……時間"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "menangkap",
+              "breakdown": "meN- + tangkap（抓住，T 脫落）",
+              "meaning": "抓住、聽懂捕捉（資訊）"
+            },
+            {
+              "form": "diulangi",
+              "breakdown": "di-（被動）+ ulang（重複）+ -i",
+              "meaning": "被重說一次"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "zh": "站務員很有耐心地放慢語速指給我看：「直走過這座橋，然後右轉，四號月台就在那裡。」我一路快步走過去，果然準時坐上正確的座位。窗外風景慢慢從高樓變成翠綠的山丘，我心想：敢開口發問，比背再多單字都有用！",
+          "id": "Petugas itu dengan sabar memelankan suaranya dan menunjuk arah, \"Lurus saja lewat jembatan ini, lalu belok kanan, peron empat ada di sana.\" Saya berjalan cepat ke sana, dan akhirnya berhasil duduk di kursi yang benar tepat waktu. Di luar jendela, pemandangan pelan-pelan berubah dari gedung tinggi menjadi bukit hijau. Saya berpikir: berani bertanya ternyata jauh lebih berguna daripada hanya menghafal banyak kata!",
+          "sentences": [
+            {
+              "id": "Petugas itu dengan sabar memelankan suaranya dan menunjuk arah, \"Lurus saja lewat jembatan ini, lalu belok kanan, peron empat ada di sana.\"",
+              "zh": "站務員耐心地放慢語速並指引方向：「直走過這座橋，然後右轉，四號月台就在那裡。」"
+            },
+            {
+              "id": "Saya berjalan cepat ke sana, dan akhirnya berhasil duduk di kursi yang benar tepat waktu.",
+              "zh": "我快步走過去，最後終於準時坐上正確的座位。"
+            },
+            {
+              "id": "Di luar jendela, pemandangan pelan-pelan berubah dari gedung tinggi menjadi bukit hijau. Saya berpikir: berani bertanya ternyata jauh lebih berguna daripada hanya menghafal banyak kata!",
+              "zh": "窗外風景慢慢從高樓變成翠綠山丘。我想：敢於開口發問，原來比只背一堆單字有用多了！"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "pemandangan",
+              "question": "透過火車窗外看到從高樓變成綠山丘的 pemandangan 是什麼？",
+              "options": [
+                "風景／景色",
+                "火車票價",
+                "天氣預報"
+              ],
+              "answer": "風景／景色",
+              "rootNote": "peN- + pandang（望/看，P 脫落）+ -an → 風景"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "berhasil",
+              "breakdown": "ber- + hasil（結果/成果）",
+              "meaning": "成功達成"
+            },
+            {
+              "form": "menghafal",
+              "breakdown": "meN- + hafal（背誦）",
+              "meaning": "背誦記憶"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ps-04",
+      "title": "Makan Malam di Warung dan Salah Paham Harga（夜市小攤晚餐與價格小誤會）",
+      "level": "A1–A2 · 美食點餐 × 數字與人情味",
+      "icon": "🍜",
+      "summary": "在日惹夜市小吃攤點沙嗲與冰茶、學會分辨 ribuan（千位）價格與 QRIS 結帳，化解一場可愛的數字誤會。",
+      "paragraphs": [
+        {
+          "no": 1,
+          "zh": "傍晚在日惹逛完街後，我餓得肚子咕嚕叫，走進一家熱鬧的街邊小吃攤。老闆娘親切地招呼：「快請坐妹子，想點什麼？」我看著牆上的手寫菜單說：「我要一份雞肉炒飯、微辣就好，再加一杯無糖冰茶。」",
+          "id": "Sore hari setelah jalan-jalan di Yogyakarta, perut saya sudah sangat lapar, jadi saya masuk ke sebuah warung kaki lima yang ramai. Ibu penjual menyapa dengan ramah, \"Silakan duduk, Mbak, mau pesan apa?\" Saya melihat menu tulisan tangan di dinding lalu berkata, \"Saya mau nasi goreng ayam satu, sedikit pedas saja ya Bu, dan es teh tawar satu.\"",
+          "sentences": [
+            {
+              "id": "Sore hari setelah jalan-jalan di Yogyakarta, perut saya sudah sangat lapar, jadi saya masuk ke sebuah warung kaki lima yang ramai.",
+              "zh": "傍晚在日惹逛完街後，我肚子已經非常餓，便走進一家熱鬧的路邊小攤。"
+            },
+            {
+              "id": "Ibu penjual menyapa dengan ramah, \"Silakan duduk, Mbak, mau pesan apa?\"",
+              "zh": "老闆娘親切招呼：「請坐妹子，想點什麼？」"
+            },
+            {
+              "id": "Saya melihat menu tulisan tangan di dinding lalu berkata, \"Saya mau nasi goreng ayam satu, sedikit pedas saja ya Bu, dan es teh tawar satu.\"",
+              "zh": "我看著牆上手寫菜單說：「我要一份雞肉炒飯，微辣就好喔阿姨，再一杯無糖冰茶。」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "es teh tawar",
+              "question": "點飲料時不想喝太甜，es teh tawar 的 tawar 是什麼意思？",
+              "options": [
+                "無糖／原味淡的",
+                "加雙倍糖",
+                "去冰熱的"
+              ],
+              "answer": "無糖／原味淡的",
+              "rootNote": "es（冰）+ teh（茶）+ tawar（無味/無糖），對照 manis（甜）"
+            },
+            {
+              "phrase": "tulisan tangan",
+              "question": "掛在傳統小攤牆上的 menu tulisan tangan 是什麼菜單？",
+              "options": [
+                "手寫菜單",
+                "電子螢幕菜單",
+                "外文菜單"
+              ],
+              "answer": "手寫菜單",
+              "rootNote": "tulis（寫）+ -an（結果名詞：文字）+ tangan（手）→ 手寫"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "penjual",
+              "breakdown": "peN- + jual（賣）",
+              "meaning": "賣家、攤販老闆"
+            },
+            {
+              "form": "menyapa",
+              "breakdown": "meN- + sapa（問候，S 脫落）",
+              "meaning": "打招呼、寒暄"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "zh": "炒飯香氣撲鼻，我吃得非常滿足。結帳時我問：「阿姨，請問總共多少錢？」老闆娘回答：「Dua puluh tiga ribu（兩萬三千盾）。」我一開始聽成「兩千三」，嚇了一跳以為怎麼這麼便宜，還趕緊又確認一次：「是兩萬三千印尼盾，對嗎？」",
+          "id": "Nasi gorengnya harum sekali dan saya makan dengan sangat puas. Saat membayar, saya bertanya, \"Bu, total semuanya berapa ya?\" Ibu itu menjawab, \"Dua puluh tiga ribu.\" Awalnya saya salah dengar menjadi dua ribu tiga ratus, jadi saya kaget karena mengira terlalu murah, lalu cepat-cepat memastikan lagi, \"Dua puluh tiga ribu rupiah, benar ya Bu?\"",
+          "sentences": [
+            {
+              "id": "Nasi gorengnya harum sekali dan saya makan dengan sangat puas.",
+              "zh": "炒飯非常香，我吃得非常滿足。"
+            },
+            {
+              "id": "Saat membayar, saya bertanya, \"Bu, total semuanya berapa ya?\" Ibu itu menjawab, \"Dua puluh tiga ribu.\"",
+              "zh": "結帳時我問：「阿姨，全部總共多少錢？」老闆娘回答：「兩萬三千。」"
+            },
+            {
+              "id": "Awalnya saya salah dengar menjadi dua ribu tiga ratus, jadi saya kaget karena mengira terlalu murah, lalu cepat-cepat memastikan lagi, \"Dua puluh tiga ribu rupiah, benar ya Bu?\"",
+              "zh": "一開始我聽錯成兩千三，嚇了一跳以為太便宜了，趕緊再確認：「是兩萬三千印尼盾，對吧阿姨？」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "salah dengar",
+              "question": "把兩萬三聽成兩千三，salah dengar 是指？",
+              "options": [
+                "聽錯了",
+                "說太快了",
+                "忘記帶錢"
+              ],
+              "answer": "聽錯了",
+              "rootNote": "salah（錯）+ dengar（聽）→ 聽錯（對照 salah paham 誤會）"
+            },
+            {
+              "phrase": "memastikan lagi",
+              "question": "怕搞錯金額所以再問一次「benar ya Bu?」，memastikan lagi 是？",
+              "options": [
+                "再次確認",
+                "要求打折",
+                "取消點餐"
+              ],
+              "answer": "再次確認",
+              "rootNote": "meN- + pasti（確定，P 脫落）+ -kan → 確認"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "membayar",
+              "breakdown": "meN- + bayar（付款）",
+              "meaning": "付款、結帳"
+            },
+            {
+              "form": "mengira",
+              "breakdown": "meN- + kira（猜測/以為，K 脫落）",
+              "meaning": "以為、猜想"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "zh": "老闆娘哈哈大笑說：「對啦，兩萬三千，大概台幣四十五塊而已！可以掃這裡的 QRIS 喔。」我掃碼付款後，笑著把手機螢幕拿給她看確認完成。離開前她還塞給我一小包炸蝦餅：「送妳路上吃，路上小心喔！」",
+          "id": "Ibu penjual tertawa ramah sambil berkata, \"Iya benar, dua puluh tiga ribu! Bisa bayar pakai QRIS di sini kok.\" Setelah saya memindai kode dan membayar, saya menunjukkan layar ponsel untuk memastikan pembayaran sudah masuk. Sebelum saya pergi, beliau memberi sebungkus kecil kerupuk, \"Ini buat camilan di jalan, hati-hati di jalan ya!\"",
+          "sentences": [
+            {
+              "id": "Ibu penjual tertawa ramah sambil berkata, \"Iya benar, dua puluh tiga ribu! Bisa bayar pakai QRIS di sini kok.\"",
+              "zh": "老闆娘親切大笑說：「對啦，兩萬三千！這裡可以用 QRIS 付喔。」"
+            },
+            {
+              "id": "Setelah saya memindai kode dan membayar, saya menunjukkan layar ponsel untuk memastikan pembayaran sudah masuk.",
+              "zh": "我掃碼付款後，出示手機螢幕確認款項已入帳。"
+            },
+            {
+              "id": "Sebelum saya pergi, beliau memberi sebungkus kecil kerupuk, \"Ini buat camilan di jalan, hati-hati di jalan ya!\"",
+              "zh": "離開前她給了我一小包蝦餅：「這給妳當路上零食，路上小心喔！」"
+            }
+          ],
+          "guessTargets": [
+            {
+              "phrase": "menunjukkan layar ponsel",
+              "question": "用 QRIS 付款完畢後，為了讓老闆確認入帳，menunjukkan layar ponsel 是什麼動作？",
+              "options": [
+                "給她看手機螢幕",
+                "把手機關機",
+                "打電話給朋友"
+              ],
+              "answer": "給她看手機螢幕",
+              "rootNote": "meN-tunjuk-kan（T 脫落：展示/出示）+ layar（螢幕）+ ponsel（手機）"
+            }
+          ],
+          "affixNotes": [
+            {
+              "form": "pembayaran",
+              "breakdown": "peN- + bayar（付）+ -an",
+              "meaning": "付款（名詞）"
+            },
+            {
+              "form": "sebungkus",
+              "breakdown": "se-（一）+ bungkus（包）",
+              "meaning": "一包（量詞結構）"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "microStories": [
+    {
+      "id": "ms-01",
+      "title": "Budi Mau Kopi, Tapi Belum Punya Waktu",
+      "zhTitle": "Budi 想喝咖啡，但一直沒時間",
+      "level": "極簡語序 Lv.1",
+      "targets": [
+        "mau",
+        "tapi",
+        "belum",
+        "pergi",
+        "karena",
+        "di"
+      ],
+      "lines": [
+        {
+          "id": "Pagi ini Budi mau minum kopi di rumah.",
+          "zh": "今天早上 Budi 想在家喝咖啡。"
+        },
+        {
+          "id": "Tapi kopi di rumah sudah habis, jadi dia belum minum kopi.",
+          "zh": "但家裡的咖啡喝完了，所以他還沒喝咖啡。"
+        },
+        {
+          "id": "Budi mau pergi ke kafe dekat rumah.",
+          "zh": "Budi 想去家附近的咖啡店。"
+        },
+        {
+          "id": "Tapi Budi belum punya waktu karena dia harus pergi ke kantor.",
+          "zh": "但 Budi 還沒時間，因為他必須去辦公室。"
+        },
+        {
+          "id": "Di kantor, Budi mau buat kopi lagi.",
+          "zh": "在辦公室裡，Budi 又想泡咖啡。"
+        },
+        {
+          "id": "Tapi air panas di kantor belum siap karena mesinnya masih mati.",
+          "zh": "但辦公室的熱水還沒好，因為機器還沒開。"
+        },
+        {
+          "id": "Siang ini teman Budi pergi ke warung kopi di depan kantor.",
+          "zh": "中午 Budi 的朋友去辦公室對面的咖啡攤。"
+        },
+        {
+          "id": "Teman itu bertanya, \"Budi, kamu mau kopi? Kamu belum minum kopi ya?\"",
+          "zh": "朋友問：「Budi，你要咖啡嗎？你還沒喝咖啡對吧？」"
+        },
+        {
+          "id": "Budi tersenyum lebar, \"Mau banget! Dari pagi saya mau kopi, tapi belum sempat.\"",
+          "zh": "Budi 開心大笑：「超想！從早上我就想喝咖啡，但一直沒空。」"
+        },
+        {
+          "id": "Akhirnya Budi minum kopi panas di kantor, dan kerjanya jadi sangat lancar!",
+          "zh": "最後 Budi 終於在辦公室喝到熱咖啡，工作變得超順利！"
+        }
+      ]
+    },
+    {
+      "id": "ms-02",
+      "title": "Rina Cari Kamar Dekat Stasiun",
+      "zhTitle": "Rina 在車站附近找房子",
+      "level": "極簡語序 Lv.1",
+      "targets": [
+        "cari",
+        "di",
+        "ke",
+        "dari",
+        "kalau",
+        "tidak"
+      ],
+      "lines": [
+        {
+          "id": "Rina sedang cari kamar baru di Jakarta.",
+          "zh": "Rina 正在雅加達找新房間。"
+        },
+        {
+          "id": "Dia mau kamar yang dekat dari stasiun MRT.",
+          "zh": "她想要離 MRT 車站很近的房間。"
+        },
+        {
+          "id": "Kalau kamar dekat dari stasiun, dia tidak perlu naik motor jauh ke kantor.",
+          "zh": "如果房間離車站近，她就不用騎車大老遠去辦公室。"
+        },
+        {
+          "id": "Hari Senin Rina pergi ke daerah selatan untuk cari kamar.",
+          "zh": "星期一 Rina 去南區找房間。"
+        },
+        {
+          "id": "Di sana kamarnya bagus, tapi terlalu mahal dan jauh dari pasar.",
+          "zh": "那裡的房間不錯，但太貴而且離市場太遠。"
+        },
+        {
+          "id": "Hari Selasa Rina cari kamar lagi di dekat stasiun lain.",
+          "zh": "星期二 Rina 又在另一個車站附近找房間。"
+        },
+        {
+          "id": "Kamar kedua murah, tapi tidak ada jendela dan tidak ada Wi-Fi.",
+          "zh": "第二間房很便宜，但沒有窗戶也沒有 Wi-Fi。"
+        },
+        {
+          "id": "Kalau tidak ada Wi-Fi, Rina tidak bisa kerja dari kamar.",
+          "zh": "如果沒有 Wi-Fi，Rina 就不能在房間工作。"
+        },
+        {
+          "id": "Hari Rabu teman Rina bilang ada kamar bersih di dekat stasiun tengah.",
+          "zh": "星期三 Rina 的朋友說中央車站附近有乾淨房間。"
+        },
+        {
+          "id": "Rina langsung pergi ke sana, dan hari itu juga dia tidak perlu cari kamar lagi!",
+          "zh": "Rina 立刻趕去那裡，當天起她就不用再找房子了！"
+        }
+      ]
+    },
+    {
+      "id": "ms-03",
+      "title": "Kita Pergi ke Pasar atau ke Pantai?",
+      "zhTitle": "我們去市場還是去海邊？",
+      "level": "極簡語序 Lv.2",
+      "targets": [
+        "kita",
+        "bisa",
+        "kalau",
+        "atau",
+        "jadi",
+        "sambil"
+      ],
+      "lines": [
+        {
+          "id": "Hari Minggu pagi, Sari bertanya kepada teman-temannya, \"Hari ini kita pergi ke mana?\"",
+          "zh": "星期天早上，Sari 問朋友們：「今天我們要去哪裡？」"
+        },
+        {
+          "id": "Andi berkata, \"Kita bisa pergi ke pantai, atau kita bisa pergi ke pasar pagi.\"",
+          "zh": "Andi 說：「我們可以去海邊，或者去早市。」"
+        },
+        {
+          "id": "Kalau kita pergi ke pantai, kita bisa jalan-jalan sambil minum air kelapa.",
+          "zh": "如果我們去海邊，我們可以一邊散步一邊喝椰子水。"
+        },
+        {
+          "id": "Kalau kita pergi ke pasar, kita bisa cari buah segar sambil sarapan bubur ayam.",
+          "zh": "如果我們去市場，我們可以一邊找新鮮水果一邊吃雞肉粥早餐。"
+        },
+        {
+          "id": "Tiba-tiba langit mendung, jadi mungkin sebentar lagi hujan.",
+          "zh": "突然天空陰暗下來，所以等一下可能會下雨。"
+        },
+        {
+          "id": "Andi bilang, \"Kalau hujan, kita tidak bisa duduk lama di pantai.\"",
+          "zh": "Andi 說：「如果下雨，我們不能在海邊久坐。」"
+        },
+        {
+          "id": "Sari setuju, \"Jadi lebih baik kita pergi ke pasar dulu sekarang!\"",
+          "zh": "Sari 同意：「所以我們現在先去市場比較好！」"
+        },
+        {
+          "id": "Di pasar, mereka makan bubur ayam hangat sambil mengobrol seru.",
+          "zh": "在市場裡，他們一邊吃熱騰騰的雞肉粥一邊開心聊天。"
+        },
+        {
+          "id": "Siang hari cuaca jadi cerah lagi, jadi sore nanti kita tetap bisa pergi ke pantai!",
+          "zh": "中午天氣又放晴了，所以傍晚我們還是可以去海邊！"
+        }
+      ]
+    },
+    {
+      "id": "ms-04",
+      "title": "Telepon dari Ibu di Surabaya",
+      "zhTitle": "來自泗水媽媽的電話",
+      "level": "極簡語序 Lv.2",
+      "targets": [
+        "sudah",
+        "belum",
+        "masih",
+        "nanti",
+        "bilang",
+        "untuk"
+      ],
+      "lines": [
+        {
+          "id": "Malam ini ibu menelepon Dito dari Surabaya.",
+          "zh": "今晚媽媽從泗水打電話給 Dito。"
+        },
+        {
+          "id": "Ibu langsung bertanya, \"Dito, kamu sudah makan malam belum?\"",
+          "zh": "媽媽直接問：「Dito，你吃晚餐了沒？」"
+        },
+        {
+          "id": "Dito bilang, \"Belum, Bu, saya masih di jalan pulang dari kantor.\"",
+          "zh": "Dito 說：「還沒，媽，我還在下班回家的路上。」"
+        },
+        {
+          "id": "Ibu bilang, \"Nanti sesampainya di rumah, langsung makan ya, jangan lupa istirahat.\"",
+          "zh": "媽媽說：「待會回到家馬上吃飯喔，別忘了休息。」"
+        },
+        {
+          "id": "Dito menjawab, \"Iya Bu, nanti saya beli nasi ayam untuk makan malam.\"",
+          "zh": "Dito 回答：「好喔媽，待會我去買雞肉飯當晚餐。」"
+        },
+        {
+          "id": "Ibu bertanya lagi, \"Tiket kereta untuk liburan bulan depan sudah dibeli belum?\"",
+          "zh": "媽媽又問：「下個月放假的火車票買好了沒？」"
+        },
+        {
+          "id": "Dito bilang, \"Sudah, Bu! Kemarin saya sudah beli tiket untuk pulang ke Surabaya.\"",
+          "zh": "Dito 說：「已經買了，媽！昨天我就買好回泗水的票了。」"
+        },
+        {
+          "id": "Ibu sangat senang, \"Bagus! Nanti Ibu masak soto ayam spesial untuk kamu.\"",
+          "zh": "媽媽超開心：「太好了！到時候媽媽煮特製雞湯麵給你吃。」"
+        }
+      ]
+    }
+  ],
+  "newsDigests": [
+    {
+      "id": "news-01",
+      "category": "🚇 雅加達交通日報",
+      "title": "Jumlah Penumpang MRT Jakarta Meningkat, Layanan Digital Diperluas",
+      "zhTitle": "雅加達 MRT 乘客數成長，數位服務全面擴張",
+      "date": "Berita Harian · 交通與生活",
+      "paragraphs": [
+        {
+          "id": "Jumlah penumpang MRT Jakarta terus meningkat pada bulan ini karena banyak warga memilih transportasi umum untuk menghindari kemacetan. Di setiap stasiun, petugas membantu penumpang yang baru pertama kali mencoba layanan kereta modern ini.",
+          "zh": "本月雅加達 MRT 乘客數持續增加，因許多市民選擇大眾運輸以避開塞車。在每一座車站，工作人員都會協助初次體驗這項現代化列車服務的乘客。"
+        },
+        {
+          "id": "Pengelola MRT juga memperbarui layanan pembayaran di pintu masuk stasiun. Sekarang, penumpang dapat menggunakan kartu elektronik maupun pembayaran QRIS melalui ponsel sehingga antrean di stasiun menjadi jauh lebih cepat.",
+          "zh": "MRT 營運方也升級了車站入口的付款服務。現在，乘客可以使用電子票卡或手機 QRIS 付款，讓車站的排隊速度大幅加快。"
+        },
+        {
+          "id": "Selain mempercepat pembayaran, pihak pengelola berencana menambah jadwal kereta pada jam sibuk pagi dan sore. Dengan layanan yang semakin nyaman dan stasiun yang bersih, jumlah penumpang diperkirakan akan terus bertambah.",
+          "zh": "除了加速付款，營運方也計畫在早晚尖峰時段增加列車班次。憑藉日益舒適的服務與整潔的車站，預估乘客人數將持續成長。"
+        }
+      ],
+      "wordMeta": {
+        "penumpang": {
+          "zh": "乘客",
+          "root": "peN- + tumpang（搭乘）",
+          "note": "交通新聞最高頻詞！"
+        },
+        "stasiun": {
+          "zh": "車站",
+          "root": "外來詞 station",
+          "note": "搭 MRT、KRL、長途火車必讀詞。"
+        },
+        "layanan": {
+          "zh": "服務",
+          "root": "layan（服務）+ -an",
+          "note": "新聞、銀行、App 公告極高頻名詞。"
+        },
+        "pembayaran": {
+          "zh": "付款／支付",
+          "root": "peN- + bayar（付）+ -an",
+          "note": "與數位經濟、QRIS 高度綁定。"
+        },
+        "kereta": {
+          "zh": "火車／列車",
+          "root": "kereta（車）",
+          "note": "kereta api = 火車，kereta cepat = 高鐵。"
+        },
+        "mrt": {
+          "zh": "雅加達捷運",
+          "root": "專名",
+          "note": "Moda Raya Terpadu。"
+        },
+        "jumlah": {
+          "zh": "數量／總數",
+          "root": "jumlah",
+          "note": "新聞與結帳都極常見（jumlah pembayaran 付款總額）。"
+        }
+      }
+    },
+    {
+      "id": "news-02",
+      "category": "💳 數位經濟簡報",
+      "title": "Pedagang Pasar Tradisional Semakin Nyaman Menggunakan Pembayaran QRIS",
+      "zhTitle": "傳統市場攤商愈來愈習慣使用 QRIS 掃碼付款",
+      "date": "Ekonomi Digital · 消費趨勢",
+      "paragraphs": [
+        {
+          "id": "Di berbagai pasar tradisional di Indonesia, semakin banyak pedagang mulai menyediakan kode QRIS di meja jualan mereka. Para pedagang merasa pembayaran digital ini sangat praktis karena mereka tidak lagi repot mencari uang kembalian untuk pembeli.",
+          "zh": "在印尼各地的傳統市場中，愈來愈多攤商開始在攤位桌上擺放 QRIS 掃碼牌。攤商們覺得這種數位支付非常方便，因為他們不再需要費心為買家找零錢。"
+        },
+        {
+          "id": "Bagi pembeli, membayar di pasar dengan QRIS juga jauh lebih cepat dan aman. Pembeli cukup membuka aplikasi bank atau dompet digital, memindai kode pedagang, lalu memeriksa jumlah pembayaran sebelum menekan tombol konfirmasi.",
+          "zh": "對買家來說，在市場用 QRIS 付款也快得多且更安全。買家只需打開銀行 App 或電子錢包、掃描攤商的 QR 碼，並在按下確認鍵前核對付款金額即可。"
+        },
+        {
+          "id": "Menurut laporan terbaru, jumlah transaksi QRIS di pasar rakyat meningkat tajam sepanjang tahun ini. Banyak pedagang berharap layanan pembayaran digital tetap mudah digunakan oleh pembeli dari segala usia.",
+          "zh": "根據最新報告，今年民間市場的 QRIS 交易量大幅上升。許多攤商希望數位支付服務能持續讓各年齡層的買家都輕鬆使用。"
+        }
+      ],
+      "wordMeta": {
+        "pedagang": {
+          "zh": "攤商／商家",
+          "root": "pe- + dagang（做生意）",
+          "note": "市場與經濟新聞核心人物名詞。"
+        },
+        "pasar": {
+          "zh": "市場",
+          "root": "pasar（市場）",
+          "note": "pasar tradisional 傳統市場、pasar malam 夜市。"
+        },
+        "pembayaran": {
+          "zh": "付款／支付",
+          "root": "peN- + bayar + -an",
+          "note": "高頻抽象名詞。"
+        },
+        "pembeli": {
+          "zh": "買家／顧客",
+          "root": "peN- + beli（買）",
+          "note": "與 penjual（賣家）成對記憶。"
+        },
+        "qris": {
+          "zh": "印尼全國統一 QR 支付標準",
+          "root": "專名",
+          "note": "讀作「kris」或「Q-R-I-S」。"
+        },
+        "digital": {
+          "zh": "數位的",
+          "root": "借詞",
+          "note": "dompet digital = 電子錢包。"
+        }
+      }
+    },
+    {
+      "id": "news-03",
+      "category": "🌦️ 天氣與咖啡生活",
+      "title": "Musim Hujan Tiba, Kedai Kopi Lokal Ramai Pengunjung Saat Sore",
+      "zhTitle": "雨季來臨，在地咖啡店傍晚時段湧入人潮",
+      "date": "Gaya Hidup · 城市生活",
+      "paragraphs": [
+        {
+          "id": "Memasuki musim hujan, cuaca di sejumlah kota besar sering berubah menjadi mendung dan turun hujan pada sore hari. Saat hujan mulai turun, banyak pekerja kantor memilih mampir ke kedai kopi terdekat sambil menunggu jalanan tidak terlalu macet.",
+          "zh": "進入雨季後，多座大城市的天氣經常在傍晚轉陰並下起雨。當雨開始下時，許多上班族選擇順道去最近的咖啡店，一邊等路上沒那麼塞車。"
+        },
+        {
+          "id": "Pemilik kedai kopi mengatakan bahwa pesanan minuman hangat meningkat selama musim hujan. Selain kopi susu aren hangat, pengunjung juga sering memesan teh jahe dan pisang goreng hangat untuk dinikmati bersama teman.",
+          "zh": "咖啡店老闆表示，雨季期間熱飲訂單明顯增加。除了熱棕櫚糖拿鐵，顧客也常點熱薑茶與熱炸香蕉與朋友共享。"
+        },
+        {
+          "id": "Meskipun cuaca sering hujan, suasana di kedai kopi lokal justru terasa semakin hangat dan akrab. Banyak pengunjung memanfaatkan waktu sore di kedai kopi untuk membaca buku, menyelesaikan pekerjaan, atau sekadar beristirahat.",
+          "zh": "儘管天氣常下雨，在地咖啡店的氣氛反而顯得更加溫暖親切。許多顧客善用傍晚在咖啡店的時間看書、完成工作，或單純休息片刻。"
+        }
+      ],
+      "wordMeta": {
+        "hujan": {
+          "zh": "雨／下雨",
+          "root": "hujan",
+          "note": "musim hujan 雨季、hujan deras 大雨。"
+        },
+        "kopi": {
+          "zh": "咖啡",
+          "root": "kopi",
+          "note": "kedai kopi 咖啡店、kopi susu 拿鐵。"
+        },
+        "kedai": {
+          "zh": "小店／咖啡館",
+          "root": "kedai",
+          "note": "新聞與招牌高頻詞，比 kafe 更具在地感。"
+        },
+        "hangat": {
+          "zh": "溫暖的／溫熱的",
+          "root": "hangat",
+          "note": "可形容飲料（溫熱）也可形容氣氛（溫馨）。"
+        },
+        "pengunjung": {
+          "zh": "訪客／顧客",
+          "root": "peN- + kunjung（拜訪，K 脫落）",
+          "note": "觀光、店家、展覽新聞必讀高頻詞！"
+        },
+        "sore": {
+          "zh": "傍晚／下午三點後",
+          "root": "sore",
+          "note": "雅加達下班塞車與聚會關鍵時段。"
+        },
+        "musim": {
+          "zh": "季節",
+          "root": "musim",
+          "note": "musim hujan 雨季、musim kemarau 乾季。"
+        }
+      }
+    },
+    {
+      "id": "news-04",
+      "category": "🏝️ 峇里島觀光與環保",
+      "title": "Desa Wisata di Bali Ajak Wisatawan Kurangi Sampah Plastik",
+      "zhTitle": "峇里島觀光村邀請旅客共同減少塑膠垃圾",
+      "date": "Pariwisata · 永續旅遊",
+      "paragraphs": [
+        {
+          "id": "Beberapa desa wisata di Bali meluncurkan program ramah lingkungan untuk mengurangi sampah plastik di area pantai dan sawah. Melalui program ini, para wisatawan diajak membawa botol minum sendiri selama berkeliling desa.",
+          "zh": "峇里島多個觀光村推出友善環境計畫，以減少海灘與稻田區的塑膠垃圾。透過這項計畫，主辦單位邀請旅客在遊覽村莊期間自備水壺。"
+        },
+        {
+          "id": "Warga desa juga menyediakan titik isi ulang air minum gratis bagi wisatawan di beberapa lokasi strategis. Dengan cara ini, wisatawan tetap mudah mendapatkan air bersih tanpa harus membeli botol plastik sekali pakai yang menambah sampah.",
+          "zh": "村莊居民也在數個重要地點為旅客提供免費飲水裝水站。藉此方式，旅客不必購買會增加垃圾的一次性塑膠瓶，依然能輕鬆取得乾淨飲水。"
+        },
+        {
+          "id": "Banyak wisatawan menyambut baik program desa ini karena pantai terlihat jauh lebih bersih. Pengelola desa berharap kebiasaan mengurangi sampah plastik dapat terus dijaga oleh warga lokal maupun wisatawan.",
+          "zh": "許多旅客非常歡迎這座村莊的計畫，因為海灘看起來乾淨多了。村莊管理單位希望減塑習慣能由當地居民與旅客共同延續。"
+        }
+      ],
+      "wordMeta": {
+        "wisatawan": {
+          "zh": "觀光客／旅客",
+          "root": "wisata（旅遊）+ -wan（人）",
+          "note": "旅遊報導必備高頻詞。"
+        },
+        "desa": {
+          "zh": "村莊",
+          "root": "desa",
+          "note": "desa wisata = 觀光村。"
+        },
+        "sampah": {
+          "zh": "垃圾",
+          "root": "sampah",
+          "note": "tempat sampah 垃圾桶、sampah plastik 塑膠垃圾。"
+        },
+        "plastik": {
+          "zh": "塑膠",
+          "root": "借詞",
+          "note": "kantong plastik 塑膠袋。"
+        },
+        "program": {
+          "zh": "計畫／方案",
+          "root": "借詞",
+          "note": "政府與社區新聞極高頻詞。"
+        }
+      }
+    }
+  ],
+  "outputScenarios": [
+    {
+      "id": "out-01",
+      "category": "日常骨架裂變",
+      "context": "☕ 咖啡廳點餐客製",
+      "promptZh": "我想點一杯冰拿鐵，但不要太甜喔。",
+      "starter": "Saya mau pesan ..., tapi jangan terlalu ...",
+      "baku": "Saya mau pesan satu es kopi susu, tetapi jangan terlalu manis.",
+      "santai": "Saya mau pesan es kopi susu satu, tapi jangan terlalu manis ya.",
+      "keywords": [
+        "mau",
+        "kopi",
+        "tapi",
+        "jangan",
+        "manis"
+      ],
+      "traps": [
+        {
+          "pattern": "tidak terlalu manis",
+          "msg": "「不要太甜」當作點餐叮囑時用 jangan terlalu manis（別太甜）比 tidak 更道地自然！"
+        },
+        {
+          "pattern": "manis terlalu",
+          "msg": "注意詞序：程度副詞 terlalu（太）放在形容詞前面 → terlalu manis！"
+        },
+        {
+          "pattern": "bukan",
+          "msg": "manis 是形容詞，絕不用 bukan，請用 jangan 或 tidak。"
+        }
+      ],
+      "why": "利用骨架詞 mau + tapi + jangan terlalu 輕鬆客製任何餐點！"
+    },
+    {
+      "id": "out-02",
+      "category": "日常骨架裂變",
+      "context": "❌ 否定身分 vs 動作",
+      "promptZh": "他不是醫生，他是一位老師，但他還沒到學校。",
+      "starter": "Dia bukan ..., dia ..., tapi dia belum ...",
+      "baku": "Dia bukan dokter, dia guru, tetapi dia belum sampai di sekolah.",
+      "santai": "Dia bukan dokter, dia guru, tapi dia belum sampai di sekolah.",
+      "keywords": [
+        "bukan",
+        "dokter",
+        "guru",
+        "tapi",
+        "belum"
+      ],
+      "traps": [
+        {
+          "pattern": "tidak dokter",
+          "msg": "⚠️ 中式/初學陷阱！dokter（醫生）是名詞身分，只能用 bukan dokter，禁用 tidak dokter！"
+        },
+        {
+          "pattern": "tidak sampai",
+          "msg": "「還沒到」請用 belum sampai，保留「即將到達」的語意！"
+        }
+      ],
+      "why": "同時練熟印尼語最關鍵的兩大否定：身分用 bukan、尚未完成用 belum！"
+    },
+    {
+      "id": "out-03",
+      "category": "日常骨架裂變",
+      "context": "⏰ 時間與因果",
+      "promptZh": "我今天沒有時間，因為晚上七點半我有會議。",
+      "starter": "Hari ini saya tidak punya ..., karena jam ... ada rapat.",
+      "baku": "Hari ini saya tidak punya waktu karena jam setengah delapan malam saya ada rapat.",
+      "santai": "Hari ini aku nggak ada waktu soalnya jam setengah delapan malam ada rapat.",
+      "keywords": [
+        "tidak|nggak|gak",
+        "waktu",
+        "karena|soalnya",
+        "setengah delapan|tujuh tiga puluh",
+        "rapat"
+      ],
+      "traps": [
+        {
+          "pattern": "setengah tujuh",
+          "msg": "⚠️ 時間陷阱！setengah tujuh 是 6:30！7:30 必須說 setengah delapan（朝向八點的一半）或 jam tujuh tiga puluh！"
+        },
+        {
+          "pattern": "bukan punya",
+          "msg": "punya（有）是動詞，否定請用 tidak punya 或 nggak ada！"
+        }
+      ],
+      "why": "用 hari ini + tidak punya + karena + setengah delapan 一次練熟時間、否定與因果骨架。"
+    },
+    {
+      "id": "out-04",
+      "category": "溝通修復必備",
+      "context": "👂 聽不懂時救命",
+      "promptZh": "不好意思，我聽不太懂，可以慢一點再說一次嗎？",
+      "starter": "Maaf, saya kurang ..., bisa diulangi ...?",
+      "baku": "Maaf, saya kurang mengerti, bisa diulangi lebih pelan?",
+      "santai": "Maaf, aku kurang ngerti, boleh diulang lebih pelan ya?",
+      "keywords": [
+        "maaf",
+        "ngerti|mengerti|paham",
+        "ulang|diulangi",
+        "pelan"
+      ],
+      "traps": [
+        {
+          "pattern": "pelan lebih",
+          "msg": "比較級 lebih（更）放在形容詞前面：lebih pelan（更慢一點）！"
+        }
+      ],
+      "why": "真實對話聽不懂時千萬別微笑點頭，直接說出這句就能立刻掌控節奏！"
+    },
+    {
+      "id": "out-05",
+      "category": "旅遊與交通",
+      "context": "🛵 Gojek 確認上車點",
+      "promptZh": "是的先生，我穿白衣服在入口前面等您。",
+      "starter": "Iya Pak, saya pakai ... di depan ...",
+      "baku": "Iya Pak, saya memakai baju putih dan menunggu di depan pintu masuk.",
+      "santai": "Iya Pak, saya pakai baju putih, tunggu di depan pintu masuk ya.",
+      "keywords": [
+        "pak",
+        "pakai|memakai",
+        "baju putih",
+        "di depan",
+        "pintu masuk"
+      ],
+      "traps": [
+        {
+          "pattern": "putih baju",
+          "msg": "⚠️ D-M 詞序陷阱！印尼語修飾詞放後面：「白衣服」必須說 baju putih，不是 putih baju！"
+        },
+        {
+          "pattern": "didepan",
+          "msg": "介詞 di 與地點名詞必須分寫：di depan！"
+        }
+      ],
+      "why": "印尼叫車最高頻實戰句，同時驗證 D-M 後置（baju putih）與空間骨架（di depan）。"
+    },
+    {
+      "id": "out-06",
+      "category": "旅遊與交通",
+      "context": "🚆 條件句約時間",
+      "promptZh": "如果明天沒下雨，我們早上一起去市場吧。",
+      "starter": "Kalau besok tidak ..., kita pergi ... bersama.",
+      "baku": "Kalau besok tidak hujan, kita pergi ke pasar bersama besok pagi.",
+      "santai": "Kalau besok nggak hujan, kita pergi ke pasar bareng pagi-pagi yuk.",
+      "keywords": [
+        "kalau|jika",
+        "besok",
+        "tidak|nggak|gak",
+        "hujan",
+        "kita",
+        "pasar"
+      ],
+      "traps": [
+        {
+          "pattern": "kami",
+          "msg": "邀約對方「咱們一起去」包含聽者，請用 kita，不是 kami！"
+        }
+      ],
+      "why": "練習 kalau 條件骨架 + 包含性 kita + 方向介詞 ke。"
+    },
+    {
+      "id": "out-07",
+      "category": "職場與觀點",
+      "context": "💼 表達觀點起手式",
+      "promptZh": "我覺得這是個好主意，但我們需要更多時間。",
+      "starter": "Menurut saya, ini ..., tapi kita perlu ...",
+      "baku": "Menurut saya, ini ide yang bagus, tetapi kita memerlukan lebih banyak waktu.",
+      "santai": "Menurut saya, ini ide bagus, tapi kita perlu waktu lebih banyak.",
+      "keywords": [
+        "menurut saya|saya pikir|saya rasa",
+        "ide",
+        "bagus|baik",
+        "tapi|tetapi",
+        "perlu|butuh|memerlukan",
+        "waktu"
+      ],
+      "traps": [
+        {
+          "pattern": "bagus ide",
+          "msg": "⚠️ D-M 詞序：中心名詞 ide 在前，形容詞 bagus 在後 → ide bagus / ide yang bagus！"
+        }
+      ],
+      "why": "用黃金起手式 Menurut saya + 轉折 tapi + 核心動詞 perlu，職場會議立刻能開口！"
+    },
+    {
+      "id": "out-08",
+      "category": "職場與觀點",
+      "context": "🤔 委婉保留態度",
+      "promptZh": "我不太確定他會不會來，視明天的天氣而定。",
+      "starter": "Saya kurang yakin apakah ..., tergantung ...",
+      "baku": "Saya kurang yakin apakah dia akan datang, tergantung cuaca besok.",
+      "santai": "Aku nggak yakin dia bakal datang atau nggak, tergantung cuaca besok sih.",
+      "keywords": [
+        "yakin",
+        "dia",
+        "datang",
+        "tergantung",
+        "cuaca"
+      ],
+      "traps": [
+        {
+          "pattern": "besok cuaca",
+          "msg": "中心名詞在前：「明天的天氣」說 cuaca besok，不是 besok cuaca！"
+        }
+      ],
+      "why": "兩個超高頻語塊（Saya kurang yakin... + tergantung...）組合出極自然的高階表達。"
+    },
+    {
+      "id": "out-09",
+      "category": "美食與支付",
+      "context": "💳 QRIS 結帳拆帳",
+      "promptZh": "不好意思，這裡可以用 QRIS 付款嗎？可以分開結帳嗎？",
+      "starter": "Permisi, bisa bayar pakai ...? Bisa bayar ...?",
+      "baku": "Permisi, apakah di sini bisa membayar pakai QRIS? Apakah bisa bayar terpisah?",
+      "santai": "Permisi Kak, bisa bayar pakai QRIS nggak? Bisa bayar terpisah juga nggak?",
+      "keywords": [
+        "bayar|membayar",
+        "qris",
+        "terpisah|pisah"
+      ],
+      "traps": [
+        {
+          "pattern": "disini",
+          "msg": "位置介詞 di 與 sini 必須分開寫：di sini！"
+        }
+      ],
+      "why": "當代印尼生活出鏡率最高的結帳句型，掌握 pakai QRIS 與 bayar terpisah 暢行無阻。"
+    },
+    {
+      "id": "out-10",
+      "category": "日常骨架裂變",
+      "context": "👍 非常喜歡（避開中式直譯）",
+      "promptZh": "我非常喜歡這道菜，因為它的味道不會太辣。",
+      "starter": "Saya sangat suka ... ini, karena rasanya tidak ...",
+      "baku": "Saya sangat menyukai makanan ini karena rasanya tidak terlalu pedas.",
+      "santai": "Saya suka banget makanan ini, soalnya rasanya nggak terlalu pedas.",
+      "keywords": [
+        "suka|menyukai",
+        "makanan|masakan",
+        "karena|soalnya",
+        "tidak|nggak|gak",
+        "pedas"
+      ],
+      "traps": [
+        {
+          "pattern": "ini makanan",
+          "msg": "⚠️ D-M 指示詞後置：「這道菜」要說 makanan ini（名詞 + ini），不是 ini makanan！"
+        }
+      ],
+      "why": "記住「非常喜歡」在口語說 suka banget、正式說 sangat suka / sangat menyukai！"
+    },
+    {
+      "id": "out-11",
+      "category": "旅遊與交通",
+      "context": "🧭 問路與距離",
+      "promptZh": "請問從這裡去火車站要多久？走路可以到嗎？",
+      "starter": "Permisi, berapa lama dari ... ke ...? Bisa jalan kaki?",
+      "baku": "Permisi, berapa lama dari sini ke stasiun kereta? Apakah bisa jalan kaki?",
+      "santai": "Permisi Mas, dari sini ke stasiun berapa lama ya? Bisa jalan kaki nggak?",
+      "keywords": [
+        "berapa lama",
+        "dari sini",
+        "ke stasiun",
+        "jalan kaki"
+      ],
+      "traps": [
+        {
+          "pattern": "berapa jauh",
+          "msg": "berapa jauh 問「多遠（距離）」，問「要多久（時間）」請用 berapa lama！"
+        }
+      ],
+      "why": "空間鐵三角 dari sini ke stasiun + 時間疑問 berapa lama。"
+    },
+    {
+      "id": "out-12",
+      "category": "職場與觀點",
+      "context": "📅 委婉拒絕邀約",
+      "promptZh": "其實我很想去，但是我還得先完成這份工作。",
+      "starter": "Sebenarnya saya mau ..., tapi saya masih harus ...",
+      "baku": "Sebenarnya saya sangat ingin pergi, tetapi saya masih harus menyelesaikan pekerjaan ini dulu.",
+      "santai": "Sebenernya aku mau banget ikut, tapi masih harus beresin kerjaan ini dulu.",
+      "keywords": [
+        "sebenarnya|sebenernya",
+        "mau|ingin",
+        "tapi|tetapi",
+        "harus",
+        "kerja|pekerjaan|kerjaan"
+      ],
+      "traps": [
+        {
+          "pattern": "walaupun",
+          "msg": "若用 sebenarnya ... tapi ... 語氣最委婉自然；如果改用 walaupun 就不要再加 tapi。"
+        }
+      ],
+      "why": "職場與社交最優雅的拒絕公式：Sebenarnya... tapi masih harus...。"
+    },
+    {
+      "id": "out-13",
+      "category": "日常骨架裂變",
+      "context": "🔄 雖然……（防中式雙連詞）",
+      "promptZh": "雖然外面正在下大雨，這家小攤還是很熱鬧。",
+      "starter": "Walaupun di luar sedang ..., warung ini masih ...",
+      "baku": "Walaupun di luar sedang hujan deras, warung ini tetap sangat ramai.",
+      "santai": "Walaupun di luar lagi hujan deras, warung ini tetap ramai banget.",
+      "keywords": [
+        "walaupun|meskipun",
+        "di luar",
+        "hujan",
+        "ramai|rame"
+      ],
+      "traps": [
+        {
+          "pattern": "tapi|tetapi",
+          "msg": "⚠️ 華語常見干擾！標準印尼語用了 walaupun/meskipun 後，後半句「不要」再加 tapi/tetapi，直接接子句（可用 tetap 仍然）！"
+        }
+      ],
+      "why": "根除華語者「雖然……但是……」疊用習慣的黃金練習題！"
+    },
+    {
+      "id": "out-14",
+      "category": "美食與支付",
+      "context": "🛍️ 市場親切殺價",
+      "promptZh": "阿姨，這件衣服可以便宜一點嗎？我買兩件。",
+      "starter": "Bu, baju ini bisa ... sedikit? Saya beli ...",
+      "baku": "Bu, apakah baju ini bisa kurang sedikit harganya? Saya membeli dua potong.",
+      "santai": "Bu, baju ini boleh kurang dikit nggak? Aku beli dua ya.",
+      "keywords": [
+        "bu",
+        "baju ini",
+        "kurang|murah",
+        "dua"
+      ],
+      "traps": [
+        {
+          "pattern": "ini baju",
+          "msg": "「這件衣服」是 baju ini（名詞在前，ini 在後）！"
+        }
+      ],
+      "why": "市場殺價最受歡迎的道地說法是 boleh kurang sedikit（可以少一點嗎）！"
+    },
+    {
+      "id": "out-15",
+      "category": "溝通修復必備",
+      "context": "☕ 咖啡廳找插座與 Wi-Fi",
+      "promptZh": "請問這裡的 Wi-Fi 密碼是什麼？那張桌子附近有插座嗎？",
+      "starter": "Permisi, apa password Wi-Fi di sini? Apakah ada stopkontak di dekat ...?",
+      "baku": "Permisi, apa kata sandi Wi-Fi di sini? Apakah ada stopkontak di dekat meja itu?",
+      "santai": "Kak, password Wi-Fi di sini apa ya? Ada colokan di dekat meja itu nggak?",
+      "keywords": [
+        "wi-fi|wifi",
+        "di sini",
+        "stopkontak|colokan",
+        "meja itu"
+      ],
+      "traps": [
+        {
+          "pattern": "itu meja",
+          "msg": "「那張桌子」必須說 meja itu（D-M 詞序）！"
+        }
+      ],
+      "why": "數位遊民在印尼咖啡館 Nongkrong 必備句！注意口語插座常叫 colokan，書面叫 stopkontak。"
+    },
+    {
+      "id": "out-16",
+      "category": "職場與觀點",
+      "context": "💡 提出新方案",
+      "promptZh": "不如我們一邊吃午餐一邊討論明天的計畫吧？",
+      "starter": "Bagaimana kalau kita ... sambil ...?",
+      "baku": "Bagaimana kalau kita membahas rencana besok sambil makan siang?",
+      "santai": "Gimana kalau kita ngobrolin rencana besok sambil makan siang?",
+      "keywords": [
+        "bagaimana kalau|gimana kalau",
+        "kita",
+        "sambil",
+        "makan siang",
+        "rencana"
+      ],
+      "traps": [
+        {
+          "pattern": "besok rencana",
+          "msg": "「明天的計畫」是 rencana besok！"
+        }
+      ],
+      "why": "結合提案起手式 Bagaimana kalau kita + 同時骨架 sambil，一氣呵成！"
+    }
+  ],
+  "bottleneckDrills": [
+    {
+      "id": "time_slicing",
+      "tactic": "時間切片 (Time Slicing)",
+      "skillTag": "listening",
+      "icon": "⏱️",
+      "title": "10 秒極速開場與救命聽答",
+      "desc": "切出真實對話最關鍵的前 3 秒瞬間反覆練到條件反射，不再腦袋空白！",
+      "items": [
+        {
+          "audio": "Mau makan di sini atau dibungkus, Kak?",
+          "prompt": "店員剛說了什麼？請在 5 秒內秒選正確回應：",
+          "options": [
+            "Dibungkus saja ya, Mas.（外帶就好）",
+            "Jam setengah delapan.（七點半）",
+            "Saya dari Taiwan.（我來自台灣）"
+          ],
+          "answer": "Dibungkus saja ya, Mas.（外帶就好）",
+          "explain": "Makan di sini（內用）atau dibungkus（外帶）是印尼餐飲第一高頻問句！"
+        },
+        {
+          "audio": "Halo Kak, penjemputan sesuai titik ya?",
+          "prompt": "Gojek 司機發來語音，你在問什麼？如何秒回？",
+          "options": [
+            "Iya Pak, sesuai titik di depan lobi.（對，照定位點在大廳前）",
+            "Sedikit pedas saja.（微辣就好）",
+            "Saya bukan dokter.（我不是醫生）"
+          ],
+          "answer": "Iya Pak, sesuai titik di depan lobi.（對，照定位點在大廳前）",
+          "explain": "Sesuai titik = 照地圖定位點！聽到這句立刻回報地標與衣著。"
+        },
+        {
+          "audio": "Mau bayar tunai atau pakai QRIS?",
+          "prompt": "收銀台排長龍，店員問了這句，馬上接招：",
+          "options": [
+            "Pakai QRIS ya, Kak.（用 QRIS 喔）",
+            "Kopi susu panas.（熱拿鐵）",
+            "Lurus lalu belok kiri.（直走再左轉）"
+          ],
+          "answer": "Pakai QRIS ya, Kak.（用 QRIS 喔）",
+          "explain": "Tunai（現金）atau pakai QRIS（掃碼）→ 結帳必聽黃金二選一。"
+        },
+        {
+          "audio": "Kamu sudah makan belum?",
+          "prompt": "印尼朋友見面最常問的寒暄，還沒吃怎麼秒回？",
+          "options": [
+            "Belum, baru mau cari makan.（還沒，正要找東西吃）",
+            "Tidak makan.（生硬直譯）",
+            "Bukan makan.（語法錯誤）"
+          ],
+          "answer": "Belum, baru mau cari makan.（還沒，正要找東西吃）",
+          "explain": "「還沒」永遠用 Belum，不要用 Tidak 或 Bukan！"
+        },
+        {
+          "audio": "Pedasnya mau level berapa, Kak?",
+          "prompt": "麵攤老闆問你辣度，只想微辣要秒說：",
+          "options": [
+            "Sedikit pedas saja ya, Pak.（微辣就好）",
+            "Tidak manis.（不要甜）",
+            "Sudah cukup lama.（已經很久）"
+          ],
+          "answer": "Sedikit pedas saja ya, Pak.（微辣就好）",
+          "explain": "印尼微辣說 sedikit pedas；中辣是 pedas sedang；不辣是 tidak pedas / jangan pedas。"
+        },
+        {
+          "audio": "Maaf, ruang rapatnya di lantai berapa ya?",
+          "prompt": "同事問會議室在幾樓，請聽音秒懂關鍵詞：",
+          "options": [
+            "詢問在幾樓（lantai berapa）",
+            "詢問幾點開會",
+            "詢問有幾個人"
+          ],
+          "answer": "詢問在幾樓（lantai berapa）",
+          "explain": "Lantai = 樓層；lantai tiga = 三樓。"
+        }
+      ]
+    },
+    {
+      "id": "audio_santai",
+      "tactic": "認知組件拆解 (Cognitive Components)",
+      "skillTag": "register",
+      "icon": "🎧",
+      "title": "Baku 書面 ↔ Santai 街頭速聽拆解",
+      "desc": "剝離書寫與複雜文法，單獨攻克「聽懂真實雅加達口語縮讀」與易混音辨識！",
+      "items": [
+        {
+          "audio": "Aku nggak ngerti maksudnya apa sih.",
+          "prompt": "盲聽街頭口語！這句對應的標準意思是什麼？",
+          "options": [
+            "我不明白這是什麼意思（Saya tidak mengerti maksudnya apa）",
+            "我已經懂了所有內容",
+            "我現在很餓想吃飯"
+          ],
+          "answer": "我不明白這是什麼意思（Saya tidak mengerti maksudnya apa）",
+          "explain": "口語常將 tidak 變 nggak、mengerti 省去 me- 變 ngerti！"
+        },
+        {
+          "audio": "Lagi ngapain kamu sekarang?",
+          "prompt": "朋友打電話開頭常講這句，他在問什麼？",
+          "options": [
+            "你現在正在做什麼？（Sedang melakukan apa?）",
+            "你去哪裡買的？",
+            "你什麼時候回家？"
+          ],
+          "answer": "你現在正在做什麼？（Sedang melakukan apa?）",
+          "explain": "lagi = sedang（正在），ngapain = melakukan apa（做什麼）！雅加達口語第一名問句。"
+        },
+        {
+          "audio": "Gimana dong? Jalannya macet banget nih!",
+          "prompt": "聽出三個口語關鍵詞 gimana / banget / nih，整句意思是？",
+          "options": [
+            "怎麼辦啊？路上超塞的欸！",
+            "太棒了，路上非常順暢！",
+            "請問這班公車去哪裡？"
+          ],
+          "answer": "怎麼辦啊？路上超塞的欸！",
+          "explain": "gimana = bagaimana（怎麼辦）、banget = sangat（超/非常）、dong/nih 語氣助詞。"
+        },
+        {
+          "audio": "Bentar ya, aku udah otw keluar nih.",
+          "prompt": "Gojek 聊天與約朋友必聽這句，意思是？",
+          "options": [
+            "等一下喔，我已經正在出來路上了",
+            "抱歉我取消訂單了",
+            "我昨天已經回家了"
+          ],
+          "answer": "等一下喔，我已經正在出來路上了",
+          "explain": "bentar = sebentar（等一下）、udah = sudah（已經）、otw = on the way（在路上）。"
+        },
+        {
+          "audio": "Kita ketemu jam setengah sembilan ya.",
+          "prompt": "精準耳辨時間！請問約在幾點？",
+          "options": [
+            "08:30",
+            "09:30",
+            "09:15"
+          ],
+          "answer": "08:30",
+          "explain": "Setengah sembilan = 朝向九點的一半 = 8:30！"
+        },
+        {
+          "audio": "Nyanyi lagu baru dengan teman.",
+          "prompt": "分辨鼻音組合 ny 與 ng：句子中的 nyanyi 是什麼意思？",
+          "options": [
+            "唱歌（ny 發 /ɲ/ 單一顎鼻音）",
+            "睡覺",
+            "買菜"
+          ],
+          "answer": "唱歌（ny 發 /ɲ/ 單一顎鼻音）",
+          "explain": "ny 是單一子音 /ɲ/（nya-nyi），ng 是舌根鼻音 /ŋ/（de-ngan）。"
+        },
+        {
+          "audio": "Gpp kok, santai aja dulu.",
+          "prompt": "對方聽到你道歉後回這句，意思是？",
+          "options": [
+            "沒關係啦，先放輕鬆就好（Tidak apa-apa, santai saja）",
+            "我很生氣，快道歉",
+            "現在沒空理你"
+          ],
+          "answer": "沒關係啦，先放輕鬆就好（Tidak apa-apa, santai saja）",
+          "explain": "gpp = nggak apa-apa（沒關係），aja = saja（就好）！"
+        }
+      ]
+    },
+    {
+      "id": "copycat_connectors",
+      "tactic": "模仿者法 (Copycat Connectors)",
+      "skillTag": "skeleton",
+      "icon": "🪞",
+      "title": "邏輯連接詞單點替換鑽研",
+      "desc": "固定同一段生活場景，只專注替換邏輯骨架詞（tapi / karena / kalau / walaupun / supaya / sambil），秒建立邏輯語感！",
+      "items": [
+        {
+          "audio": "Saya suka kafe ini, ___ harganya agak mahal.",
+          "prompt": "「我喜歡這家咖啡廳，___ 價格有點貴。」選入正確轉折骨架：",
+          "options": [
+            "tapi（但是）",
+            "karena（因為）",
+            "supaya（為了）"
+          ],
+          "answer": "tapi（但是）",
+          "explain": "前後語意反轉（喜歡 vs 有點貴）→ 必選 tapi！"
+        },
+        {
+          "audio": "Kita berangkat lebih pagi ___ tidak kena macet.",
+          "prompt": "「我們早點出門 ___ 不要遇上塞車。」選入表達目的的骨架：",
+          "options": [
+            "supaya（為了/以免）",
+            "walaupun（雖然）",
+            "atau（或者）"
+          ],
+          "answer": "supaya（為了/以免）",
+          "explain": "做 A（早出門）目的是達成 B（不塞車）→ 選 supaya（口語 biar / 書面 agar）。"
+        },
+        {
+          "audio": "___ hujan deras, acara konser tetap berjalan lancar.",
+          "prompt": "「___ 下大雨，演唱會活動仍然順利進行。」選入讓步骨架：",
+          "options": [
+            "Walaupun（雖然/儘管）",
+            "Jadi（所以）",
+            "Sambil（一邊）"
+          ],
+          "answer": "Walaupun（雖然/儘管）",
+          "explain": "讓步關係且後半句已用 tetap（仍然）未加 tapi → 選 Walaupun / Meskipun！"
+        },
+        {
+          "audio": "Dia suka belajar bahasa Indonesia ___ mendengarkan podcast.",
+          "prompt": "「他喜歡 ___ 聽 Podcast ___ 學印尼語。」（同一人同時做兩件事）：",
+          "options": [
+            "sambil（一邊……一邊）",
+            "karena（因為）",
+            "bukan（不是）"
+          ],
+          "answer": "sambil（一邊……一邊）",
+          "explain": "同一主詞同時進行兩動作 → 條件反射選 sambil！"
+        },
+        {
+          "audio": "___ kamu punya waktu besok sore, mari kita minum kopi.",
+          "prompt": "「___ 你明天傍晚有時間，我們一起喝咖啡吧。」選入假設條件骨架：",
+          "options": [
+            "Kalau（如果）",
+            "Sudah（已經）",
+            "Dengan（用/和）"
+          ],
+          "answer": "Kalau（如果）",
+          "explain": "建立條件假設 → 必選 Kalau（書面 Jika）。"
+        },
+        {
+          "audio": "Jalanan sangat macet, ___ saya tiba terlambat sepuluh menit.",
+          "prompt": "「路上非常塞車，___ 我遲到了十分鐘。」選入結果骨架：",
+          "options": [
+            "jadi（所以/因此）",
+            "sebelum（在之前）",
+            "tetapi（但是）"
+          ],
+          "answer": "jadi（所以/因此）",
+          "explain": "前因（塞車）導出後果（遲到）→ 選 jadi（書面 sehingga / oleh karena itu）。"
+        }
+      ]
+    },
+    {
+      "id": "affix_reading",
+      "tactic": "放大鏡法 (Magnifying Glass — 閱讀提速)",
+      "skillTag": "reading",
+      "icon": "🔍",
+      "title": "閱讀核心：Imbuhan 詞綴秒剝字根鑽研",
+      "desc": "印尼語閱讀最大的提速密碼！把新聞與小說裡長長的衍生詞「1 秒剝出字根＋判斷詞性與語態」。",
+      "items": [
+        {
+          "audio": "pembayaran",
+          "prompt": "新聞超高頻詞「pembayaran」：剝掉環綴 peN-...-an 後字根與意思是？",
+          "options": [
+            "字根 bayar（付）→ 付款／支付（名詞）",
+            "字根 layar（螢幕）→ 螢幕",
+            "字根 baru（新）→ 新聞"
+          ],
+          "answer": "字根 bayar（付）→ 付款／支付（名詞）",
+          "explain": "peN-...-an 常表動作過程名詞：bayar（付）→ pembayaran（付款）。"
+        },
+        {
+          "audio": "menyadari",
+          "prompt": "小說高頻詞「menyadari」：還原 K/T/S/P 鼻音同化後，字根是？",
+          "options": [
+            "sadar（清醒/覺察）→ 意識到",
+            "nyata（真實）→ 實現",
+            "cari（找）→ 尋找"
+          ],
+          "answer": "sadar（清醒/覺察）→ 意識到",
+          "explain": "meny- 幾乎永遠對應 S 開頭字根！sadar → menyadari（意識到）。"
+        },
+        {
+          "audio": "pengunjung",
+          "prompt": "觀光報導詞「pengunjung」：剝掉 peN-（K 脫落）後字根與意思是？",
+          "options": [
+            "kunjung（拜訪）→ 訪客／顧客",
+            "tunggu（等待）→ 等待者",
+            "kunci（鑰匙）→ 鎖匠"
+          ],
+          "answer": "kunjung（拜訪）→ 訪客／顧客",
+          "explain": "peng- + K 脫落：kunjung（拜訪）→ pengunjung（訪客/遊客）。"
+        },
+        {
+          "audio": "tertinggal",
+          "prompt": "旅遊突發詞「tertinggal」：前綴 ter- + tinggal（留）在語境中常代表？",
+          "options": [
+            "不小心遺忘／落下了（意外態）",
+            "刻意住在某地",
+            "最貴的東西"
+          ],
+          "answer": "不小心遺忘／落下了（意外態）",
+          "explain": "ter- 表示「非意圖的意外狀態」：Dompet saya tertinggal（我錢包不小心忘帶了）。"
+        },
+        {
+          "audio": "perjalanan",
+          "prompt": "日常閱讀詞「perjalanan」：剝掉 per-...-an 後字根 jalan（走/路），意思是？",
+          "options": [
+            "旅程／行程（名詞）",
+            "走路的人",
+            "被走過"
+          ],
+          "answer": "旅程／行程（名詞）",
+          "explain": "per-...-an 對應 ber- 動詞（berjalan 走）→ perjalanan（旅程）。"
+        },
+        {
+          "audio": "memakai",
+          "prompt": "高頻動詞「memakai」：還原 P 脫落同化後的字根是？",
+          "options": [
+            "pakai（使用/穿戴）",
+            "makan（吃）",
+            "masuk（進入）"
+          ],
+          "answer": "pakai（使用/穿戴）",
+          "explain": "mem- + P 脫落：pakai → memakai！口語直接說 pakai，閱讀見 memakai。"
+        },
+        {
+          "audio": "menuliskan",
+          "prompt": "看到「menuliskan」與「dituliskan」，兩者語態差異是？",
+          "options": [
+            "menuliskan 主動（替人寫/寫下），dituliskan 被動（被寫下）",
+            "前者是過去式，後者是未來式",
+            "前者是名詞，後者是形容詞"
+          ],
+          "answer": "menuliskan 主動（替人寫/寫下），dituliskan 被動（被寫下）",
+          "explain": "meN- 表主動，di- 表被動！這是閱讀印尼報紙最核心的語態開關。"
+        },
+        {
+          "audio": "keberhasilan",
+          "prompt": "長難詞拆解「keberhasilan」：別被長度嚇到！核心字根是？",
+          "options": [
+            "hasil（成果）→ 成功（抽象名詞）",
+            "balik（返回）→ 返回",
+            "hari（日子）→ 每日"
+          ],
+          "answer": "hasil（成果）→ 成功（抽象名詞）",
+          "explain": "ke- + ber-hasil（成功）+ -an → keberhasilan（成功這個抽象概念）！一拆就懂！"
+        }
+      ]
+    },
+    {
+      "id": "prereq_chaining",
+      "tactic": "前置連鎖 (Prerequisite Chaining)",
+      "skillTag": "reading",
+      "icon": "⛓️",
+      "title": "真實印尼短訊解碼實戰（遇阻即補）",
+      "desc": "直接丟進真實的 WhatsApp 訊息、商店公告與行程確認，先嘗試破譯，卡住立刻補齊對應前置知識！",
+      "items": [
+        {
+          "audio": "Halo Kak, paket sudah saya taruh di satpam depan ya soalnya tadi nggak ada orang di rumah.",
+          "prompt": "📦 實戰破譯外送員 WhatsApp 訊息：你的包裹現在在哪裡？",
+          "options": [
+            "放在前面警衛室（satpam），因為剛才家裡沒人",
+            "外送員把包裹帶回倉庫了",
+            "需要你下樓付現金"
+          ],
+          "answer": "放在前面警衛室（satpam），因為剛才家裡沒人",
+          "explain": "前置解碼：taruh（放）+ satpam（警衛）+ soalnya（因為）+ nggak ada orang（沒人）。"
+        },
+        {
+          "audio": "Mohon maaf, hari ini kedai kami tutup lebih awal pukul 17.00 karena ada pemeliharaan listrik.",
+          "prompt": "🪧 實戰破譯咖啡廳門口公告：今天為何提早關門？",
+          "options": [
+            "下午五點提早打烊，因電力維護（pemeliharaan listrik）",
+            "今天全天免費請喝咖啡",
+            "換到新地址營業"
+          ],
+          "answer": "下午五點提早打烊，因電力維護（pemeliharaan listrik）",
+          "explain": "前置解碼：tutup lebih awal（提早打烊）+ karena（因為）+ listrik（電力）。"
+        },
+        {
+          "audio": "Teman-teman, rapat besok pagi dipindahkan ke jam setengah sepuluh di ruang lantai tiga ya.",
+          "prompt": "💼 實戰破譯公司群組通知：明天的會議改到幾點、在哪裡？",
+          "options": [
+            "改到明早 9:30，在三樓會議室",
+            "改到明早 10:30，在一樓大廳",
+            "明天會議直接取消"
+          ],
+          "answer": "改到明早 9:30，在三樓會議室",
+          "explain": "前置解碼：di-pindah-kan（被移至）+ setengah sepuluh（9:30！）+ lantai tiga（三樓）。"
+        },
+        {
+          "audio": "Promo khusus hari ini: beli dua es kopi susu, gratis satu roti panggang. Hanya berlaku untuk pembayaran QRIS.",
+          "prompt": "🧾 實戰破譯促銷海報：享有買二送一的條件是什麼？",
+          "options": [
+            "限今天且必須使用 QRIS 付款",
+            "必須外帶才打折",
+            "只有早上七點前有效"
+          ],
+          "answer": "限今天且必須使用 QRIS 付款",
+          "explain": "前置解碼：gratis（免費）+ hanya berlaku untuk（僅適用於）+ pembayaran QRIS。"
+        },
+        {
+          "audio": "Peringatan cuaca: sebagian wilayah Jakarta diperkirakan akan mengalami hujan deras disertai angin kencang sore ini.",
+          "prompt": "🌦️ 實戰破譯氣象推播：今天傍晚外出該做什麼準備？",
+          "options": [
+            "帶雨具注意強風豪雨（hujan deras + angin kencang）",
+            "天氣非常炎熱乾燥",
+            "明天早上才會變天"
+          ],
+          "answer": "帶雨具注意強風豪雨（hujan deras + angin kencang）",
+          "explain": "前置解碼：diperkirakan（預估）+ hujan deras（大雨）+ angin kencang（強風）。"
+        }
+      ]
+    }
+  ],
+  "metalearning": {
+    "threeColumns": [
+      {
+        "type": "概念 (Concepts)",
+        "badge": "需理解邏輯，不用死背",
+        "color": "accent",
+        "items": [
+          "SVO 基礎語序（與中文同）＋ D-M 修飾後置法則（kopi panas、baju ini）",
+          "無動詞時態變位：改用體貌骨架（sudah / belum / sedang / akan）控管時間",
+          "雙語體意識：Baku（閱讀新聞/書面）vs Santai/Gaul（街頭聽說）",
+          "Imbuhan 詞綴構詞系統（主被動 meN-/di-、意外 ter-、名詞化 peN-/ke-an）"
+        ],
+        "tactic": "透過「平行雙語小說對照」與「費曼白話自我解釋」快速內化。"
+      },
+      {
+        "type": "事實 (Facts)",
+        "badge": "需精準提取記憶",
+        "color": "warning",
+        "items": [
+          "50 個高頻功能骨架詞（代詞、體貌、連接詞、介詞、疑問與否定）",
+          "20 個核心動詞（兼記口語原型與書面 meN- 形式）",
+          "24+ 高頻語塊（Menurut saya、Tergantung、Soalnya、Selain itu）",
+          "報紙 3+ 次高頻實詞、稱謂（Pak/Bu/Mas/Mbak/Kak）與 setengah 半點規則"
+        ],
+        "tactic": "先壓縮聚焦 50 骨架＋報紙 3+ 高頻詞，用 SRS（1/3/7/14/30天）科學抗遺忘。"
+      },
+      {
+        "type": "程序 (Procedures)",
+        "badge": "需反覆實作轉為肌肉反射",
+        "color": "success",
+        "items": [
+          "口腔節奏與關鍵音（c/j、ng/ny、e 雙音、輕彈 r）的大聲 2 遍朗讀",
+          "不經中文逐字翻譯的「語塊替換裂變」與「三步防錯閉環」開口輸出",
+          "盲聽雅加達自然語速（Baku ↔ Santai 縮讀即時解碼）",
+          "閱讀時 1 秒剝除詞綴抓字根的視覺掃描本能"
+        ],
+        "tactic": "用「三步防錯輸出器」＋「5 分鐘 Direct-Then-Drill 瓶頸鑽研」直接開練！"
+      }
+    ],
+    "sprints": [
+      {
+        "id": "7day",
+        "title": "🔥 7 天極限解碼營（Daniel Tammet 骨架衝刺）",
+        "duration": "7 天 · 每天 1–2 個 50 分鐘深度區塊",
+        "goal": "零基礎或卡關者 7 天建立真實聽說讀底層骨架，能看懂日常短文並開口組織完整想法！",
+        "days": [
+          {
+            "day": "Day 1",
+            "title": "立起鋼筋：5 名詞頓悟 + 前 25 骨架詞（人稱/時間體貌）+ 10 核心動詞",
+            "targetView": "skeleton-view"
+          },
+          {
+            "day": "Day 2",
+            "title": "打通邏輯：後 25 骨架詞（連接詞/介詞/疑問否定）+ 20 動詞核裂變",
+            "targetView": "skeleton-view"
+          },
+          {
+            "day": "Day 3",
+            "title": "平行閱讀 I：《雅加達混亂早晨》防查字典猜詞 + 大聲朗讀 2 遍 + 微故事 1–2",
+            "targetView": "reading-view"
+          },
+          {
+            "day": "Day 4",
+            "title": "平行閱讀 II：《辦公室第一次簡報》+ 新聞 3+ 高頻詞過濾 + 加入 SRS",
+            "targetView": "reading-view"
+          },
+          {
+            "day": "Day 5",
+            "title": "主動口語閉環：24 黃金起手式語塊 + 三步防錯輸出 8 情境（強制閉書重說）",
+            "targetView": "output-drill-view"
+          },
+          {
+            "day": "Day 6",
+            "title": "Direct-Then-Drill：攻克你的速率瓶頸（Baku↔Santai 速聽 + 詞綴剝根閱讀鑽研）",
+            "targetView": "output-drill-view"
+          },
+          {
+            "day": "Day 7",
+            "title": "實戰總驗收：平行閱讀《搭錯車》+ Indo Quest 聽說讀挑戰 + 3 分鐘印尼語自我訪談！",
+            "targetView": "reading-view"
+          }
+        ]
+      },
+      {
+        "id": "30day",
+        "title": "🚀 30 天溝通與閱讀流利衝刺（兼職可複製）",
+        "duration": "4 週 · 每天 30–50 分鐘（含試跑週校準）",
+        "goal": "穩定掌握 A2–B1 日常聽說溝通、能獨立閱讀印尼生活新聞與短篇故事！",
+        "days": [
+          {
+            "day": "Week 1",
+            "title": "骨架自動化：50 骨架詞條件反射 100% + 20 動詞裂變 + 微故事 4 篇朗讀",
+            "targetView": "skeleton-view"
+          },
+          {
+            "day": "Week 2",
+            "title": "可理解輸入爆發：4 篇平行故事防查字典完成 + 4 篇新聞 3+ 高頻詞入庫 SRS",
+            "targetView": "reading-view"
+          },
+          {
+            "day": "Week 3",
+            "title": "高直接性口語：16 組三步防錯輸出閉環 + 30 大實境會話盲聽跟讀",
+            "targetView": "output-drill-view"
+          },
+          {
+            "day": "Week 4",
+            "title": "瓶頸殲滅與整合：五大微型鑽研全破 + Indo Quest S1–S8 聽力閱讀闖關",
+            "targetView": "output-drill-view"
+          }
+        ]
+      },
+      {
+        "id": "maintenance",
+        "title": "🌱 結業後低成本維護路徑（抗遺忘長青）",
+        "duration": "每週 2 次 × 20–30 分鐘（遞減式維護）",
+        "goal": "利用遺忘曲線長尾效應，用最少時間把高強度衝刺成果轉化為終身程序性本能！",
+        "days": [
+          {
+            "day": "週三 20 分",
+            "title": "清空到期 SRS 複習卡 + 讀 1 篇新聞 3+ 高頻詞並大聲朗讀 2 遍",
+            "targetView": "reading-view"
+          },
+          {
+            "day": "週日 30 分",
+            "title": "做 1 輪三步防錯口語輸出 + 1 個瓶頸微型鑽研（或線上母語導師 30 分鐘對話）",
+            "targetView": "output-drill-view"
+          },
+          {
+            "day": "每月檢討",
+            "title": "檢視九大原則檢核表，若遇高原期啟動 1 個 A/B 學習實驗（如禁用簡單詞、盲聽播客）",
+            "targetView": "ultralearning-view"
+          }
+        ]
+      }
+    ],
+    "ninePrinciples": [
+      {
+        "id": "p1",
+        "name": "1. 後設學習 (Metalearning)",
+        "q": "我是否已釐清自己學印尼語的核心瓶頸（口語聽辨／詞綴閱讀），而非盲目背單字表？",
+        "fixLabel": "看三欄瓶頸分析",
+        "targetView": "ultralearning-view"
+      },
+      {
+        "id": "p2",
+        "name": "2. 專注力 (Focus)",
+        "q": "每次練習是否維持 25–50 分鐘無分心區塊（沒滑手機、沒多工）？",
+        "fixLabel": "啟動專注計時器",
+        "targetView": "ultralearning-view"
+      },
+      {
+        "id": "p3",
+        "name": "3. 直接性 (Directness)",
+        "q": "我今天的練習（聽原音、讀連貫故事、獨立開口造句）與真實溝通閱讀場景一致嗎？",
+        "fixLabel": "進入三步口語輸出",
+        "targetView": "output-drill-view"
+      },
+      {
+        "id": "p4",
+        "name": "4. 鑽研 (Drill)",
+        "q": "我是否主動面對最弱的速率瓶頸（如 Baku↔Santai 速聽、詞綴剝根），而不是只刷簡單題？",
+        "fixLabel": "啟動 5 分鐘鑽研",
+        "targetView": "output-drill-view"
+      },
+      {
+        "id": "p5",
+        "name": "5. 提取練習 (Retrieval)",
+        "q": "閱讀與造句時，我是否先「不查字典猜詞 / 不看答案開口」，再核對解答？",
+        "fixLabel": "開啟防查字典閱讀",
+        "targetView": "reading-view"
+      },
+      {
+        "id": "p6",
+        "name": "6. 回饋 (Feedback)",
+        "q": "我是否接受即時的「糾正回饋」，並立刻蓋掉答案大聲重說一遍？",
+        "fixLabel": "練三步防錯閉環",
+        "targetView": "output-drill-view"
+      },
+      {
+        "id": "p7",
+        "name": "7. 記憶留存 (Retention)",
+        "q": "我是否透過間隔重複（SRS）與反覆造句，將 50 骨架詞轉化為不假思索的肌肉反射？",
+        "fixLabel": "複習 50 骨架反射",
+        "targetView": "skeleton-view"
+      },
+      {
+        "id": "p8",
+        "name": "8. 直覺 (Intuition)",
+        "q": "我能用簡單白話解釋為什麼用 tidak/bukan、D-M 詞序與詞綴邏輯，而不只是死記中文翻譯嗎？",
+        "fixLabel": "寫費曼白話筆記",
+        "targetView": "ultralearning-view"
+      },
+      {
+        "id": "p9",
+        "name": "9. 實驗精神 (Experimentation)",
+        "q": "當進步變慢撞上高原期時，我是否嘗試換新語料、調語速或設定新限制做 A/B 實驗？",
+        "fixLabel": "紀錄 A/B 實驗",
+        "targetView": "ultralearning-view"
+      }
+    ]
+  }
+}

@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="knowledge.css">
     <link rel="stylesheet" href="indo-tooltip.css">
+    <link rel="stylesheet" href="ultra-engine.css">
+    <link rel="stylesheet" href="game-juice.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,8 +30,12 @@
             <nav class="main-nav">
                 <a href="quest/#learn" class="nav-btn highlight-quest-tab" style="background: linear-gradient(135deg, #2fb36b, #15803d); color: white; border-color: #2fb36b; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-gamepad"></i> 闖關之路 (Duolingo)</a>
                 <button class="nav-btn active" data-target="map-view"><i class="fa-solid fa-route"></i> 學習地圖</button>
-                <button class="nav-btn highlight-vocab-tab" data-target="vocab-10k-view"><i class="fa-solid fa-book-atlas"></i> 萬字核心庫</button>
-                <button class="nav-btn highlight-scenario-tab" data-target="scenarios-view"><i class="fa-solid fa-bullseye"></i> 7大情境特訓</button>
+                <button class="nav-btn highlight-scenario-tab" data-target="skeleton-view"><i class="fa-solid fa-bolt"></i> 50骨架裂變</button>
+                <button class="nav-btn highlight-vocab-tab" data-target="reading-view"><i class="fa-solid fa-book-open-reader"></i> 平行閱讀室</button>
+                <button class="nav-btn highlight-scenario-tab" data-target="output-drill-view"><i class="fa-solid fa-microphone-lines"></i> 三步輸出鑽研</button>
+                <button class="nav-btn" data-target="ultralearning-view"><i class="fa-solid fa-compass"></i> 超速專案艙</button>
+                <button class="nav-btn" data-target="vocab-10k-view"><i class="fa-solid fa-book-atlas"></i> 萬字核心庫</button>
+                <button class="nav-btn" data-target="scenarios-view"><i class="fa-solid fa-bullseye"></i> 7大情境特訓</button>
                 <button class="nav-btn" data-target="peribahasa-view"><i class="fa-solid fa-quote-left"></i> 成語與片語</button>
                 <button class="nav-btn" data-target="sentences-view"><i class="fa-solid fa-comment-dots"></i> 生活常用句</button>
                 <button class="nav-btn" data-target="alphabet-view"><i class="fa-solid fa-font"></i> 字母發音</button>
@@ -121,15 +127,58 @@
                     </div>
                 </div>
 
+                <!-- 🚀 TTFW < 90s 極速首勝挑戰（聽、讀、說 3 步快速體驗） -->
+                <div id="ttfw-first-win-root"></div>
+
+                <!-- ⚡ 高頻骨架 × Ultralearning 四步超速習得總控中心 (Reversed Cognitive Order) -->
+                <div class="ultra-hub-banner" id="ultra-hub-control-center">
+                    <div class="ultra-hub-banner-head">
+                        <div>
+                            <span class="ultra-pill">🔥 溝通（聽說）× 閱讀 最速習得架構</span>
+                            <h3>高頻骨架法 × Ultralearning 四步超速習得引擎</h3>
+                            <p>反轉傳統「先背千個孤立名詞」的低效順序！先用 1–2 天立起 <strong>50 個功能骨架詞＋20 核心動詞</strong>，立即進入<strong>防查字典平行閱讀</strong>與<strong>三步防錯主動開口</strong>，精準突破聽說與閱讀瓶頸。</p>
+                        </div>
+                        <button type="button" class="ultra-btn primary" onclick="window.indoSwitchView('skeleton-view')">
+                            ⚡ 從 5 名詞頓悟實驗開始 →
+                        </button>
+                    </div>
+                    <div class="ultra-4step-grid">
+                        <button type="button" class="ultra-step-tile" onclick="window.indoSwitchView('ultralearning-view')">
+                            <span class="ultra-step-num">第 0 階 · 後設學習與維護</span>
+                            <span class="ultra-step-title">🧭 超速專案駕駛艙</span>
+                            <span class="ultra-step-desc">印尼語三欄分析、7天／30天衝刺排程、50分專注計時與 SRS 抗遺忘。</span>
+                            <span class="ultra-step-meta" id="ultra-map-srs-count">載入中...</span>
+                        </button>
+                        <button type="button" class="ultra-step-tile" onclick="window.indoSwitchView('skeleton-view')">
+                            <span class="ultra-step-num">第 1 階 · Day 1–2 骨架鋼筋</span>
+                            <span class="ultra-step-title">⚡ 50 骨架 × 20 動詞裂變</span>
+                            <span class="ultra-step-desc">五大功能骨架條件反射、20 核心動詞核裂變與 24 組黃金起手式語塊。</span>
+                            <span class="ultra-step-meta" id="ultra-map-sk-count">載入中...</span>
+                        </button>
+                        <button type="button" class="ultra-step-tile" onclick="window.indoSwitchView('reading-view')">
+                            <span class="ultra-step-num">第 2 階 · 閱讀提速與輸入</span>
+                            <span class="ultra-step-title">📖 平行閱讀＆降維語料室</span>
+                            <span class="ultra-step-desc">30 秒畫面防查字典猜詞、詞綴解碼、高重複微故事與新聞 3+ 高頻過濾。</span>
+                            <span class="ultra-step-meta" id="ultra-map-rd-count">載入中...</span>
+                        </button>
+                        <button type="button" class="ultra-step-tile" onclick="window.indoSwitchView('output-drill-view')">
+                            <span class="ultra-step-num">第 3–4 階 · 聽說實戰與鑽研</span>
+                            <span class="ultra-step-title">🎤 三步防錯輸出＆瓶頸鑽研</span>
+                            <span class="ultra-step-desc">盲說／盲打輸出 → 中式直譯糾錯 → 閉書重說，搭配 5 大速率瓶頸鑽研。</span>
+                            <span class="ultra-step-meta" id="ultra-map-out-count">載入中...</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- 🎮 Duolingo 遊戲化闖關之路 Banner (Indo Quest Showcase) -->
                 <div class="duolingo-quest-banner" style="background: linear-gradient(135deg, #2fb36b 0%, #15803d 100%); color: white; padding: 22px 24px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 6px 0 #14532d; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
                     <div style="max-width: 560px;">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                            <span style="background: rgba(255,255,255,0.25); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 99px; letter-spacing: 0.5px;">🎮 深度遊戲化全新上線</span>
-                            <span style="background: #f59e0b; color: #78350f; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 99px;">🔥 對標 Duolingo</span>
+                            <span style="background: rgba(255,255,255,0.25); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 99px; letter-spacing: 0.5px;">🎮 超速學習 3.0 升級</span>
+                            <span style="background: #f59e0b; color: #78350f; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 99px;">🔥 聽說讀全覆蓋</span>
                         </div>
                         <h3 style="font-size: 22px; font-weight: 900; margin: 0 0 6px 0; color: #fff;">Indo Quest 印尼語闖關之路</h3>
-                        <p style="font-size: 14px; opacity: 0.95; line-height: 1.5; margin: 0;">8 大階段 · 24 個單元 · 語音發音與慢速跟讀 · 錯題訂正閉環「使其學會」！像玩遊戲一樣每天累積 XP、連勝天數與金色王冠。</p>
+                        <p style="font-size: 14px; opacity: 0.95; line-height: 1.5; margin: 0;">8 大階段 · 全階聽力與平行閱讀解碼 · 語音主動提取與閉書重說閉環 · Direct-Then-Drill 瓶頸單點鑽研！每天累積真實溝通力與金色王冠。</p>
                     </div>
                     <a href="quest/#learn" style="background: #fff; color: #15803d; font-size: 16px; font-weight: 800; padding: 12px 26px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 0 #cbd5e1; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.1s;">
                         <span>立即開始闖關</span> <i class="fa-solid fa-arrow-right"></i>
@@ -2666,6 +2715,38 @@
                     <!-- JS 動態渲染句子卡片 -->
                 </div>
             </section>
+
+            <!-- 視圖 18: 高頻骨架 × 核心動詞核裂變引擎 (Stage 1) -->
+            <section id="skeleton-view" class="view">
+                <div id="skeleton-view-root"></div>
+                <div class="section-header" style="margin-top: 1.5rem;">
+                    <h3><i class="fa-solid fa-bolt"></i> 第 1 階段方法論補強：50 骨架與核裂變筆記</h3>
+                </div>
+            </section>
+
+            <!-- 視圖 19: 雙語平行閱讀與降維語料室 (Stage 2) -->
+            <section id="reading-view" class="view">
+                <div id="reading-view-root"></div>
+                <div class="section-header" style="margin-top: 1.5rem;">
+                    <h3><i class="fa-solid fa-book-open-reader"></i> 第 2 階段方法論補強：平行閱讀與報紙 3+ 過濾</h3>
+                </div>
+            </section>
+
+            <!-- 視圖 20: 三步防錯主動輸出與瓶頸鑽研室 (Stage 3-4) -->
+            <section id="output-drill-view" class="view">
+                <div id="output-drill-view-root"></div>
+                <div class="section-header" style="margin-top: 1.5rem;">
+                    <h3><i class="fa-solid fa-microphone-lines"></i> 第 3–4 階段方法論補強：防錯閉環與瓶頸鑽研</h3>
+                </div>
+            </section>
+
+            <!-- 視圖 21: Ultralearning 專案駕駛艙 (Stage 0 & Retention) -->
+            <section id="ultralearning-view" class="view">
+                <div id="ultralearning-view-root"></div>
+                <div class="section-header" style="margin-top: 1.5rem;">
+                    <h3><i class="fa-solid fa-compass"></i> 第 0 階段與抗遺忘補強：後設學習與長期維護</h3>
+                </div>
+            </section>
         </main>
 
         <!-- 10,000 萬字 3D 抽認卡專屬彈窗 (10K Flashcard Modal) -->
@@ -2747,37 +2828,37 @@
                 </div>
                 <div class="onboarding-body">
                     <div class="onboarding-welcome">
-                        <h4>Selamat Datang! 歡迎來到全亞洲最好學的語言世界 🇮🇩</h4>
-                        <p>印尼語沒有繁複的時態與聲調，是公認<strong>「最適合中文母語者自學」</strong>的東南亞語言！</p>
+                        <h4>Selamat Datang! 反轉傳統順序，7 天啟動印尼語聽說讀 🇮🇩</h4>
+                        <p>別再從孤立名詞表開始背！印尼語無聲調、無動詞時態變形，最適合用<strong>「50 高頻骨架詞 × 平行閱讀 × 三步開口閉環」</strong>極速突破！</p>
                     </div>
 
                     <div class="onboarding-steps">
                         <div class="onboarding-step-item">
-                            <div class="step-badge">第 1 步</div>
+                            <div class="step-badge">第 1 步 (Day 1–2)</div>
                             <div class="step-text">
-                                <strong>搞定字母發音 (Level 0)</strong>
-                                <p>先掌握 26 字母發音、字母 C 發「吃/七」與字尾 K 喉塞音。</p>
+                                <strong>先立鋼筋：50 高頻骨架詞 × 20 核心動詞</strong>
+                                <p>透過「5 名詞頓悟實驗」秒懂骨架威力，把代詞、時態標記、連接詞與 20 動詞練成條件反射。</p>
                             </div>
                         </div>
                         <div class="onboarding-step-item">
-                            <div class="step-badge">第 2 步</div>
+                            <div class="step-badge">第 2 步 (Day 3–4)</div>
                             <div class="step-text">
-                                <strong>掌握禮貌稱謂 (Level 1)</strong>
-                                <p>分清 Mas/Mbak/Pak/Bu，用對稱謂讓印尼人瞬間視你為知己。</p>
+                                <strong>閱讀爆發：防查字典平行故事＋報紙 3+ 過濾</strong>
+                                <p>先看 30 秒中文畫面再掃描猜詞、剝除詞綴並大聲朗讀 2 遍，讓閱讀力與語序直覺同步成長。</p>
                             </div>
                         </div>
                         <div class="onboarding-step-item">
-                            <div class="step-badge">第 3 步</div>
+                            <div class="step-badge">第 3 步 (Day 5–7)</div>
                             <div class="step-text">
-                                <strong>30 大實境會話沉浸聽讀 (Level 3)</strong>
-                                <p>跟著外送、叫車、咖啡廳情境雙語連播，每天 5 分鐘輕鬆開口！</p>
+                                <strong>開口閉環：三步防錯輸出＋5 分鐘瓶頸鑽研</strong>
+                                <p>不看答案開口說／盲打 → 抓出中式直譯錯誤 → 蓋掉答案閉書重說，再用 Direct-Then-Drill 攻克最弱環節！</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="onboarding-footer">
                         <button class="action-btn primary large-play-btn" id="start-learning-journey-btn">
-                            <i class="fa-solid fa-rocket"></i> 開始我的印尼語學習旅程！
+                            <i class="fa-solid fa-bolt"></i> 立即進入 Day 1：50 骨架核裂變引擎！
                         </button>
                     </div>
                 </div>
@@ -2804,8 +2885,19 @@
             <div class="drawer-card">
                 <div class="drawer-drag-handle"></div>
                 <div class="drawer-header">
-                    <h3><i class="fa-solid fa-table-cells-large"></i> 探索全站 16 大學習模組</h3>
+                    <h3><i class="fa-solid fa-table-cells-large"></i> 探索全站 20 大超速學習模組</h3>
                     <button class="close-modal-btn" id="close-more-modules-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- 分組 0: 超速學習核心引擎 (最推薦優先使用) -->
+                <div class="drawer-section">
+                    <div class="drawer-section-title"><i class="fa-solid fa-bolt" style="color: var(--primary);"></i> 0. 高頻骨架 × 超速核心（聽說讀最速）</div>
+                    <div class="drawer-grid">
+                        <button class="drawer-item-btn highlight-drawer" data-target="skeleton-view"><i class="fa-solid fa-bolt"></i> 50骨架裂變</button>
+                        <button class="drawer-item-btn highlight-drawer" data-target="reading-view"><i class="fa-solid fa-book-open-reader"></i> 平行閱讀室</button>
+                        <button class="drawer-item-btn highlight-drawer" data-target="output-drill-view"><i class="fa-solid fa-microphone-lines"></i> 三步輸出鑽研</button>
+                        <button class="drawer-item-btn highlight-drawer" data-target="ultralearning-view"><i class="fa-solid fa-compass"></i> 超速專案艙</button>
+                    </div>
                 </div>
 
                 <!-- 分組 1: 基礎起步 -->
@@ -2853,22 +2945,22 @@
                 <i class="fa-solid fa-route"></i>
                 <span>地圖</span>
             </button>
-            <button class="mobile-nav-btn highlight-mobile" data-target="vocab-10k-view">
-                <i class="fa-solid fa-book-atlas"></i>
-                <span>萬字庫</span>
+            <button class="mobile-nav-btn highlight-mobile" data-target="skeleton-view">
+                <i class="fa-solid fa-bolt"></i>
+                <span>骨架</span>
             </button>
-            <button class="mobile-nav-btn highlight-mobile" data-target="scenarios-view">
-                <i class="fa-solid fa-bullseye"></i>
-                <span>特訓</span>
+            <button class="mobile-nav-btn highlight-mobile" data-target="reading-view">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span>閱讀</span>
             </button>
-            <button class="mobile-nav-btn" data-target="flashcard-view">
-                <i class="fa-solid fa-layer-group"></i>
-                <span>字卡</span>
+            <button class="mobile-nav-btn highlight-mobile" data-target="output-drill-view">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>輸出</span>
             </button>
-            <button class="mobile-nav-btn" data-target="module-view">
-                <i class="fa-solid fa-comments"></i>
-                <span>會話</span>
-            </button>
+            <a class="mobile-nav-btn" href="quest/#learn" style="text-decoration:none;">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>闖關</span>
+            </a>
             <button class="mobile-nav-btn" id="mobile-more-btn">
                 <i class="fa-solid fa-table-cells-large"></i>
                 <span>更多</span>
@@ -2885,8 +2977,10 @@
     </div>
 
     <!-- 載入應用核心腳本 -->
+    <script src="game-juice.js"></script>
     <script src="app.js"></script>
     <script src="knowledge.js"></script>
+    <script src="ultra-engine.js"></script>
     <script src="indo-tooltip.js" defer></script>
 </body>
 </html>

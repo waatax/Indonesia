@@ -24,8 +24,17 @@ export const LESSON_SIZE = 8;
 export const BOSS_SIZE = 10;
 export const HEARTS = 3;
 
-const SCORED = new Set(['choice', 'listen', 'build', 'input', 'match']);
+const SCORED = new Set(['choice', 'listen', 'read', 'build', 'input', 'recall', 'match']);
 export const isScored = it => SCORED.has(it?.type);
+
+export const SKILL_META = {
+  listening: { id: 'listening', icon: '👂', label: '全階盲聽與語音辨識', desc: '專攻真實語速聽辨、關鍵詞抓取與時間／方位陷阱。' },
+  reading:   { id: 'reading',   icon: '📖', label: '平行閱讀與語境猜詞', desc: '強化防查字典掃描、新聞高頻詞與實境短訊閱讀。' },
+  output:    { id: 'output',    icon: '🎤', label: '主動開口／盲打提取', desc: '拒絕詞庫錯覺！直接從大腦提取完整印尼語句子。' },
+  skeleton:  { id: 'skeleton',  icon: '🦴', label: '50 骨架與否定反射', desc: '死磕 tidak/bukan/belum、kita/kami 與邏輯連接詞。' },
+  affix:     { id: 'affix',     icon: '🧩', label: '詞綴剝根與主被動', desc: '速拆 meN- 鼻音同化、di- 被動、ter- 與名詞化。' },
+  register:  { id: 'register',  icon: '🔥', label: 'Baku↔Santai 雅加達口語', desc: '零秒切換書面標準語與街頭助詞／縮寫速聽。' }
+};
 
 // Normalize text for forgiving comparison
 export const normalize = s =>
@@ -41,7 +50,7 @@ export const normalize = s =>
 export function accepts(item, value) {
   if (!item) return false;
   if (item.type === 'match') return value === 'matched';
-  if (item.type === 'choice' || item.type === 'listen') return value === item.answer;
+  if (item.type === 'choice' || item.type === 'listen' || item.type === 'read') return value === item.answer;
   return [item.answer, ...(item.alternatives || [])].some(a => normalize(a) === normalize(value));
 }
 
@@ -200,6 +209,7 @@ const fresh = now => ({
   crowns: {},
   review: {},
   items: {},
+  skills: {},
   mistakes: [],
   xp: { total: 0, days: {} },
   days: [],
@@ -214,6 +224,9 @@ const fresh = now => ({
     perfect: 0,
     combo: 0,
     listen: 0,
+    read: 0,
+    recall: 0,
+    drills: 0,
     remediated: 0
   },
   session: null
@@ -421,6 +434,57 @@ export function createGame({ storage, now = () => Date.now(), course }) {
     };
   }
 
+  function composeDrill(skill = 'listening') {
+    const all = [...course.items.values()].filter(it => it && isScored(it) && it.f !== 'stories');
+    let pool = [];
+    if (skill === 'listening') {
+      pool = all.filter(it => it.type === 'listen' || it.skill === 'listening').map(it => it.id);
+    } else if (skill === 'reading') {
+      pool = all.filter(it => it.type === 'read' || it.skill === 'reading').map(it => it.id);
+    } else if (skill === 'output') {
+      pool = all.filter(it => it.type === 'recall' || it.type === 'input').map(it => it.id);
+      if (pool.length < 6) {
+        pool.push(...all.filter(it => it.type === 'build').map(it => it.id));
+      }
+    } else {
+      pool = all.filter(it => it.skill === skill).map(it => it.id);
+    }
+    if (!pool.length) pool = all.map(it => it.id);
+    if (!pool.length) return null;
+
+    // Prioritize items with prior mistakes or ultra: high-directness items
+    const missedSet = new Set(state.mistakes);
+    const prioritized = [
+      ...shuffle(pool.filter(id => missedSet.has(id)), 'drill-m-' + skill + now()),
+      ...shuffle(pool.filter(id => !missedSet.has(id) && id.startsWith('ultra:')), 'drill-u-' + skill + now()),
+      ...shuffle(pool.filter(id => !missedSet.has(id) && !id.startsWith('ultra:')), 'drill-r-' + skill + now())
+    ];
+    const chosen = [...new Set(prioritized)].slice(0, 6);
+    return {
+      mode: 'drill',
+      drillSkill: skill,
+      queue: chosen,
+      originalCount: chosen.length,
+      current: 0,
+      hearts: null,
+      mistakes: new Set(),
+      remediated: new Set(),
+      streak: 0,
+      xpEarned: 0
+    };
+  }
+
+  function diagnoseBottleneck() {
+    const skills = state.skills || {};
+    return Object.values(SKILL_META)
+      .map(meta => {
+        const rec = skills[meta.id] || { s: 0, m: 0 };
+        const rate = rec.s > 0 ? Math.round((rec.m / rec.s) * 100) : 0;
+        return { ...meta, seen: rec.s, mistakes: rec.m, errorRate: rate };
+      })
+      .sort((a, b) => (b.mistakes - a.mistakes) || (b.errorRate - a.errorRate));
+  }
+
   const game = {
     state,
     streak,
@@ -474,6 +538,12 @@ export function createGame({ storage, now = () => Date.now(), course }) {
       save();
       return state.session;
     },
+    startDrill(skill) {
+      state.session = composeDrill(skill);
+      save();
+      return state.session;
+    },
+    diagnoseBottleneck,
     currentSession() {
       return state.session;
     },
@@ -499,6 +569,12 @@ export function createGame({ storage, now = () => Date.now(), course }) {
       rec.s++;
       rec.at = now();
 
+      // Track bottleneck skill stats for Direct-Then-Drill diagnostics
+      const skillKey = item.skill || (item.type === 'listen' ? 'listening' : item.type === 'read' ? 'reading' : (item.type === 'recall' || item.type === 'input') ? 'output' : 'skeleton');
+      state.skills ||= {};
+      const sRec = (state.skills[skillKey] ||= { s: 0, m: 0 });
+      sRec.s++;
+
       if (ok) {
         rec.c++;
         s.streak++;
@@ -507,6 +583,8 @@ export function createGame({ storage, now = () => Date.now(), course }) {
         if (comboQuest && !comboQuest.done) comboQuest.n = Math.min(comboQuest.target, s.streak - 1);
         bumpQuest('combo', 1);
         if (item.type === 'listen') { bumpQuest('listen', 1); state.stats.listen++; }
+        if (item.type === 'read') state.stats.read = (state.stats.read || 0) + 1;
+        if (item.type === 'recall' || item.type === 'input') state.stats.recall = (state.stats.recall || 0) + 1;
         state.stats.combo = Math.max(state.stats.combo, s.streak);
         const review = state.review[itemId] || { level: -1 };
         if (!review.due || review.due <= now()) {
@@ -534,6 +612,7 @@ export function createGame({ storage, now = () => Date.now(), course }) {
         return s.feedback;
       } else {
         rec.m++;
+        sRec.m++;
         s.streak = 0;
         const comboQuest = state.quests.list.find(q => q.id === 'combo');
         if (comboQuest && !comboQuest.done) comboQuest.n = 0;
@@ -590,7 +669,8 @@ export function createGame({ storage, now = () => Date.now(), course }) {
         state.days.sort();
       }
 
-      let xpEarned = s.mode === 'boss' ? XP.boss : s.mode === 'story' ? XP.story : XP.lesson;
+      let xpEarned = s.mode === 'boss' ? XP.boss : s.mode === 'story' ? XP.story : s.mode === 'drill' ? XP.review : XP.lesson;
+      if (s.mode === 'drill') state.stats.drills = (state.stats.drills || 0) + 1;
       if (s.mistakes.size === 0) {
         xpEarned += XP.perfect;
         state.stats.perfect++;

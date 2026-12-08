@@ -16,7 +16,8 @@
       ],
       "hint": "Pagi 是「早上」",
       "why": "Selamat pagi 是標準早安問候語。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:0": {
       "id": "u1-1:l:0",
@@ -33,7 +34,8 @@
       ],
       "hint": "意思是：早安 (清晨到上午 11:00)",
       "why": "Selamat pagi 意思為「早安 (清晨到上午 11:00)」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:0": {
       "id": "u1-1:b:0",
@@ -50,7 +52,8 @@
       "answer": "Selamat pagi",
       "hint": "Pagi 是「早上」",
       "why": "Selamat pagi：Selamat pagi 是標準早安問候語。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:1": {
       "id": "u1-1:c:1",
@@ -67,7 +70,8 @@
       ],
       "hint": "Siang 是「中午/白天」",
       "why": "Selamat siang 用於中午至午後陽光最強的時段。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:1": {
       "id": "u1-1:l:1",
@@ -84,7 +88,8 @@
       ],
       "hint": "意思是：午安 (上午 11:00 到下午 15:00)",
       "why": "Selamat siang 意思為「午安 (上午 11:00 到下午 15:00)」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:1": {
       "id": "u1-1:b:1",
@@ -101,7 +106,8 @@
       "answer": "Selamat siang",
       "hint": "Siang 是「中午/白天」",
       "why": "Selamat siang：Selamat siang 用於中午至午後陽光最強的時段。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:2": {
       "id": "u1-1:c:2",
@@ -118,7 +124,8 @@
       ],
       "hint": "Sore 是「傍晚/下午」",
       "why": "Selamat sore 用於下班放學、太陽即將西下的黃昏。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:2": {
       "id": "u1-1:l:2",
@@ -135,7 +142,8 @@
       ],
       "hint": "意思是：傍晚安 (下午 15:00 到天黑前 18:30)",
       "why": "Selamat sore 意思為「傍晚安 (下午 15:00 到天黑前 18:30)」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:2": {
       "id": "u1-1:b:2",
@@ -152,7 +160,8 @@
       "answer": "Selamat sore",
       "hint": "Sore 是「傍晚/下午」",
       "why": "Selamat sore：Selamat sore 用於下班放學、太陽即將西下的黃昏。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:3": {
       "id": "u1-1:c:3",
@@ -169,7 +178,8 @@
       ],
       "hint": "Malam 是「夜晚」",
       "why": "Selamat malam 是晚上見面或離別時的問候。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:3": {
       "id": "u1-1:l:3",
@@ -186,7 +196,8 @@
       ],
       "hint": "意思是：晚安 (天黑 18:30 以後)",
       "why": "Selamat malam 意思為「晚安 (天黑 18:30 以後)」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:3": {
       "id": "u1-1:b:3",
@@ -203,7 +214,8 @@
       "answer": "Selamat malam",
       "hint": "Malam 是「夜晚」",
       "why": "Selamat malam：Selamat malam 是晚上見面或離別時的問候。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:4": {
       "id": "u1-1:c:4",
@@ -220,7 +232,8 @@
       ],
       "hint": "Apa(什麼) + kabar(消息/近況)",
       "why": "Apa kabar? 字面是「有什麼消息？」，是印尼人最溫暖的寒暄。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:4": {
       "id": "u1-1:l:4",
@@ -237,7 +250,8 @@
       ],
       "hint": "意思是：你好嗎？最近好嗎？",
       "why": "Apa kabar? 意思為「你好嗎？最近好嗎？」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:4": {
       "id": "u1-1:b:4",
@@ -254,7 +268,8 @@
       "answer": "Apa kabar",
       "hint": "Apa(什麼) + kabar(消息/近況)",
       "why": "Apa kabar?：Apa kabar? 字面是「有什麼消息？」，是印尼人最溫暖的寒暄。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:5": {
       "id": "u1-1:c:5",
@@ -271,7 +286,8 @@
       ],
       "hint": "Baik 是「好」",
       "why": "回答 Apa kabar? 最常見的標準回覆就是 Kabar baik（近況很好）。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:5": {
       "id": "u1-1:l:5",
@@ -288,7 +304,8 @@
       ],
       "hint": "意思是：很好、我很好",
       "why": "Kabar baik 意思為「很好、我很好」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:5": {
       "id": "u1-1:b:5",
@@ -305,7 +322,8 @@
       "answer": "Kabar baik",
       "hint": "Baik 是「好」",
       "why": "Kabar baik：回答 Apa kabar? 最常見的標準回覆就是 Kabar baik（近況很好）。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:6": {
       "id": "u1-1:c:6",
@@ -322,7 +340,8 @@
       ],
       "hint": "Terima(接受) + kasih(愛/給予)",
       "why": "Terima kasih 字面是「接納愛意」，表達真誠的感謝。",
-      "level": 1
+      "level": 1,
+      "skill": "register"
     },
     "u1-1:l:6": {
       "id": "u1-1:l:6",
@@ -339,7 +358,8 @@
       ],
       "hint": "意思是：謝謝你",
       "why": "Terima kasih 意思為「謝謝你」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:6": {
       "id": "u1-1:b:6",
@@ -356,7 +376,8 @@
       "answer": "Terima kasih",
       "hint": "Terima(接受) + kasih(愛/給予)",
       "why": "Terima kasih：Terima kasih 字面是「接納愛意」，表達真誠的感謝。",
-      "level": 1
+      "level": 1,
+      "skill": "register"
     },
     "u1-1:c:7": {
       "id": "u1-1:c:7",
@@ -373,7 +394,8 @@
       ],
       "hint": "Sama 是「一樣/相同」",
       "why": "對方說 Terima kasih 後，回敬 Sama-sama 表示不用客氣。",
-      "level": 1
+      "level": 1,
+      "skill": "register"
     },
     "u1-1:l:7": {
       "id": "u1-1:l:7",
@@ -390,7 +412,8 @@
       ],
       "hint": "意思是：不客氣、彼此彼此",
       "why": "Sama-sama 意思為「不客氣、彼此彼此」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:c:8": {
       "id": "u1-1:c:8",
@@ -407,7 +430,8 @@
       ],
       "hint": "Sampai(直到) + jumpa(碰面)",
       "why": "Sampai jumpa 是優雅正式的道別語。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:8": {
       "id": "u1-1:l:8",
@@ -424,7 +448,8 @@
       ],
       "hint": "意思是：再見、下次見",
       "why": "Sampai jumpa 意思為「再見、下次見」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:8": {
       "id": "u1-1:b:8",
@@ -441,7 +466,8 @@
       "answer": "Sampai jumpa",
       "hint": "Sampai(直到) + jumpa(碰面)",
       "why": "Sampai jumpa：Sampai jumpa 是優雅正式的道別語。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:9": {
       "id": "u1-1:c:9",
@@ -458,7 +484,8 @@
       ],
       "hint": "揮手道別的輕鬆口語",
       "why": "Dadah 是日常與同儕道別最輕鬆的說法。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:9": {
       "id": "u1-1:l:9",
@@ -475,7 +502,8 @@
       ],
       "hint": "意思是：掰掰！（親友道別）",
       "why": "Dadah! 意思為「掰掰！（親友道別）」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:c:10": {
       "id": "u1-1:c:10",
@@ -492,7 +520,8 @@
       ],
       "hint": "Jalan 是「走/路」，對要啟程離開者說。",
       "why": "印尼道別雙雄：對離開的人說 Selamat jalan，對留下的人說 Selamat tinggal。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:10": {
       "id": "u1-1:l:10",
@@ -509,7 +538,8 @@
       ],
       "hint": "意思是：祝一路順風 / 慢走 (對離開出發的人說)",
       "why": "Selamat jalan 意思為「祝一路順風 / 慢走 (對離開出發的人說)」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:10": {
       "id": "u1-1:b:10",
@@ -526,7 +556,8 @@
       "answer": "Selamat jalan",
       "hint": "Jalan 是「走/路」，對要啟程離開者說。",
       "why": "Selamat jalan：印尼道別雙雄：對離開的人說 Selamat jalan，對留下的人說 Selamat tinggal。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:11": {
       "id": "u1-1:c:11",
@@ -543,7 +574,8 @@
       ],
       "hint": "Tinggal 是「留下/居住」，對留在原地者說。",
       "why": "對留下來的人說 Selamat tinggal，表達溫馨道別。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:11": {
       "id": "u1-1:l:11",
@@ -560,7 +592,8 @@
       ],
       "hint": "意思是：請留步 / 保重 (對留在原處的人說)",
       "why": "Selamat tinggal 意思為「請留步 / 保重 (對留在原處的人說)」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:11": {
       "id": "u1-1:b:11",
@@ -577,7 +610,8 @@
       "answer": "Selamat tinggal",
       "hint": "Tinggal 是「留下/居住」，對留在原地者說。",
       "why": "Selamat tinggal：對留下來的人說 Selamat tinggal，表達溫馨道別。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:12": {
       "id": "u1-1:c:12",
@@ -594,7 +628,8 @@
       ],
       "hint": "發問或穿過人群時最有禮貌的詞",
       "why": "Permisi 是印尼日常借過或開口問路前最受歡迎的禮貌起手式。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:12": {
       "id": "u1-1:l:12",
@@ -611,7 +646,8 @@
       ],
       "hint": "意思是：不好意思 / 借過 / 請問",
       "why": "Permisi 意思為「不好意思 / 借過 / 請問」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:c:13": {
       "id": "u1-1:c:13",
@@ -628,7 +664,8 @@
       ],
       "hint": "道歉或打擾對方的必備詞彙",
       "why": "Maaf 常用於道歉或客氣打擾。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:13": {
       "id": "u1-1:l:13",
@@ -645,7 +682,8 @@
       ],
       "hint": "意思是：對不起 / 抱歉",
       "why": "Maaf 意思為「對不起 / 抱歉」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:c:14": {
       "id": "u1-1:c:14",
@@ -662,7 +700,8 @@
       ],
       "hint": "Salam = 問候致意, Kenal = 認識",
       "why": "Salam kenal 是初次相識時最溫暖真誠的印尼語寒暄！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:14": {
       "id": "u1-1:l:14",
@@ -679,7 +718,8 @@
       ],
       "hint": "意思是：初次見面幸會 / 請多指教",
       "why": "Salam kenal 意思為「初次見面幸會 / 請多指教」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:14": {
       "id": "u1-1:b:14",
@@ -696,7 +736,8 @@
       "answer": "Salam kenal",
       "hint": "Salam = 問候致意, Kenal = 認識",
       "why": "Salam kenal：Salam kenal 是初次相識時最溫暖真誠的印尼語寒暄！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:15": {
       "id": "u1-1:c:15",
@@ -713,7 +754,8 @@
       ],
       "hint": "Hati-hati = 小心謹慎, di jalan = 在路上",
       "why": "道別時印尼人必定送上的溫暖關懷：Hati-hati di jalan！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:15": {
       "id": "u1-1:l:15",
@@ -730,7 +772,8 @@
       ],
       "hint": "意思是：路上小心 / 慢走 (溫馨叮嚀)",
       "why": "Hati-hati di jalan 意思為「路上小心 / 慢走 (溫馨叮嚀)」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:15": {
       "id": "u1-1:b:15",
@@ -748,7 +791,8 @@
       "answer": "Hati-hati di jalan",
       "hint": "Hati-hati = 小心謹慎, di jalan = 在路上",
       "why": "Hati-hati di jalan：道別時印尼人必定送上的溫暖關懷：Hati-hati di jalan！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:c:16": {
       "id": "u1-1:c:16",
@@ -765,7 +809,8 @@
       ],
       "hint": "Sampai = 直到, Nanti = 稍後/等等",
       "why": "當天稍晚還要再碰面時，使用 Sampai nanti 最為貼切。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:l:16": {
       "id": "u1-1:l:16",
@@ -782,7 +827,8 @@
       ],
       "hint": "意思是：待會見 / 稍後見",
       "why": "Sampai nanti 意思為「待會見 / 稍後見」。",
-      "level": 1
+      "level": 1,
+      "skill": "listening"
     },
     "u1-1:b:16": {
       "id": "u1-1:b:16",
@@ -799,7 +845,8 @@
       "answer": "Sampai nanti",
       "hint": "Sampai = 直到, Nanti = 稍後/等等",
       "why": "Sampai nanti：當天稍晚還要再碰面時，使用 Sampai nanti 最為貼切。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-1:match:1": {
       "id": "u1-1:match:1",
@@ -828,7 +875,8 @@
       "answer": "matched",
       "hint": "Pagi 是早上，Terima kasih 是感謝。",
       "why": "基礎問候掌握良好！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:0": {
       "id": "u1-2:b:0",
@@ -846,7 +894,8 @@
       "answer": "Nama saya Budi",
       "hint": "Nama(名字) + saya(我)",
       "why": "印尼語中修飾詞後置：Nama saya 是「我的名字」。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:0": {
       "id": "u1-2:c:0",
@@ -863,7 +912,8 @@
       ],
       "hint": "Nama(名字) + saya(我)",
       "why": "印尼語中修飾詞後置：Nama saya 是「我的名字」。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:1": {
       "id": "u1-2:b:1",
@@ -881,7 +931,8 @@
       "answer": "Siapa nama Anda",
       "hint": "問人名用 Siapa (誰)，不能用 Apa！",
       "why": "在印尼語中，問人的姓名必須用「Siapa」(誰)，問「Siapa nama Anda?」。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:1": {
       "id": "u1-2:c:1",
@@ -898,7 +949,8 @@
       ],
       "hint": "問人名用 Siapa (誰)，不能用 Apa！",
       "why": "在印尼語中，問人的姓名必須用「Siapa」(誰)，問「Siapa nama Anda?」。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:2": {
       "id": "u1-2:b:2",
@@ -917,7 +969,8 @@
       "answer": "Saya berasal dari Taiwan",
       "hint": "berasal dari(來自) + Taiwan(台灣)",
       "why": "berasal 表示起源或產自何處，dari 是介名詞「從/來自」。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:2": {
       "id": "u1-2:c:2",
@@ -934,7 +987,8 @@
       ],
       "hint": "berasal dari(來自) + Taiwan(台灣)",
       "why": "berasal 表示起源或產自何處，dari 是介名詞「從/來自」。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:3": {
       "id": "u1-2:b:3",
@@ -953,7 +1007,8 @@
       "answer": "Senang berkenalan dengan Anda",
       "hint": "Senang(高興) + berkenalan(結識)",
       "why": "初次見面結尾禮貌句：Senang berkenalan dengan Anda.",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:3": {
       "id": "u1-2:c:3",
@@ -970,7 +1025,8 @@
       ],
       "hint": "Senang(高興) + berkenalan(結識)",
       "why": "初次見面結尾禮貌句：Senang berkenalan dengan Anda.",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:4": {
       "id": "u1-2:b:4",
@@ -989,7 +1045,8 @@
       "answer": "Saya tinggal di Taipei",
       "hint": "tinggal(居住) + di(在)",
       "why": "di 表示「在...地點」，tinggal 表示居住。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:4": {
       "id": "u1-2:c:4",
@@ -1006,7 +1063,8 @@
       ],
       "hint": "tinggal(居住) + di(在)",
       "why": "di 表示「在...地點」，tinggal 表示居住。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:5": {
       "id": "u1-2:b:5",
@@ -1025,7 +1083,8 @@
       "answer": "Nama panggilan saya Lisa",
       "hint": "Panggilan 來自 panggil (呼喚/叫)",
       "why": "印尼人名字通常很長，初次見面一定會告訴對方自己的暱稱 (Nama panggilan)。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:5": {
       "id": "u1-2:c:5",
@@ -1042,7 +1101,8 @@
       ],
       "hint": "Panggilan 來自 panggil (呼喚/叫)",
       "why": "印尼人名字通常很長，初次見面一定會告訴對方自己的暱稱 (Nama panggilan)。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:6": {
       "id": "u1-2:b:6",
@@ -1062,7 +1122,8 @@
       "answer": "Umur saya dua puluh tahun",
       "hint": "Umur = 年齡, tahun = 歲/年",
       "why": "自我介紹年齡常用句：Umur saya ... tahun。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:6": {
       "id": "u1-2:c:6",
@@ -1079,7 +1140,8 @@
       ],
       "hint": "Umur = 年齡, tahun = 歲/年",
       "why": "自我介紹年齡常用句：Umur saya ... tahun。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:7": {
       "id": "u1-2:b:7",
@@ -1099,7 +1161,8 @@
       "answer": "Saya seorang pelajar di universitas",
       "hint": "seorang = 一位 (人量詞), pelajar = 學生",
       "why": "介紹身分：seorang + 職業身分。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:7": {
       "id": "u1-2:c:7",
@@ -1116,7 +1179,8 @@
       ],
       "hint": "seorang = 一位 (人量詞), pelajar = 學生",
       "why": "介紹身分：seorang + 職業身分。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:8": {
       "id": "u1-2:b:8",
@@ -1136,7 +1200,8 @@
       "answer": "Pekerjaan saya adalah guru bahasa",
       "hint": "pekerjaan = 職業工作, guru bahasa = 語言教師",
       "why": "自我介紹職業身分的核心句型：Pekerjaan saya adalah...",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:8": {
       "id": "u1-2:c:8",
@@ -1153,7 +1218,8 @@
       ],
       "hint": "pekerjaan = 職業工作, guru bahasa = 語言教師",
       "why": "自我介紹職業身分的核心句型：Pekerjaan saya adalah...",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:9": {
       "id": "u1-2:b:9",
@@ -1174,7 +1240,8 @@
       "answer": "Senang sekali bisa bertemu dengan Anda",
       "hint": "senang sekali = 非常開心, bertemu = 相遇見面",
       "why": "展現最高社交教養的優雅結尾問候。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:9": {
       "id": "u1-2:c:9",
@@ -1191,7 +1258,8 @@
       ],
       "hint": "senang sekali = 非常開心, bertemu = 相遇見面",
       "why": "展現最高社交教養的優雅結尾問候。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:b:10": {
       "id": "u1-2:b:10",
@@ -1212,7 +1280,8 @@
       "answer": "Saya sekarang tinggal di kota Jakarta",
       "hint": "sekarang = 現在, tinggal di = 居住在",
       "why": "陳述居住地與生活現況的必備句。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:c:10": {
       "id": "u1-2:c:10",
@@ -1229,7 +1298,8 @@
       ],
       "hint": "sekarang = 現在, tinggal di = 居住在",
       "why": "陳述居住地與生活現況的必備句。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-2:input:1": {
       "id": "u1-2:input:1",
@@ -1243,7 +1313,8 @@
       ],
       "hint": "Siapa = 誰。不能用 Apa 喔！",
       "why": "印尼語習慣：姓名屬於人的身分，因此問姓名必用 Siapa。",
-      "level": 2
+      "level": 2,
+      "skill": "output"
     },
     "u1-3:c:0": {
       "id": "u1-3:c:0",
@@ -1260,7 +1331,8 @@
       ],
       "hint": "例如 Cokelat 讀成 /chokelat/，Cinta 讀成 /chinta/",
       "why": "印尼語字母 C 永遠發 /tʃ/ (注音 ㄐ 或 ㄔ 的音)，絕不發 /k/ 或 /s/！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:1": {
       "id": "u1-3:c:1",
@@ -1277,7 +1349,8 @@
       ],
       "hint": "在印尼街頭常聽到靈魂滾動的 rrrrrr！",
       "why": "印尼語的 R 為齒齦顫音（Trill），舌尖在牙齦後方振動產生彈舌。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:2": {
       "id": "u1-3:c:2",
@@ -1294,7 +1367,8 @@
       ],
       "hint": "聽聽 tidak，結尾不是「卡」，而是收住氣息",
       "why": "字尾 K 在印尼語中為入聲閉塞音 [ʔ]，氣流在聲門處迅速閉合截斷。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:3": {
       "id": "u1-3:c:3",
@@ -1311,7 +1385,8 @@
       ],
       "hint": "多來自阿拉伯借詞",
       "why": "SY 代表無聲齒齦後擦音 /ʃ/，發音如同 English 的 \"sh\"。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:4": {
       "id": "u1-3:c:4",
@@ -1328,7 +1403,8 @@
       ],
       "hint": "Pepet 讀成短促的「呃」，Taling 讀成開口的「欸」。",
       "why": "印尼語 E 分為 /ə/ (pepet 如 teman, besar) 與 /e/ (taling 如 meja, sore)，掌握兩者是發音道地的金鑰！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:5": {
       "id": "u1-3:c:5",
@@ -1345,7 +1421,8 @@
       ],
       "hint": "Nyamuk = 蚊子，banyak = 很多。",
       "why": "NY 是單一顎音鼻音 /ɲ/，類似西班牙語的 ñ 或義大利語的 gn。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:6": {
       "id": "u1-3:c:6",
@@ -1362,7 +1439,8 @@
       ],
       "hint": "喉嚨深處發出微摩擦音。",
       "why": "KH 代表軟顎擦音 /x/，多源自阿拉伯宗教與文化詞彙。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:7": {
       "id": "u1-3:c:7",
@@ -1379,7 +1457,8 @@
       ],
       "hint": "印尼語著名同形異音字：apel 蘋果 vs apel 集合。",
       "why": "印尼語雖然拼讀規則，但少數外來借詞如 apel (荷蘭借詞蘋果 vs 點名集合) 呈現 taling 與 pepet 的發音對比。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:8": {
       "id": "u1-3:c:8",
@@ -1396,7 +1475,8 @@
       ],
       "hint": "就像英文 sing、song 結尾的 ng 音。",
       "why": "NG 在印尼語中為單一軟顎鼻音音素 /ŋ/，不是分開讀 N 和 G！",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:c:9": {
       "id": "u1-3:c:9",
@@ -1413,7 +1493,8 @@
       ],
       "hint": "類似英語 home 中的 h，自然吐氣。",
       "why": "H 在標準印尼語中為標準喉擦音 /h/，清晰但自然輕盈。",
-      "level": 1
+      "level": 1,
+      "skill": "skeleton"
     },
     "u1-3:match:1": {
       "id": "u1-3:match:1",
@@ -1442,6 +1523,141 @@
       "answer": "matched",
       "hint": "Cinta 發成 chin-ta，Tidak 字尾收氣不噴氣。",
       "why": "精準掌握印尼語四大發音王牌規則！",
+      "level": 1,
+      "skill": "skeleton"
+    },
+    "ultra:s1:r:1": {
+      "id": "ultra:s1:r:1",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Pagi ini saya mau pergi ke kantor, tapi saya belum minum kopi.",
+      "contextZh": "今天早上我想去辦公室，但是我還沒喝咖啡。",
+      "audio": "Pagi ini saya mau pergi ke kantor, tapi saya belum minum kopi.",
+      "prompt": "【平行閱讀猜詞】抓住高頻骨架詞「mau / tapi / belum」，主角現在的狀態是什麼？",
+      "options": [
+        "想去辦公室，但還沒喝咖啡",
+        "已經喝完咖啡回家休息",
+        "不想去辦公室只想睡覺"
+      ],
+      "answer": "想去辦公室，但還沒喝咖啡",
+      "hint": "mau = 想，tapi = 但是，belum = 還沒。",
+      "why": "只要認得高頻骨架詞 mau、tapi、belum，零基礎也能 1 秒讀懂完整印尼長句！",
+      "level": 1
+    },
+    "ultra:s1:o:1": {
+      "id": "ultra:s1:o:1",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Saya belum ...",
+      "audio": "Saya belum makan.",
+      "prompt": "【主動開口／盲打】不靠詞庫點選！請直接用印尼語說出或輸入：「我還沒吃飯。」",
+      "answer": "Saya belum makan.",
+      "alternatives": [
+        "Saya belum makan",
+        "Aku belum makan",
+        "Aku belum makan.",
+        "Belum makan",
+        "Saya belom makan",
+        "Aku belom makan"
+      ],
+      "hint": "「還沒」必用骨架詞 belum（禁用 tidak），吃 = makan。",
+      "why": "主動從大腦提取 Saya belum makan.，徹底避開點詞庫造成的流暢錯覺！",
+      "level": 1
+    },
+    "ultra:s1:l:1": {
+      "id": "ultra:s1:l:1",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Saya mau kopi panas, tapi tidak pakai gula.",
+      "prompt": "【實戰盲聽】仔細聽語音中的骨架詞「tapi / tidak」，顧客點了什麼？",
+      "options": [
+        "熱咖啡，不要加糖",
+        "冰茶，加雙倍糖",
+        "熱炒飯，要非常辣"
+      ],
+      "answer": "熱咖啡，不要加糖",
+      "hint": "kopi panas = 熱咖啡，tidak pakai gula = 不加糖。",
+      "why": "注意 D-M 詞序 kopi panas（咖啡＋熱）與否定骨架 tidak pakai（不用/不加）。",
+      "level": 1
+    },
+    "ultra:s1:r:2": {
+      "id": "ultra:s1:r:2",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "Nama saya Budi. Saya bukan turis, saya bekerja di Jakarta karena tim saya ada di sini.",
+      "contextZh": "我叫 Budi。我不是觀光客，我在雅加達工作，因為我的團隊在這裡。",
+      "audio": "Nama saya Budi. Saya bukan turis, saya bekerja di Jakarta karena tim saya ada di sini.",
+      "prompt": "【平行閱讀猜詞】靠「bukan / karena / di sini」解碼：Budi 為什麼在雅加達？",
+      "options": [
+        "因為他的工作團隊在這裡（他不是觀光客）",
+        "因為他剛來旅遊三天",
+        "因為他迷路找不到飯店"
+      ],
+      "answer": "因為他的工作團隊在這裡（他不是觀光客）",
+      "hint": "bukan = 不是（否定名詞），karena = 因為，di sini = 在這裡。",
+      "why": "看到 bukan 立刻知道否定身分，看到 karena 立刻抓後面原因！",
+      "level": 1
+    },
+    "ultra:s1:o:2": {
+      "id": "ultra:s1:o:2",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Saya dari ...",
+      "audio": "Saya dari Taiwan.",
+      "prompt": "【主動開口／盲打】不看提示直接自我介紹：「我來自台灣。」",
+      "answer": "Saya dari Taiwan.",
+      "alternatives": [
+        "Saya dari Taiwan",
+        "Aku dari Taiwan",
+        "Aku dari Taiwan.",
+        "Saya berasal dari Taiwan",
+        "Saya berasal dari Taiwan."
+      ],
+      "hint": "方向來源骨架詞「從／來自」= dari。",
+      "why": "印尼語不需要加英語的 am/is/are，直接「主詞 + dari + 地點」即可！",
+      "level": 1
+    },
+    "ultra:s1:l:2": {
+      "id": "ultra:s1:l:2",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "listening",
+      "audio": "Kalau besok tidak hujan, kita pergi ke pantai.",
+      "prompt": "【邏輯骨架聽辨】聽這句裡的「Kalau / tidak / kita」，講者提議什麼？",
+      "options": [
+        "如果明天沒下雨，我們一起去海邊",
+        "因為昨天下雨，我們沒去市場",
+        "雖然現在晴天，他們在家休息"
+      ],
+      "answer": "如果明天沒下雨，我們一起去海邊",
+      "hint": "Kalau = 如果，besok = 明天，kita = 我們（含你）。",
+      "why": "Day 1–2 就把 kalau（如果）與 kita（我們）練成條件反射，聽力理解度立刻倍增！",
+      "level": 1
+    },
+    "ultra:s1:o:3": {
+      "id": "ultra:s1:o:3",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Saya tidak ...",
+      "audio": "Saya tidak mengerti.",
+      "prompt": "【溝通修復盲打／開口】沒聽懂時最重要的一句：「我不明白。」",
+      "answer": "Saya tidak mengerti.",
+      "alternatives": [
+        "Saya tidak mengerti",
+        "Aku tidak mengerti",
+        "Aku nggak ngerti",
+        "Saya tidak paham",
+        "Saya kurang mengerti",
+        "Aku gak ngerti"
+      ],
+      "hint": "否定動詞用 tidak（口語 nggak），明白 = mengerti / paham。",
+      "why": "標準語 Saya tidak mengerti 與口語 Aku nggak ngerti 都務必熟練！",
       "level": 1
     }
   },
@@ -1449,10 +1665,11 @@
     "u1-1": {
       "guide": {
         "title": "問候與打招呼指南",
-        "content": "印尼人以友善熱情聞名。問候語按照陽光與時段劃分：Selamat pagi (早上到11:00)、Selamat siang (11:00-15:00)、Selamat sore (15:00-18:30)、Selamat malam (天黑以後)。道別時：對離開的人說 Selamat jalan (一路順風)，對留下的人說 Selamat tinggal (請保重留步)！"
+        "content": "印尼人以友善熱情聞名。問候語按照陽光與時段劃分：Selamat pagi (早上到11:00)、Selamat siang (11:00-15:00)、Selamat sore (15:00-18:30)、Selamat malam (天黑以後)。道別時：對離開的人說 Selamat jalan (一路順風)，對留下的人說 Selamat tinggal (請保重留步)！\n\n【超速學習秘訣】先鎖定 50 功能骨架詞（mau, belum, tidak, tapi, karena, kalau）並大聲朗讀 2 遍，立刻能造出真實長句！"
       },
       "nodes": {
         "u1-1:word": [
+          "ultra:s1:r:1",
           "u1-1:c:0",
           "u1-1:c:1",
           "u1-1:c:2",
@@ -1473,6 +1690,7 @@
           "u1-1:match:1"
         ],
         "u1-1:listen": [
+          "ultra:s1:l:1",
           "u1-1:l:0",
           "u1-1:l:1",
           "u1-1:l:2",
@@ -1492,6 +1710,7 @@
           "u1-1:l:16"
         ],
         "u1-1:build": [
+          "ultra:s1:o:1",
           "u1-1:b:0",
           "u1-1:b:1",
           "u1-1:b:2",
@@ -1507,6 +1726,8 @@
           "u1-1:b:16"
         ],
         "u1-1:drill": [
+          "ultra:s1:o:1",
+          "ultra:s1:r:1",
           "u1-1:c:0",
           "u1-1:l:0",
           "u1-1:b:0",
@@ -1557,6 +1778,9 @@
           "u1-1:match:1"
         ],
         "u1-1:boss": [
+          "ultra:s1:l:1",
+          "ultra:s1:o:1",
+          "ultra:s1:r:1",
           "u1-1:c:0",
           "u1-1:l:0",
           "u1-1:b:0",
@@ -1611,7 +1835,7 @@
     "u1-2": {
       "guide": {
         "title": "自我介紹與姓名句型指南",
-        "content": "在印尼語中，修飾詞永遠放在名詞「後方」(D-M 法則)。例如 Nama (名字) + saya (我) = Nama saya (我的名字)。問別人名字用 Siapa (誰)，不能用 Apa！印尼人愛用小名，可介紹 Nama panggilan saya..."
+        "content": "在印尼語中，修飾詞永遠放在名詞「後方」(D-M 法則)。例如 Nama (名字) + saya (我) = Nama saya (我的名字)。問別人名字用 Siapa (誰)，不能用 Apa！印尼人愛用小名，可介紹 Nama panggilan saya...\n\n【超速學習秘訣】先鎖定 50 功能骨架詞（mau, belum, tidak, tapi, karena, kalau）並大聲朗讀 2 遍，立刻能造出真實長句！"
       },
       "nodes": {
         "u1-2:word": [
@@ -1653,6 +1877,7 @@
           "u1-2:input:1"
         ],
         "u1-2:build": [
+          "ultra:s1:o:2",
           "u1-2:b:0",
           "u1-2:b:1",
           "u1-2:b:2",
@@ -1667,6 +1892,8 @@
           "u1-2:input:1"
         ],
         "u1-2:drill": [
+          "ultra:s1:o:2",
+          "ultra:s1:r:2",
           "u1-2:b:0",
           "u1-2:c:0",
           "u1-2:b:1",
@@ -1692,6 +1919,8 @@
           "u1-2:input:1"
         ],
         "u1-2:boss": [
+          "ultra:s1:o:2",
+          "ultra:s1:r:2",
           "u1-2:b:0",
           "u1-2:c:0",
           "u1-2:b:1",
@@ -1721,7 +1950,7 @@
     "u1-3": {
       "guide": {
         "title": "印尼字母發音黃金法則",
-        "content": "印尼語採拉丁字母，是拼讀一體的語種。重點注意：1. 字母 C 永遠發 /ch/；2. 字母 R 是彈舌音；3. 字尾 K 是喉塞音，聲帶截斷不噴氣；4. E 分為 pepet /ə/ 與 taling /e/。"
+        "content": "印尼語採拉丁字母，是拼讀一體的語種。重點注意：1. 字母 C 永遠發 /ch/；2. 字母 R 是彈舌音；3. 字尾 K 是喉塞音，聲帶截斷不噴氣；4. E 分為 pepet /ə/ 與 taling /e/。\n\n【超速學習秘訣】先鎖定 50 功能骨架詞（mau, belum, tidak, tapi, karena, kalau）並大聲朗讀 2 遍，立刻能造出真實長句！"
       },
       "nodes": {
         "u1-3:word": [
@@ -1738,6 +1967,7 @@
           "u1-3:match:1"
         ],
         "u1-3:listen": [
+          "ultra:s1:l:2",
           "u1-3:c:0",
           "u1-3:c:1",
           "u1-3:c:2",
@@ -1751,6 +1981,7 @@
           "u1-3:match:1"
         ],
         "u1-3:build": [
+          "ultra:s1:o:3",
           "u1-3:c:0",
           "u1-3:c:1",
           "u1-3:c:2",
@@ -1764,6 +1995,7 @@
           "u1-3:match:1"
         ],
         "u1-3:drill": [
+          "ultra:s1:l:2",
           "u1-3:c:0",
           "u1-3:c:1",
           "u1-3:c:2",
@@ -1777,6 +2009,8 @@
           "u1-3:match:1"
         ],
         "u1-3:boss": [
+          "ultra:s1:o:3",
+          "ultra:s1:l:2",
           "u1-3:c:0",
           "u1-3:c:1",
           "u1-3:c:2",

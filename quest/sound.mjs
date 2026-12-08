@@ -10,6 +10,10 @@ export function configure(opts = {}) {
   if (typeof opts.sound === 'boolean') effects = opts.sound;
 }
 
+export function getRate() {
+  return rate;
+}
+
 const synth = () => (typeof window !== 'undefined' ? window.speechSynthesis : null);
 
 export function voice(lang = 'id') {

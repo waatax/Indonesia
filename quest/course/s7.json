@@ -16,7 +16,8 @@
       ],
       "hint": "Dong 讓請求變得親切軟化，或表達自信肯定。",
       "why": "Dong 是印尼社交最討喜的粒子，能迅速拉近人際距離。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:1": {
       "id": "u7:c:1",
@@ -33,7 +34,8 @@
       ],
       "hint": "Sih 常用在疑問句加深好奇或微抱怨口吻。",
       "why": "Sih 具有探問、求證與微妙情感色彩。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:2": {
       "id": "u7:c:2",
@@ -50,7 +52,8 @@
       ],
       "hint": "Kok 是 Kenapa (為什麼) 的超高頻口語替代詞。",
       "why": "Kok 代表帶著驚訝好奇的「怎麼會這樣？」。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u7:c:3": {
       "id": "u7:c:3",
@@ -67,7 +70,8 @@
       ],
       "hint": "Deh 促成決定，好啦就這麼辦。",
       "why": "Deh 具有收斂猶豫、達成決定的柔和勸誘感。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:4": {
       "id": "u7:c:4",
@@ -84,7 +88,8 @@
       ],
       "hint": "Males = 懶惰，Gerak = 移動。",
       "why": "Mager = Malas gerak，是印尼年輕世代最經典的網路流行縮寫！",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:5": {
       "id": "u7:c:5",
@@ -101,7 +106,8 @@
       ],
       "hint": "G (gak) + P (apa) + P (apa)",
       "why": "Gpp = Gak apa-apa (沒事啦/不打緊)，訊息回覆頻率極高。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:6": {
       "id": "u7:c:6",
@@ -118,7 +124,8 @@
       ],
       "hint": "Budak = 奴隸, cinta = 愛情。",
       "why": "Bucin 形容戀愛腦、被愛情牽著走的人。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:7": {
       "id": "u7:c:7",
@@ -135,7 +142,8 @@
       ],
       "hint": "源自閩南語「雞婆」，流行至印尼。",
       "why": "Kepo 是印尼極度普遍形容愛打聽八卦管閒事的俚語。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:8": {
       "id": "u7:c:8",
@@ -152,7 +160,8 @@
       ],
       "hint": "雅加達口語將 tidak 口語化為 gak 或 enggak。",
       "why": "Tidak -> gak 是現代印尼口語的最顯著特徵。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u7:c:9": {
       "id": "u7:c:9",
@@ -169,7 +178,8 @@
       ],
       "hint": "Sudah -> Udah (省去字首 S)。",
       "why": "Sudah -> udah, Tidak -> gak 是印尼日常口語兩大基石。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u7:c:10": {
       "id": "u7:c:10",
@@ -186,7 +196,8 @@
       ],
       "hint": "雅加達 Betawi 方言習慣把 -kan 轉為 -in。",
       "why": "口語中常用 -in 取代 -kan/-i：beliin (幫買)、bukain (幫開)。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:11": {
       "id": "u7:c:11",
@@ -203,7 +214,8 @@
       ],
       "hint": "Nih 源自 ini (這個/近指)。",
       "why": "Nih 在句末能喚起對方注意力並增添親切感。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:12": {
       "id": "u7:c:12",
@@ -220,7 +232,8 @@
       ],
       "hint": "Tuh 源自 itu (那個/遠指)。",
       "why": "Tuh kan 常搭配連用，意思是「你看吧！果然不出所料」。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:13": {
       "id": "u7:c:13",
@@ -237,7 +250,8 @@
       ],
       "hint": "Gabut 是年輕人形容無所事事、閒得發慌的必備詞。",
       "why": "現代印尼俚語最常見日常心境之一。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:14": {
       "id": "u7:c:14",
@@ -254,7 +268,8 @@
       ],
       "hint": "Bawa = 帶入, Perasaan = 情緒感覺。",
       "why": "Baper 形容情緒容易被牽動、太過敏感走心。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:15": {
       "id": "u7:c:15",
@@ -271,7 +286,8 @@
       ],
       "hint": "Santai = 悠閒放鬆, Gak usah = 不需要, Buru-buru = 匆忙。",
       "why": "印尼 Jam Karet (橡皮筋時間) 隨和從容生活態度的縮影金句。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:16": {
       "id": "u7:c:16",
@@ -288,7 +304,8 @@
       ],
       "hint": "Bener = Benar (對/真實)。",
       "why": "Beneran 是口語確認真實性的第一名口頭禪。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:17": {
       "id": "u7:c:17",
@@ -305,7 +322,8 @@
       ],
       "hint": "kan 相當於英文的 tag question \"right?\"。",
       "why": "Kan 是印尼人交談尋求共鳴與認可最高頻的粒子。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:18": {
       "id": "u7:c:18",
@@ -322,7 +340,8 @@
       ],
       "hint": "Gerak = 動作, Cepat = 快速。",
       "why": "Gercep 形容反應神速、動作超快，是現代印尼秒殺必喊詞。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:19": {
       "id": "u7:c:19",
@@ -339,7 +358,8 @@
       ],
       "hint": "Santai 的口語潮人發音變體。",
       "why": "Santuy = Santai，是印尼年輕世代放鬆看世界的流行語。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:20": {
       "id": "u7:c:20",
@@ -356,7 +376,8 @@
       ],
       "hint": "口語中極度普及的「想要」。",
       "why": "Pengen 是雅加達最廣泛使用的口語想望動詞。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:c:21": {
       "id": "u7:c:21",
@@ -373,7 +394,8 @@
       ],
       "hint": "Belum 口語元音常偏向 o 唸成 belom。",
       "why": "Belum -> belom 是印尼口音最常見的母音放鬆現象。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u7:b:0": {
       "id": "u7:b:0",
@@ -393,7 +415,8 @@
       "answer": "Ini kopi pesanan kamu nih",
       "hint": "nih 提示語氣助詞",
       "why": "親切遞物金句。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:b:1": {
       "id": "u7:b:1",
@@ -414,7 +437,8 @@
       "answer": "Jangan baper kita cuma bercanda saja",
       "hint": "baper = 玻璃心走心, bercanda = 開玩笑",
       "why": "社交幽默調侃必備。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u7:b:2": {
       "id": "u7:b:2",
@@ -435,7 +459,8 @@
       "answer": "Santai aja bro gak usah buru-buru",
       "hint": "santai aja = 放輕鬆",
       "why": "雅加達口語極致流暢。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:b:3": {
       "id": "u7:b:3",
@@ -458,7 +483,8 @@
       "answer": "Kok kamu bisa telat datang hari ini sih",
       "hint": "Kok 訝異開頭，sih 情感收尾",
       "why": "Kok 與 sih 完美連環口語提問句。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:b:4": {
       "id": "u7:b:4",
@@ -480,7 +506,8 @@
       "answer": "Ayo kita harus gercep pesan tiket pesawatnya",
       "hint": "gercep = 動作超快",
       "why": "流行語 gercep 實戰應用。",
-      "level": 3
+      "level": 3,
+      "skill": "skeleton"
     },
     "u7:b:5": {
       "id": "u7:b:5",
@@ -503,7 +530,8 @@
       "answer": "Aku pengen ngopi santai di kafe baru itu",
       "hint": "pengen = 想要, ngopi = 喝咖啡 (kopi 口語動詞化)",
       "why": "ngopi 是 kopi 加口語鼻音化動詞的代表作。",
-      "level": 3
+      "level": 3,
+      "skill": "register"
     },
     "u7:match:1": {
       "id": "u7:match:1",
@@ -532,14 +560,124 @@
       "answer": "matched",
       "hint": "Bucin 是戀愛奴隸，mager 是懶惰移動。",
       "why": "雅加達潮人認證通過！",
-      "level": 3
+      "level": 3,
+      "skill": "register"
+    },
+    "ultra:s7:l:1": {
+      "id": "ultra:s7:l:1",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "register",
+      "audio": "Kok kamu belum sampai sih? Acaranya udah mau mulai nih!",
+      "prompt": "【S7 雅加達速聽 · 語氣助詞】朋友在語音裡語氣焦急地說了什麼？",
+      "options": [
+        "你怎麼還沒到啊？活動都快開始了欸！",
+        "你已經提早到了太棒了！",
+        "活動改到下週不用來了。"
+      ],
+      "answer": "你怎麼還沒到啊？活動都快開始了欸！",
+      "hint": "kok = 怎麼會（驚訝反問），udah = sudah，nih = 欸/你看。",
+      "why": "真實雅加達對話幾乎句句帶 kok / sih / nih / dong，盲聽熟練才不會一聽就當機！",
+      "level": 4
+    },
+    "ultra:s7:o:1": {
+      "id": "ultra:s7:o:1",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Bantu aku ...",
+      "audio": "Bantu aku dong.",
+      "prompt": "【主動輸出 · Gaul 軟化請求】跟熟朋友撒嬌求助：「幫我一下嘛！」（用語氣詞 dong）：",
+      "answer": "Bantu aku dong.",
+      "alternatives": [
+        "Bantu aku dong",
+        "Tolong bantu aku dong",
+        "Bantu dong",
+        "Bantuin aku dong"
+      ],
+      "hint": "幫 = bantu，我（熟人）= aku，親切催促語氣詞 = dong。",
+      "why": "加上 dong 瞬間從生硬命令變成親切好朋友語氣！",
+      "level": 4
+    },
+    "ultra:s7:l:2": {
+      "id": "ultra:s7:l:2",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "register",
+      "audio": "Aduh, hari ini hujan terus jadi aku mager banget keluar, pesan makanan online aja deh.",
+      "prompt": "【S7 街頭速聽 · 流行縮寫】朋友為什麼提議叫外送（pesan online）？",
+      "options": [
+        "因為一直下雨他超懶得出門（mager banget）",
+        "因為餐廳今天公休",
+        "因為他剛買了新機車"
+      ],
+      "answer": "因為一直下雨他超懶得出門（mager banget）",
+      "hint": "mager = malas gerak（懶得動），banget = 超級，aja = saja。",
+      "why": "結合因果骨架 jadi + 流行口語 mager banget，完全聽懂印尼年輕人日常聊天！",
+      "level": 4
+    },
+    "ultra:s7:r:1": {
+      "id": "ultra:s7:r:1",
+      "kind": "drill",
+      "type": "read",
+      "skill": "reading",
+      "passage": "WA Chat: \"Sori bgt telat bales, tadi rapat panjang. Gpp kan kalau kita ketemu jam 7 aja? Aku otw bentar lagi!\"",
+      "contextZh": "WhatsApp 聊天：「超抱歉晚回，剛剛開長會。我們改 7 點見沒關係吧？我待會就出發在路上了！」",
+      "audio": "Maaf banget telat balas, tadi rapat panjang. Nggak apa-apa kan kalau kita ketemu jam tujuh saja?",
+      "prompt": "【真實 WA 短訊閱讀】對方傳來的「bgt / gpp / otw」代表什麼？你們改約幾點？",
+      "options": [
+        "非常 / 沒關係 / 在路上；改約 7 點見",
+        "明天 / 太貴 / 取消；改約 9 點見",
+        "謝謝 / 好吃 / 到家；已經結束"
+      ],
+      "answer": "非常 / 沒關係 / 在路上；改約 7 點見",
+      "hint": "bgt = banget，gpp = nggak apa-apa，otw = on the way。",
+      "why": "和印尼同事、朋友傳 WhatsApp 每天都會看到這三個高頻縮寫！",
+      "level": 4
+    },
+    "ultra:s7:l:3": {
+      "id": "ultra:s7:l:3",
+      "kind": "talk",
+      "type": "listen",
+      "skill": "register",
+      "audio": "Gimana menurutmu soal rencana itu? Kalau aku sih setuju banget.",
+      "prompt": "【S7 雙語體聽辨 · Baku↔Santai】這句輕鬆口語對應的標準意思是什麼？",
+      "options": [
+        "你對那個計畫怎麼看？如果是我的話非常同意。",
+        "我不喜歡那個計畫所以想退出。",
+        "請問這個計畫要花多少錢？"
+      ],
+      "answer": "你對那個計畫怎麼看？如果是我的話非常同意。",
+      "hint": "gimana = bagaimana，soal = tentang（關於），setuju banget = 非常同意。",
+      "why": "訓練大腦在 0.5 秒內把口語 gimana / soal / banget 無痛映射回標準語意！",
+      "level": 4
+    },
+    "ultra:s7:o:2": {
+      "id": "ultra:s7:o:2",
+      "kind": "talk",
+      "type": "recall",
+      "skill": "output",
+      "starter": "Menurut saya, ...",
+      "audio": "Menurut saya, ide ini bagus.",
+      "prompt": "【黃金起手式主動輸出】在會議中表達觀點：「依我看，這個點子很好。」",
+      "answer": "Menurut saya, ide ini bagus.",
+      "alternatives": [
+        "Menurut saya ide ini bagus",
+        "Menurut saya ini ide yang bagus",
+        "Menurut saya, ini ide yang bagus.",
+        "Menurutku ide ini bagus",
+        "Saya pikir ide ini bagus"
+      ],
+      "hint": "依我看 = Menurut saya，這個點子 = ide ini（D-M 詞序！），很好 = bagus。",
+      "why": "練熟黃金起手式 Menurut saya，開會發言永不冷場！",
+      "level": 4
     }
   },
   "units": {
     "u7-1": {
       "guide": {
         "title": "語氣助詞大師班：dong, sih, kok, deh",
-        "content": "語氣助詞是印尼會話的靈魂。Dong (親切請求/當然)、Sih (探問/到底)、Kok (訝異反問為何)、Deh (勸誘/好啦就這樣)。"
+        "content": "語氣助詞是印尼會話的靈魂。Dong (親切請求/當然)、Sih (探問/到底)、Kok (訝異反問為何)、Deh (勸誘/好啦就這樣)。\n\n【超速學習秘訣】盲聽雅加達自然語速，建立 gimana/nggak/udah/soalnya 的 0.5 秒口語對映直覺！"
       },
       "nodes": {
         "u7-1:word": [
@@ -555,6 +693,7 @@
           "u7:match:1"
         ],
         "u7-1:listen": [
+          "ultra:s7:l:1",
           "u7:c:0",
           "u7:c:1",
           "u7:c:2",
@@ -567,6 +706,7 @@
           "u7:match:1"
         ],
         "u7-1:build": [
+          "ultra:s7:o:1",
           "u7:c:0",
           "u7:c:1",
           "u7:c:2",
@@ -579,6 +719,8 @@
           "u7:match:1"
         ],
         "u7-1:drill": [
+          "ultra:s7:o:1",
+          "ultra:s7:l:1",
           "u7:c:0",
           "u7:c:1",
           "u7:c:2",
@@ -591,6 +733,8 @@
           "u7:match:1"
         ],
         "u7-1:boss": [
+          "ultra:s7:o:1",
+          "ultra:s7:l:1",
           "u7:c:0",
           "u7:c:1",
           "u7:c:2",
@@ -607,7 +751,7 @@
     "u7-2": {
       "guide": {
         "title": "印尼 TikTok 與 WhatsApp 流行縮寫",
-        "content": "掌握當代縮寫：mager (懶得動)、gabut (發呆無聊)、bucin (戀愛腦)、kepo (八卦好管閒事)、gpp (沒事)。"
+        "content": "掌握當代縮寫：mager (懶得動)、gabut (發呆無聊)、bucin (戀愛腦)、kepo (八卦好管閒事)、gpp (沒事)。\n\n【超速學習秘訣】盲聽雅加達自然語速，建立 gimana/nggak/udah/soalnya 的 0.5 秒口語對映直覺！"
       },
       "nodes": {
         "u7-2:word": [
@@ -624,6 +768,7 @@
           "u7:match:1"
         ],
         "u7-2:listen": [
+          "ultra:s7:l:2",
           "u7:c:4",
           "u7:c:5",
           "u7:c:6",
@@ -650,6 +795,8 @@
           "u7:match:1"
         ],
         "u7-2:drill": [
+          "ultra:s7:r:1",
+          "ultra:s7:l:2",
           "u7:c:4",
           "u7:c:5",
           "u7:c:6",
@@ -663,6 +810,8 @@
           "u7:match:1"
         ],
         "u7-2:boss": [
+          "ultra:s7:r:1",
+          "ultra:s7:l:2",
           "u7:c:4",
           "u7:c:5",
           "u7:c:6",
@@ -680,7 +829,7 @@
     "u7-3": {
       "guide": {
         "title": "正式語體 (Baku) 與街頭語體 (Gaul) 互轉",
-        "content": "Tidak 轉為 Gak、Sudah 轉為 Udah、-kan 轉為 -in (beliin)。懂得切換才算真正精通印尼語！"
+        "content": "Tidak 轉為 Gak、Sudah 轉為 Udah、-kan 轉為 -in (beliin)。懂得切換才算真正精通印尼語！\n\n【超速學習秘訣】盲聽雅加達自然語速，建立 gimana/nggak/udah/soalnya 的 0.5 秒口語對映直覺！"
       },
       "nodes": {
         "u7-3:word": [
@@ -696,6 +845,7 @@
           "u7:match:1"
         ],
         "u7-3:listen": [
+          "ultra:s7:l:3",
           "u7:c:8",
           "u7:c:9",
           "u7:c:10",
@@ -708,6 +858,7 @@
           "u7:match:1"
         ],
         "u7-3:build": [
+          "ultra:s7:o:2",
           "u7:c:8",
           "u7:c:9",
           "u7:c:10",
@@ -720,6 +871,8 @@
           "u7:match:1"
         ],
         "u7-3:drill": [
+          "ultra:s7:o:2",
+          "ultra:s7:l:3",
           "u7:c:8",
           "u7:c:9",
           "u7:c:10",
@@ -732,6 +885,8 @@
           "u7:match:1"
         ],
         "u7-3:boss": [
+          "ultra:s7:o:2",
+          "ultra:s7:l:3",
           "u7:c:8",
           "u7:c:9",
           "u7:c:10",

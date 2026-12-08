@@ -54,7 +54,8 @@
     'alphabet', 'pronoun', 'numbers', 'sentences', 'scenarios', 'peribahasa', 'affix', 'trill',
     'whatsapp', 'tiktok', 'instagram', 'google', 'youtube', 'facebook', 'david', 'budi', 'hendra',
     'lisa', 'taiwan', 'xyz', 'nt', 'ktsp', 'ch', 'ng', 'ny', 'in', 'out', 'per', 'via', 'grand',
-    'guardian', 'kimia', 'farma', 'plat', 'bulus', 'sari'
+    'guardian', 'kimia', 'farma', 'plat', 'bulus', 'sari', 'ultralearning', 'srs', 'feynman',
+    'drill', 'chunk', 'chunks', 'starter', 'tammet', 'krashen', 'lxd', 'podcast', 'direct', 'copycat'
   ]);
 
   // Resolve lexicon URL relative to this script's location so it works from `/` and `/quest/`

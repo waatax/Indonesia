@@ -12,7 +12,7 @@ import {
   localDay,
   streakOf
 } from './engine.mjs';
-import { QUEST_POOL, GOALS } from './engine.mjs';
+import { QUEST_POOL, GOALS, SKILL_META } from './engine.mjs';
 import * as sound from './sound.mjs';
 import { answerText, spokenAnswer, correctionTip } from './coach.mjs';
 
@@ -40,12 +40,18 @@ const ui = {
   activeGuide: null,
   confirmExit: false,
   notice: '',
-  autoSpeak: true
+  autoSpeak: true,
+  showContextZh: false,
+  closedBookHide: false,
+  closedBookDone: false,
+  rateMode: 0.95,
+  isRecording: false,
+  micHint: ''
 };
 
 // Data fetcher
 async function fetchJson(path) {
-  const res = await fetch(`${path}?v=20261027-journey`);
+  const res = await fetch(`${path}?v=20261208-ultra`);
   if (!res.ok) throw new Error(`Failed to load ${path}`);
   return await res.json();
 }
@@ -322,7 +328,8 @@ function renderLearn() {
     </div><aside class="daily-panel" aria-label="每日學習進度">
       <section class="dashboard-card"><p class="eyebrow">SEDIKIT DEMI SEDIKIT</p><h3>每天一小步 🌱</h3><p>把印尼語變成日常。今天先完成一個小目標。</p><div class="daily-xp"><strong>${todayXp}</strong><span>/ ${game.goalXp()} XP</span><span>${todayXp >= game.goalXp() ? '✓ 達標' : '今日目標'}</span></div><progress value="${Math.min(todayXp, game.goalXp())}" max="${game.goalXp()}" aria-label="每日經驗值目標"></progress><label class="goal-label" for="daily-goal">我的每日目標</label><select id="daily-goal">${Object.entries(GOALS).map(([key, xp]) => `<option value="${key}" ${game.state.profile.goal === key ? 'selected' : ''}>${({ casual: '輕鬆學', regular: '穩定學', serious: '認真學', intense: '挑戰自己' })[key]} · ${xp} XP</option>`).join('')}</select></section>
       <section class="dashboard-card"><h3>今日任務 ✨</h3><p>每項完成獲得 10 💎，全部完成再加 20 💎。</p><div class="daily-quests">${game.state.quests.list.map(q => { const def = QUEST_POOL.find(x => x.id === q.id); return `<div class="daily-quest"><span>${q.done ? '✅' : def.icon}</span><div><strong>${esc(def.label)}</strong><progress value="${q.n}" max="${q.target}" aria-label="${esc(def.label)}"></progress></div><small>${q.n}/${q.target}</small></div>`; }).join('')}</div></section>
-      <section class="dashboard-card review-nudge"><h3>讓記憶更牢固 🎯</h3><p>${game.dueItems().length} 題到期複習 · ${game.state.mistakes.length} 題待訂正</p><button class="unit-guide-btn" data-nav="practice">前往溫習 →</button></section>
+      <section class="dashboard-card review-nudge"><h3>讓記憶更牢固 🎯</h3><p>${game.dueItems().length} 題到期複習 · ${game.state.mistakes.length} 題待訂正</p><button class="unit-guide-btn" data-nav="practice">前往溫習與瓶頸鑽研 →</button></section>
+      <section class="dashboard-card ultra-hub-links"><h3>⚡ 超速習得實驗室</h3><p>先立 50 骨架、用平行故事提速閱讀，再用三步開口閉環徹底內化！</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"><a class="unit-guide-btn" href="../#skeleton-view" style="text-decoration:none;justify-content:center;">🦴 50 骨架 × 20 動詞裂變</a><a class="unit-guide-btn" href="../#reading-view" style="text-decoration:none;justify-content:center;">📖 防查字典平行閱讀室</a><a class="unit-guide-btn" href="../#output-drill-view" style="text-decoration:none;justify-content:center;">🎤 三步防錯開口訓練器</a></div></section>
     </aside></div>
   `;
 }
@@ -349,9 +356,13 @@ function renderLesson(session) {
 
   let mascotMsg = '🌟 快樂學好印尼語，大膽開口說！';
   if (isRemediating) mascotMsg = '🔄 別氣餒！這次看清結構與發音，一定能順利征服！';
-  else if (item.type === 'listen') mascotMsg = '👂 閉上眼睛仔細聽發音音節，抓住印尼語韻律感！';
+  else if (item.type === 'listen') mascotMsg = '👂 閉上眼睛仔細聽發音音節，抓住高頻骨架與關鍵詞！';
+  else if (item.type === 'read') mascotMsg = '📖 先不查字典！靠高頻骨架路標（tapi/karena/belum）與語境猜詞！';
+  else if (item.type === 'recall') mascotMsg = '🎤 拒絕詞庫流暢錯覺！直接開口說或盲打，真正從大腦提取！';
   else if (item.type === 'build') mascotMsg = '🧱 詞序小提示：印尼語修飾詞在後方 (D-M 法則)！';
   else if (item.kind === 'grammar') mascotMsg = '📐 觀察核心詞綴與句型骨架，答錯了教練也會陪你訂正！';
+
+  const rateLabel = ui.rateMode <= 0.8 ? '🐢 0.75x' : ui.rateMode >= 1.1 ? '⚡ 1.15x' : '🔊 1.0x';
 
   return `
     <div class="session-overlay">
@@ -360,6 +371,9 @@ function renderLesson(session) {
         <div class="session-progress-bar" role="progressbar" aria-label="本次練習進度" aria-valuenow="${progressPercent}" aria-valuemin="0" aria-valuemax="100">
           <div class="session-progress-fill" style="width: ${progressPercent}%;"></div>
         </div>
+        <button class="session-audio-toggle" data-act="cycle-rate" title="切換語速階梯（0.75x 慢速 / 1.0x 標準 / 1.15x 雅加達進階）">
+          <span>${rateLabel}</span>
+        </button>
         <button class="session-audio-toggle ${ui.autoSpeak ? 'active' : ''}" data-act="toggle-auto-speak" title="切換進入題目時自動語音朗讀">
           <span>${ui.autoSpeak ? '🔊 自動語音' : '🔈 靜音模式'}</span>
         </button>
@@ -404,7 +418,7 @@ function renderLesson(session) {
             <span>🗣️ 朗讀題目說明</span>
           </button>
           ${
-            (item.type === 'choice' || item.type === 'listen') && item.options && item.options.length > 0
+            (item.type === 'choice' || item.type === 'listen' || item.type === 'read') && item.options && item.options.length > 0
               ? `
             <button class="audio-btn sub" data-act="read-all-options" title="依序朗讀所有選項發音與內容">
               <span>📋 念出所有選項</span>
@@ -436,10 +450,21 @@ function renderLesson(session) {
 
 // Render dynamic question inputs
 function renderItemInput(item) {
-  // 1. Multiple Choice / Listening
-  if (item.type === 'choice' || item.type === 'listen') {
+  // 1. Multiple Choice / Listening / Parallel Reading Context-Guess
+  if (item.type === 'choice' || item.type === 'listen' || item.type === 'read') {
     const options = item.options || [];
+    const readingCard = item.type === 'read' && item.passage ? `
+      <div class="quest-reading-card ${ui.activeFeedback ? '' : 'anti-dict'}" ${ui.activeFeedback ? '' : 'data-no-indo-tip="1"'}>
+        <div class="quest-reading-head">
+          <span>📖 印尼語實境短文${ui.activeFeedback ? '（🔓 已解鎖即指即譯）' : '（🔒 防查字典猜詞中）'}</span>
+          ${item.contextZh ? `<button type="button" class="quest-mini-pill" data-act="toggle-context-zh">${ui.showContextZh ? '隱藏中文畫面' : '🖼️ 先看中文畫面'}</button>` : ''}
+        </div>
+        <p class="quest-reading-passage">${esc(item.passage)}</p>
+        ${(ui.showContextZh || ui.activeFeedback) && item.contextZh ? `<p class="quest-reading-zh">🖼️ 語境畫面：${esc(item.contextZh)}</p>` : ''}
+      </div>
+    ` : '';
     return `
+      ${readingCard}
       <div class="choice-grid">
         ${options
           .map((opt, i) => {
@@ -532,13 +557,20 @@ function renderItemInput(item) {
     `;
   }
 
-  // 4. Text Input Cloze / Dictation
-  if (item.type === 'input') {
+  // 4. Text Input Cloze / Active Voice & Blind Recall Output (三步防錯第一步)
+  if (item.type === 'input' || item.type === 'recall') {
     return `
-      <div class="input-box-wrap">
-        <input type="text" class="quest-input" id="quest-text-input" 
-               placeholder="請輸入印尼文字詞..." 
+      <div class="input-box-wrap" data-no-indo-tip="1">
+        ${item.starter ? `<div class="quest-starter-pill">🦴 黃金起手式提示：<strong>${esc(item.starter)}</strong></div>` : ''}
+        <input type="text" class="quest-input" id="quest-text-input"
+               placeholder="${item.type === 'recall' ? '不看詞庫，直接開口說或輸入印尼語整句...' : '請輸入印尼文字詞...'}"
                value="${esc(ui.inputVal)}" aria-label="印尼語答案" lang="id" ${ui.activeFeedback ? 'disabled' : ''} autocomplete="off" />
+        <div class="quest-voice-row">
+          <button type="button" class="audio-btn ${ui.isRecording ? 'recording' : ''}" data-act="quest-voice-input" ${ui.activeFeedback ? 'disabled' : ''}>
+            <span>${ui.isRecording ? '⏹️ 停止收音' : '🎙️ 開口說出答案 (id-ID)'}</span>
+          </button>
+          ${ui.micHint ? `<span class="quest-mic-hint">${esc(ui.micHint)}</span>` : '<span class="quest-mic-hint">支援標準書面 (Baku) 與自然口語 (Santai)</span>'}
+        </div>
       </div>
     `;
   }
@@ -611,7 +643,16 @@ function renderFeedbackSheet() {
         <div class="feedback-content">
           <div class="feedback-info">
             <h3 class="feedback-title">❌ 正確答案是：</h3>
-            <p class="feedback-text" style="font-weight:800;color:var(--red-d);font-size:17px;">${esc(answerText(fb.item))}</p>
+            ${
+              ui.closedBookHide
+                ? `<div class="closed-book-box" data-no-indo-tip="1">
+                    <strong>🙈 閉書重說模式（步驟 3）：答案已遮蔽！</strong>
+                    <p>請憑記憶「大聲重說一遍」剛才的正確印尼語，完成神經與口腔肌肉編碼！</p>
+                    <button type="button" class="feedback-audio-btn correct" data-act="confirm-closed-book">${ui.closedBookDone ? '✓ 已完成閉書重說！' : '✓ 我已閉書大聲重說完畢'}</button>
+                    <button type="button" class="feedback-audio-btn wrong alt" data-act="toggle-closed-book">👀 再偷看一次答案</button>
+                   </div>`
+                : `<p class="feedback-text" style="font-weight:800;color:var(--red-d);font-size:17px;">${esc(answerText(fb.item))}</p>`
+            }
             <div class="feedback-audio-actions">
               ${
                 targetSpoken
@@ -628,6 +669,13 @@ function renderFeedbackSheet() {
               <button class="feedback-audio-btn wrong" data-say-explain="${esc(tipText)}" title="聽教練語音詳解">
                 <span>🗣️ 聽教練語音解說</span>
               </button>
+              ${
+                !ui.closedBookHide
+                  ? `<button class="feedback-audio-btn wrong alt" data-act="toggle-closed-book" title="蓋掉答案，憑記憶大聲重說完成三步防錯閉環">
+                      <span>🙈 蓋掉答案閉書重說</span>
+                    </button>`
+                  : ''
+              }
             </div>
             <div class="correction-tip-box" style="font-size:13px;color:#991b1b;margin-top:6px;white-space:pre-line;line-height:1.5;">${esc(tipText)}</div>
           </div>
@@ -643,9 +691,9 @@ function renderFeedbackSheet() {
 function hasSelectedAnswer() {
   const item = game.currentItem();
   if (!item) return false;
-  if (item.type === 'choice' || item.type === 'listen') return !!ui.selectedChoice;
+  if (item.type === 'choice' || item.type === 'listen' || item.type === 'read') return !!ui.selectedChoice;
   if (item.type === 'build') return ui.placedTokens.length > 0;
-  if (item.type === 'input') return (ui.inputVal || '').trim().length > 0;
+  if (item.type === 'input' || item.type === 'recall') return (ui.inputVal || '').trim().length > 0;
   if (item.type === 'match') return ui.matchedPairs.size >= (item.pairs || []).length * 2;
   return true;
 }
@@ -653,9 +701,9 @@ function hasSelectedAnswer() {
 function getCurrentAnswerValue() {
   const item = game.currentItem();
   if (!item) return '';
-  if (item.type === 'choice' || item.type === 'listen') return ui.selectedChoice;
+  if (item.type === 'choice' || item.type === 'listen' || item.type === 'read') return ui.selectedChoice;
   if (item.type === 'build') return ui.placedTokens.join(' ');
-  if (item.type === 'input') return ui.inputVal.trim();
+  if (item.type === 'input' || item.type === 'recall') return ui.inputVal.trim();
   if (item.type === 'match') return 'matched';
   return '';
 }
@@ -700,9 +748,20 @@ function renderSummary(res) {
           </div>
         </div>
 
-        <button class="action-btn check" style="width:100%;" data-act="finish-summary">
-          繼續學習之路 →
-        </button>
+        ${
+          res.failed
+            ? `<div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+                <button class="action-btn check" style="width:100%;" data-act="recover-hearts-practice">
+                  💖 訂正錯題免費回血再戰（累積寶箱充能）→
+                </button>
+                <button class="unit-guide-btn" style="width:100%;justify-content:center;" data-act="finish-summary">
+                  先回溫習頁休息一下
+                </button>
+               </div>`
+            : `<button class="action-btn check" style="width:100%;" data-act="finish-summary">
+                繼續學習之路 →
+               </button>`
+        }
       </div>
     </div>
   `;
@@ -713,14 +772,42 @@ function renderSummary(res) {
 // -------------------------------------------------------------
 function renderPractice() {
   const mistakeCount = game.state.mistakes.length;
+  const rankedSkills = game.diagnoseBottleneck ? game.diagnoseBottleneck() : Object.values(SKILL_META).map(s => ({ ...s, seen: 0, mistakes: 0, errorRate: 0 }));
+  const topBottleneck = rankedSkills[0];
+
   return `
-    <div style="width:100%;max-width:680px;padding:20px 0;">
-      <h2 style="font-size:26px;font-weight:900;margin-bottom:8px;">🎯 溫習與錯題強化</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:24px;">答對後安排於 1、3、7、14、30 天後複習；答錯會重新安排，慢慢把記憶練穩。</p>
-      <section class="dashboard-card due-review"><div><h3>🗓️ 到期複習</h3><p>${game.dueItems().length ? `今天有 ${game.dueItems().length} 題等你回想。` : '目前沒有到期題目，先闖關學點新內容吧！'}</p></div><button class="action-btn check" data-act="practice-due" ${game.dueItems().length ? '' : 'disabled'}>開始複習</button></section>
+    <div style="width:100%;max-width:720px;padding:20px 0;">
+      <h2 style="font-size:26px;font-weight:900;margin-bottom:8px;">🎯 溫習、抗遺忘與瓶頸單點鑽研</h2>
+      <p style="color:var(--ink-secondary);margin-bottom:20px;">結合 SRS（1/3/7/14/30 天間隔複習）與 Ultralearning <strong>Direct-Then-Drill（直接—鑽研—直接）</strong>：找出拉低你聽說讀速度的瓶頸，單點猛練 5 分鐘！</p>
+
+      <section class="dashboard-card due-review" style="margin-bottom:16px;"><div><h3>🗓️ 到期複習</h3><p>${game.dueItems().length ? `今天有 ${game.dueItems().length} 題等你回想。` : '目前沒有到期題目，先闖關或做下方 5 分鐘瓶頸鑽研吧！'}</p></div><button class="action-btn check" data-act="practice-due" ${game.dueItems().length ? '' : 'disabled'}>開始複習</button></section>
+
+      <!-- Direct-Then-Drill Bottleneck Radar -->
+      <section class="dashboard-card" style="margin-bottom:20px;border-color:var(--orange);">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <div>
+            <p class="eyebrow" style="color:var(--orange);">DIRECT-THEN-DRILL · 速率決定步驟診斷</p>
+            <h3 style="margin:2px 0 4px;">🔥 你的優先突破瓶頸：${topBottleneck.icon} ${esc(topBottleneck.label)}</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-secondary);">${topBottleneck.mistakes > 0 ? `近期已記錄 ${topBottleneck.mistakes} 次失誤（失誤率 ${topBottleneck.errorRate}%），建議立刻抽離單點猛練 6 題！` : '挑一個你最想加速突破的聽、說、讀弱點，啟動 5 分鐘高強度單點鑽研！'}</p>
+          </div>
+          <button class="action-btn check" data-start-drill="${topBottleneck.id}">啟動推薦鑽研 →</button>
+        </div>
+        <div class="drill-skill-grid">
+          ${rankedSkills.map(sk => `
+            <button type="button" class="drill-skill-card" data-start-drill="${sk.id}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:20px;">${sk.icon}</span>
+                <small style="font-weight:800;color:${sk.mistakes > 0 ? 'var(--red-d)' : 'var(--green)'};">${sk.seen > 0 ? `失誤 ${sk.mistakes}/${sk.seen}` : '6 題鑽研'}</small>
+              </div>
+              <strong style="font-size:14px;color:var(--ink);margin-top:4px;display:block;">${esc(sk.label)}</strong>
+              <span style="font-size:12px;color:var(--ink-secondary);line-height:1.4;display:block;margin-top:2px;">${esc(sk.desc)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </section>
 
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div style="padding:24px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line-d);display:flex;align-items:center;justify-content:space-between;">
+        <div style="padding:20px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line-d);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
             <h3 style="font-size:18px;font-weight:800;color:var(--ink);">📖 錯題訂正本</h3>
             <p style="font-size:14px;color:var(--ink-secondary);margin-top:4px;">
@@ -732,11 +819,11 @@ function renderPractice() {
           </button>
         </div>
 
-        <div style="padding:24px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line-d);display:flex;align-items:center;justify-content:space-between;">
+        <div style="padding:20px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line-d);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
             <h3 style="font-size:18px;font-weight:800;color:var(--ink);">⚡ 閃電複習 (8題)</h3>
             <p style="font-size:14px;color:var(--ink-secondary);margin-top:4px;">
-              隨機抽取已學過字詞與聽力題型，維持最佳語感。
+              隨機抽取已學過字詞、平行閱讀與聽力題型，維持最佳語感。
             </p>
           </div>
           <button class="action-btn check" data-act="practice-random">
@@ -788,12 +875,46 @@ function renderStories() {
 // -------------------------------------------------------------
 function renderLibrary() {
   return `
-    <div style="width:100%;max-width:680px;padding:20px 0;">
-      <h2 style="font-size:26px;font-weight:900;margin-bottom:8px;">📖 課綱語法與詞彙速查庫</h2>
-      <p style="color:var(--ink-secondary);margin-bottom:24px;">隨身攜帶的印尼語核心句型與構詞積木備忘錄。</p>
+    <div style="width:100%;max-width:700px;padding:20px 0;">
+      <h2 style="font-size:26px;font-weight:900;margin-bottom:8px;">📖 50 高頻骨架、語塊與文法速查庫</h2>
+      <p style="color:var(--ink-secondary);margin-bottom:18px;">先立起骨架與語塊，再搭配主站的平行閱讀與三步開口訓練，聽說讀進步最快！</p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+        <a href="../#skeleton-view" class="unit-guide-btn" style="text-decoration:none;">⚡ 主站 50 骨架×20 動詞核裂變</a>
+        <a href="../#reading-view" class="unit-guide-btn" style="text-decoration:none;">📘 主站防查字典平行閱讀室</a>
+        <a href="../#output-drill-view" class="unit-guide-btn" style="text-decoration:none;">🎤 主站三步防錯開口閉環</a>
+      </div>
 
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <details style="padding:16px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);" open>
+        <details style="padding:16px;border-radius:var(--radius);background:var(--card);border:2px solid var(--green);" open>
+          <summary style="font-weight:800;font-size:16px;cursor:pointer;">🦴 50 高頻功能骨架詞（五大條件反射組）</summary>
+          <div style="margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-secondary);">
+            <p><strong>1. 人物指代：</strong>saya（我·禮貌）、aku（我·熟人）、kamu、Anda、dia、kita（含你）、kami（不含你）、mereka、-nya、sendiri</p>
+            <p><strong>2. 時間體貌（免變形時態引擎）：</strong>sudah（已/udah）、belum（還沒/belom）、sedang（正在/lagi）、akan（將會）、masih（還在）、sekarang、nanti、kemarin、sebelum、biasanya</p>
+            <p><strong>3. 邏輯連接（長句靈魂）：</strong>dan（和）、tapi/tetapi（但是）、karena/soalnya（因為）、jadi（所以）、kalau/jika（如果）、waktu/pas（當…時）、walaupun（雖然）、sambil（一邊…一邊）、supaya/biar（為了）、atau（或）</p>
+            <p><strong>4. 位置方向：</strong>di（在·分寫）、ke（去）、dari（從）、untuk/buat（為了）、dengan/sama（和/用）、tentang/soal（關於）、di depan、di dalam、di atas、antara</p>
+            <p><strong>5. 疑問否定：</strong>apa、siapa、di mana、kapan、kenapa/mengapa、bagaimana/gimana、ini（名詞後）、itu（名詞後）、tidak/nggak（否動形）、bukan（否名詞）</p>
+          </div>
+        </details>
+
+        <details style="padding:16px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);">
+          <summary style="font-weight:800;font-size:16px;cursor:pointer;">☢️ 20 核心高頻動詞（口語原型 ↔ 書面閱讀 meN-）</summary>
+          <div style="margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-secondary);">
+            <p>pergi（去）、datang（來）、mau/ingin（想）、perlu/memerlukan（需要）、bisa/dapat（能）、punya/memiliki（有）、tahu/mengetahui（知道）、pikir/berpikir（想）、buat/bikin/membuat（做）、ambil/mengambil（拿）、bawa/membawa（帶）、kasih/memberi（給）、pakai/memakai（用/穿）、cari/mencari（找）、lihat/melihat（看）、kerja/bekerja（工作）、tunggu/menunggu（等）、rasa/merasa（感覺）、bilang/mengatakan（說）、taruh/meletakkan（放）。</p>
+          </div>
+        </details>
+
+        <details style="padding:16px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);">
+          <summary style="font-weight:800;font-size:16px;cursor:pointer;">💬 黃金起手式＆閱讀邏輯語塊 (Chunks)</summary>
+          <div style="margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-secondary);">
+            <p><strong>表達觀點：</strong>Menurut saya...（依我看）、Saya rasa / Kayaknya...（我覺得）、Setahu saya...（據我所知）</p>
+            <p><strong>保留條件：</strong>Tergantung...（視情況而定）、Saya kurang yakin apakah...（我不確定是否）、Sebenarnya... tapi...（其實…但…）</p>
+            <p><strong>溝通修復：</strong>Bisa diulangi lebih pelan?（可以慢一點重說嗎）、Maksud saya...（我的意思是）、Artinya apa ya?（那是什麼意思）</p>
+            <p><strong>新聞閱讀：</strong>Selain itu...（除此之外）、Meskipun demikian...（儘管如此）、Oleh karena itu...（因此）、Berdasarkan...（根據）</p>
+          </div>
+        </details>
+
+        <details style="padding:16px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);">
           <summary style="font-weight:800;font-size:16px;cursor:pointer;">🧱 核心否定法則：tidak vs bukan</summary>
           <div style="margin-top:12px;font-size:14px;line-height:1.6;color:var(--ink-secondary);">
             <p><strong>1. Bukan (不是)：</strong>只能否定「名詞」與「人身身分」。例：<em>Dia bukan dokter. (他不是醫生)</em></p>
@@ -838,6 +959,15 @@ function renderProfile() {
     <div style="width:100%;max-width:680px;padding:20px 0;">
       <h2 style="font-size:26px;font-weight:900;margin-bottom:8px;">👤 個人檔案與徽章</h2>
       <p style="color:var(--ink-secondary);margin-bottom:24px;">檢視你的印尼語闖關戰績與道具商店。</p>
+
+      <!-- Nusantara Passport, Mystery Chest & Ethical Rest Shield -->
+      <div style="padding:20px;border-radius:var(--radius);background:var(--card);border:2px solid var(--violet);box-shadow:0 4px 0 var(--line-d);margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h3 style="font-size:18px;font-weight:900;margin-bottom:4px;">🛂 群島語言護照 · 🎁 驚喜寶箱 · 🛡️ 休養護盾</h3>
+          <p style="font-size:13px;color:var(--ink-secondary);margin:0;">跨站同步你的八角成長等級、開啟公開機率保底寶箱，或隨時開關休養護盾與音效粒子！</p>
+        </div>
+        <button class="action-btn check" data-act="open-quest-passport">開啟護照／寶箱 →</button>
+      </div>
 
       <!-- Shop -->
       <div style="padding:20px;border-radius:var(--radius);background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line-d);margin-bottom:24px;">
@@ -993,6 +1123,68 @@ function bindEvents() {
       render();
       return;
     }
+    if (e.target.closest('[data-act="cycle-rate"]')) {
+      ui.rateMode = ui.rateMode <= 0.8 ? 0.95 : ui.rateMode < 1.1 ? 1.15 : 0.75;
+      sound.configure({ rate: ui.rateMode });
+      sound.sfx('tap');
+      render();
+      return;
+    }
+    if (e.target.closest('[data-act="toggle-context-zh"]')) {
+      ui.showContextZh = !ui.showContextZh;
+      sound.sfx('tap');
+      render();
+      return;
+    }
+    if (e.target.closest('[data-act="toggle-closed-book"]')) {
+      ui.closedBookHide = !ui.closedBookHide;
+      sound.sfx('tap');
+      render();
+      return;
+    }
+    if (e.target.closest('[data-act="confirm-closed-book"]')) {
+      ui.closedBookDone = true;
+      sound.sfx('combo');
+      render();
+      return;
+    }
+    if (e.target.closest('[data-act="quest-voice-input"]')) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        ui.micHint = '此瀏覽器不支援語音輸入，請直接鍵盤盲打！';
+        render();
+        return;
+      }
+      try {
+        const rec = new SR();
+        rec.lang = 'id-ID';
+        rec.interimResults = false;
+        ui.isRecording = true;
+        ui.micHint = '🎙️ 聆聽印尼語中…請大聲說出！';
+        render();
+        rec.onresult = evt => {
+          const text = evt.results?.[0]?.[0]?.transcript || '';
+          if (text) ui.inputVal = text;
+          ui.isRecording = false;
+          ui.micHint = text ? `✓ 已辨識：${text}` : '未收到語音，請再試一次';
+          render();
+        };
+        rec.onerror = () => {
+          ui.isRecording = false;
+          ui.micHint = '收音失敗，可改用鍵盤輸入！';
+          render();
+        };
+        rec.onend = () => {
+          if (ui.isRecording) { ui.isRecording = false; render(); }
+        };
+        rec.start();
+      } catch {
+        ui.isRecording = false;
+        ui.micHint = '無法啟用麥克風，請直接打字！';
+        render();
+      }
+      return;
+    }
 
     // Toggle Hint
     if (e.target.closest('[data-act="toggle-hint"]')) {
@@ -1064,7 +1256,19 @@ function bindEvents() {
       return;
     }
 
-    // Finish Summary
+    // Finish Summary & EdTech Heart Recovery Flow (AP3 Antidote)
+    if (e.target.closest('[data-act="recover-hearts-practice"]')) {
+      ui.sessionResult = null;
+      sound.sfx('tap');
+      game.startPractice(game.state.mistakes.length ? 'mistakes' : 'random');
+      resetSessionUI();
+      render();
+      return;
+    }
+    if (e.target.closest('[data-act="open-quest-passport"]')) {
+      window.IndoGameJuice?.openPassportModal?.();
+      return;
+    }
     if (e.target.closest('[data-act="finish-summary"]')) {
       if (ui.sessionResult?.failed) ui.tab = 'practice';
       ui.sessionResult = null;
@@ -1089,6 +1293,22 @@ function bindEvents() {
       game.startPractice('random');
       resetSessionUI();
       render();
+      return;
+    }
+
+    // Direct-Then-Drill bottleneck session buttons
+    const drillBtn = e.target.closest('[data-start-drill]');
+    if (drillBtn) {
+      const skill = drillBtn.dataset.startDrill;
+      sound.sfx('tap');
+      if (game.startDrill(skill)) {
+        resetSessionUI();
+        render();
+        if (ui.autoSpeak) {
+          const it = game.currentItem();
+          if (it?.audio) sound.play({ text: it.audio });
+        }
+      }
       return;
     }
 
@@ -1206,6 +1426,11 @@ function resetSessionUI() {
   ui.matchSelected = null;
   ui.matchedPairs = new Set();
   ui.showHint = false;
+  ui.showContextZh = false;
+  ui.closedBookHide = false;
+  ui.closedBookDone = false;
+  ui.isRecording = false;
+  ui.micHint = '';
 }
 
 function handleSubmitAnswer() {
@@ -1219,6 +1444,8 @@ function handleSubmitAnswer() {
   if (res.correct) {
     sound.sfx(res.remediated ? 'combo' : (res.streak >= 3 ? 'combo' : 'correct'));
     try { navigator.vibrate?.(25); } catch {}
+    const cat = res.item?.type === 'read' ? 'reading' : (res.item?.type === 'recall' || res.item?.type === 'input') ? 'output' : 'skeleton';
+    window.IndoGameJuice?.rewardAction?.({ xp: res.remediated ? 8 : 5, category: cat, combo: res.streak });
     if (ui.autoSpeak && targetSpoken) {
       setTimeout(() => {
         sound.play({ text: targetSpoken });
@@ -1227,6 +1454,7 @@ function handleSubmitAnswer() {
   } else {
     sound.sfx('wrong');
     try { navigator.vibrate?.([40, 60, 40]); } catch {}
+    window.IndoGameJuice?.SoundJuice?.error?.();
     if (ui.autoSpeak && targetSpoken) {
       setTimeout(() => {
         sound.play({ text: targetSpoken });
@@ -1245,11 +1473,20 @@ function handleNextQuestion() {
   ui.matchSelected = null;
   ui.matchedPairs = new Set();
   ui.showHint = false;
+  ui.showContextZh = false;
+  ui.closedBookHide = false;
+  ui.closedBookDone = false;
+  ui.isRecording = false;
+  ui.micHint = '';
 
   const nextState = game.next();
   if (nextState?.done) {
     ui.sessionResult = nextState;
     sound.sfx('done');
+    if (!nextState.failed) {
+      window.IndoGameJuice?.rewardAction?.({ xp: nextState.xpEarned || 15, category: 'drill', chargeChest: true });
+      window.IndoGameJuice?.burstConfetti?.(55);
+    }
     render();
   } else {
     render();
@@ -1297,7 +1534,7 @@ function bindKeyboard() {
     // Number keys for multiple choice (1, 2, 3, 4)
     if (!ui.activeFeedback && (e.key >= '1' && e.key <= '4')) {
       const item = game.currentItem();
-      if (item?.type === 'choice' || item?.type === 'listen') {
+      if (item?.type === 'choice' || item?.type === 'listen' || item?.type === 'read') {
         const idx = Number(e.key) - 1;
         if (item.options && item.options[idx]) {
           ui.selectedChoice = item.options[idx];
