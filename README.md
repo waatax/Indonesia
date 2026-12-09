@@ -1,8 +1,27 @@
 # 🇮🇩 Indo Learning Hub & Indo Quest
 
-> **高頻骨架法 × Ultralearning 超速習得架構 · 聽說溝通 × 閱讀提速 · BIPA 導引 × Duolingo 遊戲化引擎**
+> **短句優先學習系統 (30→300→3,000+) × 高頻骨架法 × Ultralearning 超速習得架構 · BIPA 導引 × Duolingo 遊戲化引擎**
 > **線上體驗網址**：[https://waatax.github.io/Indonesia/](https://waatax.github.io/Indonesia/)
 > **遊戲化闖關入口**：[https://waatax.github.io/Indonesia/quest/#learn](https://waatax.github.io/Indonesia/quest/#learn)
+
+---
+
+## 💬 短句優先語言學習系統（Sentence-First Learning System · 30 → 300 → 3,000+）
+
+以日本多語言學習者 **Kazu Languages (Kazuma)** 的短句優先理念為靈感（參考 SB Creative 官方 [note 專訪](https://note.com/sbcrwebbooks/n/n95797a0a5dff) 與 [YouTube 訪談](https://www.youtube.com/watch?v=Q5GDR7P39GE)），針對繁體中文學習者**獨立編寫原創印尼文分級短句系統**（非 Kazu 官方出版教材或原著轉載），入口位於首頁「短句優先中心」Banner 及「💬 短句優先 30→300 (`#sentences-view`)」：
+
+1. **三層分級標準化教材庫 (`sentences/curriculum-data.json`)**
+   - **Level 1 核心 30 句 (`CORE-001` ～ `CORE-030`)**：涵蓋 9 大核心主題（問候自介、基本疑問、肯否體貌、意願需求、喜好能力、時間地點、請求協助、價格數量、社交互動），透過 `linkedDailyId` 與 Level 2 關聯共用基準句，每句附 6–7 句自然延伸例句（共 181 句）與嵌入式防偷看主動回憶測驗。
+   - **Level 2 生活 300 句 (`DAILY-001` ～ `DAILY-300`)**：15 大實用生活情境 × 各 20 句（整合並校驗 [sentences/daily.mjs](sentences/daily.mjs)），每筆具備正式 (Baku)／非正式 (Santai) 雙語體、音節提示與 IPA 音標、100% 單字拆解與逐字語序、文法解析、印尼文化與稱謂注意事項。
+   - **Level 3 句型延伸與自由表達 (`PATTERN-001` ～ `PATTERN-030` + 全自由造句矩陣)**：支援主詞、動詞、受詞／地點、時間體貌、肯否疑、數字金額與 Baku↔Santai 語體切換，總組合容量超過 **40,000+ 句**。
+2. **八大完整學習模式 + 13 指標數據 Dashboard (`sentences/ui-app.mjs`)**
+   - **Mode A 核心 30 句** · **Mode B 生活 300 句（搜尋／篩選／收藏／快速抽練）** · **Mode C Flashcard 記憶卡（SM-2 四階評分＋鍵盤快捷鍵）** · **Mode D 聽力（聽音選義＋聽寫＋正常／慢速重播）** · **Mode E 口說（Web Speech `id-ID`＋文字比對回饋＋無麥克風替代輸入／自評，明確標示非專業發音評分）** · **Mode F Shadowing（分段意群跟讀＋0.65x–1.15x 語速＋循環練習）** · **Mode G Sentence Builder（排序／填空／3,000+ 替換／肯否疑轉換／中式陷阱自由造句診斷）** · **Mode H 8 大多輪情境對話（餐廳、咖啡店、購物、交通、飯店、朋友聊天、商務、緊急情況；三階漸進減提示，離線可用不依賴付費 API）**。
+   - 完整保留既有「原站經典 10 維度語句庫（60 句＋1 秒神回覆表）」。
+3. **SM-2 間隔重複 × 五大獨立技能 × 每日自適應計畫 (`sentences/srs-core.mjs`, `sentences/planner.mjs`)**
+   - 嚴格區分「被動瀏覽完成度」與「主動回憶熟練度」（僅閱讀絕不判定掌握），獨立追蹤閱讀、聽力、中→印翻譯、口說、句型五項能力，自動收集錯題並優先排程到期複習。
+   - 支援 **5 / 10 / 15 / 30 / 60 分鐘** 每日自適應計畫（積壓複習過多或正確率偏低時自動調降新句量防挫折），並提供 7 天／30 天學習趨勢、15 情境熟練度矩陣、弱點分析與個人進度 JSON 匯出／匯入（儲存於獨立 `indo_kazu_progress_v1`，不覆蓋既有紀錄）。
+
+詳細資料結構、跨專案統一識別碼規範與七輪 PDCA 執行紀錄見 [SENTENCE_FIRST_UPGRADE.md](SENTENCE_FIRST_UPGRADE.md)。
 
 ---
 
@@ -71,7 +90,22 @@ node scripts/test_tooltip.mjs
 
 # 驗證高頻骨架 50 詞、20 動詞裂變、平行閱讀、報紙 3+ 過濾、中式陷阱診斷與 Quest 3.0 瓶頸鑽研
 node scripts/test_ultra.mjs
+
+# 編譯並驗證 Kazu 理念啟發短句優先系統（30 核心 / 300 生活 / 3,000+ 造句 / 8 對話 / SM-2 SRS / 自適應計畫）
+node scripts/build_sentence_first_data.mjs
+node scripts/test_sentence_first.mjs
 ```
+
+### 💻 本機啟動與維護方式
+
+```bash
+# 任選其一在本專案根目錄啟動靜態 HTTP 伺服器（需 HTTP 以載入 JSON 與 ES Modules）
+npx serve .
+# 或使用 Python
+python -m http.server 4173
+```
+
+開啟瀏覽器前往 `http://localhost:4173/` 即可使用。編輯教材請修改 [sentences/daily.mjs](sentences/daily.mjs)、[sentences/core30.mjs](sentences/core30.mjs) 或 [sentences/conversations.mjs](sentences/conversations.mjs)（維持既有行順序以確保 `DAILY-001`～`DAILY-300` 識別碼穩定），再執行 `node scripts/build_sentence_first_data.mjs` 與 `node scripts/test_sentence_first.mjs` 重建並驗證。
 
 ---
 
