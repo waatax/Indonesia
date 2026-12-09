@@ -378,28 +378,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         const json = await response.json();
         curriculumData = json.curriculum;
 
-        initNavigation();
-        initBeginnerOnboarding();
-        initSurvivalPhrases();
-        initScenariosMasteryModule(curriculumData.scenarios_mastery);
-        initCitiesExplorer(curriculumData.cities_guide);
-        initAlphabetModule(curriculumData.alphabet_module);
-        initPronounCalculator(curriculumData.pronoun_calculator);
-        initGrammarModule(curriculumData.grammar_modules);
-        initNumbersModule(curriculumData.numbers_module);
-        initFlashcardModule(curriculumData.vocab_categories);
-        initSituationalModule(curriculumData.situational_modules);
-        initShadowingModule(curriculumData.shadowing_phrases);
-        initAffixAndGaulModule(curriculumData.affix_system, curriculumData.gaul_module);
-        initCultureModule(curriculumData.culture_survival_module);
-        initPhoneticsLabModule(curriculumData.phonetics_lab_module);
-        initSentencePuzzleModule(curriculumData.sentence_puzzles);
-        initVocab10kEngine();
-        initPeribahasaModule(curriculumData.peribahasa_list);
-        initEverydaySentencesModule(curriculumData.everyday_sentences);
-        initDictionaryModal(curriculumData);
-        initWordInspectionPopover();
-        initHeaderControls();
+        const safeInit = (name, fn) => {
+            try { fn(); } catch (e) { console.warn(`Module init warning (${name}):`, e); }
+        };
+
+        safeInit('navigation', () => initNavigation());
+        safeInit('onboarding', () => initBeginnerOnboarding());
+        safeInit('survival', () => initSurvivalPhrases());
+        safeInit('scenarios', () => initScenariosMasteryModule(curriculumData.scenarios_mastery));
+        safeInit('cities', () => initCitiesExplorer(curriculumData.cities_guide));
+        safeInit('alphabet', () => initAlphabetModule(curriculumData.alphabet_module));
+        safeInit('pronoun', () => initPronounCalculator(curriculumData.pronoun_calculator));
+        safeInit('grammar', () => initGrammarModule(curriculumData.grammar_modules));
+        safeInit('numbers', () => initNumbersModule(curriculumData.numbers_module));
+        safeInit('flashcard', () => initFlashcardModule(curriculumData.vocab_categories));
+        safeInit('situational', () => initSituationalModule(curriculumData.situational_modules));
+        safeInit('shadowing', () => initShadowingModule(curriculumData.shadowing_phrases));
+        safeInit('affix', () => initAffixAndGaulModule(curriculumData.affix_system, curriculumData.gaul_module));
+        safeInit('culture', () => initCultureModule(curriculumData.culture_survival_module));
+        safeInit('phonetics', () => initPhoneticsLabModule(curriculumData.phonetics_lab_module));
+        safeInit('puzzle', () => initSentencePuzzleModule(curriculumData.sentence_puzzles));
+        safeInit('vocab10k', () => initVocab10kEngine());
+        safeInit('peribahasa', () => initPeribahasaModule(curriculumData.peribahasa_list));
+        safeInit('sentences', () => initEverydaySentencesModule(curriculumData.everyday_sentences));
+        safeInit('dictionary', () => initDictionaryModal(curriculumData));
+        safeInit('popover', () => initWordInspectionPopover());
+        safeInit('headerControls', () => initHeaderControls());
 
         updateStatsUI();
     } catch (err) {
@@ -939,19 +943,28 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
-        // 7. Stress Rules
+        // 7. Stress Rules / Syllable Patterns (supports both array and { patterns: [...] } data shapes)
         const stressContainer = document.getElementById('stress-rules-container');
-        if (stressContainer && alphaModule.syllable_patterns) {
+        const stressItems = Array.isArray(alphaModule.syllable_patterns)
+            ? alphaModule.syllable_patterns
+            : (alphaModule.syllable_patterns?.patterns || []);
+        if (stressContainer && stressItems.length > 0) {
             stressContainer.innerHTML = `
                 <div class="stress-rules-grid">
-                    ${alphaModule.syllable_patterns.map(p => `
-                        <div class="stress-card" onclick="window.indoSpeakWord('${p.example}')">
-                            <span class="stress-badge">${p.type}</span>
-                            <div class="stress-word"><i class="fa-solid fa-volume-high" style="color: var(--accent); margin-right: 0.3rem;"></i>${p.example}</div>
-                            <div class="stress-breakdown">${p.breakdown} (${p.zh})</div>
-                            <div class="stress-rule-text">${p.rule}</div>
-                        </div>
-                    `).join('')}
+                    ${stressItems.map(p => {
+                        const badge = p.type || p.pattern || '';
+                        const ex = p.example || '';
+                        const speakWord = ex.split(/[,(]/)[0].replace(/-/g, '').trim();
+                        const breakdown = p.breakdown ? `${p.breakdown}${p.zh ? ` (${p.zh})` : ''}` : (p.desc || '');
+                        const rule = p.rule || (p.desc ? `結構模式：${p.desc}` : '');
+                        return `
+                        <div class="stress-card" onclick="window.indoSpeakWord('${speakWord.replace(/'/g, "\\'")}')">
+                            <span class="stress-badge">${badge}</span>
+                            <div class="stress-word"><i class="fa-solid fa-volume-high" style="color: var(--accent); margin-right: 0.3rem;"></i>${ex}</div>
+                            <div class="stress-breakdown">${breakdown}</div>
+                            <div class="stress-rule-text">${rule}</div>
+                        </div>`;
+                    }).join('')}
                 </div>
             `;
         }

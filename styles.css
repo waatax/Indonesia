@@ -4777,8 +4777,10 @@ kbd {
     }
 
     header {
-        padding: 0.6rem 0.9rem;
-        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        max-width: 100%;
     }
 
     .main-nav {
@@ -4790,7 +4792,11 @@ kbd {
     }
 
     .header-controls {
-        gap: 0.35rem;
+        gap: 0.3rem;
+        flex-wrap: wrap;
+        flex-shrink: 1;
+        max-width: 100%;
+        justify-content: flex-end;
     }
 
     .onboarding-pill-btn span {

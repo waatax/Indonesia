@@ -441,9 +441,12 @@
 
 @media (max-width: 768px) {
   .gj-hud-dock {
-    bottom: 76px;
-    left: 10px;
-    padding: 5px 10px;
+    bottom: 70px;
+    left: auto;
+    right: 8px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    opacity: 0.92;
   }
   .gj-toast-stack {
     top: 64px;

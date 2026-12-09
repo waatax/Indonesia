@@ -36,12 +36,13 @@ jobs:
           node scripts/test_quest_regressions.mjs
           node scripts/test_tooltip.mjs
           node scripts/test_ultra.mjs
+          node scripts/test_sentence_first.mjs
 
       - name: Prepare public files
         run: |
           mkdir _site
           cp index.html app.js styles.css knowledge.js knowledge.css indo-tooltip.js indo-tooltip.css indo-lexicon.json data.json data_vocab_10k.json ultra-data.json ultra-engine.js ultra-engine.css game-juice.js game-juice.css _site/
-          cp -R quest assets _site/
+          cp -R quest assets sentences _site/
           touch _site/.nojekyll
 
       - name: Setup Pages

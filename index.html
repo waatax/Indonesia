@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="indo-tooltip.css">
     <link rel="stylesheet" href="ultra-engine.css">
     <link rel="stylesheet" href="game-juice.css">
+    <link rel="stylesheet" href="sentences/sentence-first.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,6 +31,7 @@
             <nav class="main-nav">
                 <a href="quest/#learn" class="nav-btn highlight-quest-tab" style="background: linear-gradient(135deg, #2fb36b, #15803d); color: white; border-color: #2fb36b; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-gamepad"></i> 闖關之路 (Duolingo)</a>
                 <button class="nav-btn active" data-target="map-view"><i class="fa-solid fa-route"></i> 學習地圖</button>
+                <button class="nav-btn highlight-scenario-tab" data-target="sentences-view"><i class="fa-solid fa-comment-dots"></i> 短句優先 30→300</button>
                 <button class="nav-btn highlight-scenario-tab" data-target="skeleton-view"><i class="fa-solid fa-bolt"></i> 50骨架裂變</button>
                 <button class="nav-btn highlight-vocab-tab" data-target="reading-view"><i class="fa-solid fa-book-open-reader"></i> 平行閱讀室</button>
                 <button class="nav-btn highlight-scenario-tab" data-target="output-drill-view"><i class="fa-solid fa-microphone-lines"></i> 三步輸出鑽研</button>
@@ -37,7 +39,6 @@
                 <button class="nav-btn" data-target="vocab-10k-view"><i class="fa-solid fa-book-atlas"></i> 萬字核心庫</button>
                 <button class="nav-btn" data-target="scenarios-view"><i class="fa-solid fa-bullseye"></i> 7大情境特訓</button>
                 <button class="nav-btn" data-target="peribahasa-view"><i class="fa-solid fa-quote-left"></i> 成語與片語</button>
-                <button class="nav-btn" data-target="sentences-view"><i class="fa-solid fa-comment-dots"></i> 生活常用句</button>
                 <button class="nav-btn" data-target="alphabet-view"><i class="fa-solid fa-font"></i> 字母發音</button>
                 <button class="nav-btn" data-target="pronoun-view"><i class="fa-solid fa-users-viewfinder"></i> 稱謂計算器</button>
                 <button class="nav-btn" data-target="grammar-view"><i class="fa-solid fa-book-bookmark"></i> 核心語法</button>
@@ -129,6 +130,46 @@
 
                 <!-- 🚀 TTFW < 90s 極速首勝挑戰（聽、讀、說 3 步快速體驗） -->
                 <div id="ttfw-first-win-root"></div>
+
+                <!-- 💬 Kazu 理念啟發 · 短句優先語言學習中心（30核心 → 300生活 → 3000+造句） -->
+                <div class="kazu-map-banner" id="kazu-sentence-first-banner">
+                    <div class="kazu-map-banner-top">
+                        <div>
+                            <span class="sf-badge primary">🇮🇩 短句優先系統 (Sentence-First)</span>
+                            <span class="sf-badge soft">SM-2 智慧複習 × 聽說讀寫 × 8 大情境對話</span>
+                            <h3>從 30 個核心句型起步，延伸 300 生活短句與 3,000+ 自主造句</h3>
+                            <p>導入 Kazu Languages 短句優先理念並針對印尼語獨立編寫教材：先模仿母語發音與高頻短句，再反向掌握詞綴語法、Baku/Santai 語體與多輪實戰對話。</p>
+                        </div>
+                        <button type="button" class="sf-btn primary" onclick="window.IndoSentenceFirst ? window.IndoSentenceFirst.openTab('dashboard') : window.indoSwitchView('sentences-view')">
+                            <i class="fa-solid fa-rocket"></i> 進入短句優先中心 →
+                        </button>
+                    </div>
+                    <div class="kazu-map-stats" id="kazu-map-showcase-stats">
+                        <span>⭐ 核心 30 句：載入中...</span>
+                    </div>
+                    <div class="kazu-map-quick-grid">
+                        <button type="button" class="kazu-map-tile" onclick="window.IndoSentenceFirst ? window.IndoSentenceFirst.openTab('core30') : window.indoSwitchView('sentences-view')">
+                            ⭐ 核心 30 句 (L1)
+                            <small>循序學習＋6–8延伸＋即時回憶</small>
+                        </button>
+                        <button type="button" class="kazu-map-tile" onclick="window.IndoSentenceFirst ? window.IndoSentenceFirst.openTab('daily300') : window.indoSwitchView('sentences-view')">
+                            📚 生活 300 句 (L2)
+                            <small>15 大情境×20句＋雙語體解析</small>
+                        </button>
+                        <button type="button" class="kazu-map-tile" onclick="window.IndoSentenceFirst ? window.IndoSentenceFirst.openTab('flashcard') : window.indoSwitchView('sentences-view')">
+                            🗂️ SRS 記憶卡 & 聽說
+                            <small>主動回憶排程＋聽寫＋跟讀</small>
+                        </button>
+                        <button type="button" class="kazu-map-tile" onclick="window.IndoSentenceFirst ? window.IndoSentenceFirst.openTab('builder') : window.indoSwitchView('sentences-view')">
+                            🧩 句型組合 3,000+
+                            <small>排序／填空／替換／自由造句</small>
+                        </button>
+                        <button type="button" class="kazu-map-tile" onclick="window.IndoSentenceFirst ? window.IndoSentenceFirst.openTab('conversation') : window.indoSwitchView('sentences-view')">
+                            💬 8 大情境對話
+                            <small>餐廳／購物／交通／商務／急救</small>
+                        </button>
+                    </div>
+                </div>
 
                 <!-- ⚡ 高頻骨架 × Ultralearning 四步超速習得總控中心 (Reversed Cognitive Order) -->
                 <div class="ultra-hub-banner" id="ultra-hub-control-center">
@@ -2622,8 +2663,11 @@
                 </div>
             </section>
 
-            <!-- 視圖 17: 日常生活與商務高頻必備語句庫 (Sentences) -->
+            <!-- 視圖 17: 短句優先語言學習中心 & 日常生活高頻必備語句庫 (Sentences) -->
             <section id="sentences-view" class="view">
+                <div id="sentence-first-root"></div>
+
+                <div id="sf-legacy-sentences-wrap">
                 <div class="view-header">
                     <div class="view-header-title">
                         <span class="badge-pill" style="background: var(--success); color: #fff;">💬 10 大交際維度實戰</span>
@@ -2714,6 +2758,7 @@
                 <div class="sentences-list-grid" id="sentences-list-container">
                     <!-- JS 動態渲染句子卡片 -->
                 </div>
+                </div><!-- /#sf-legacy-sentences-wrap -->
             </section>
 
             <!-- 視圖 18: 高頻骨架 × 核心動詞核裂變引擎 (Stage 1) -->
@@ -2893,6 +2938,7 @@
                 <div class="drawer-section">
                     <div class="drawer-section-title"><i class="fa-solid fa-bolt" style="color: var(--primary);"></i> 0. 高頻骨架 × 超速核心（聽說讀最速）</div>
                     <div class="drawer-grid">
+                        <button class="drawer-item-btn highlight-drawer" data-target="sentences-view"><i class="fa-solid fa-comment-dots"></i> 短句優先 30→300</button>
                         <button class="drawer-item-btn highlight-drawer" data-target="skeleton-view"><i class="fa-solid fa-bolt"></i> 50骨架裂變</button>
                         <button class="drawer-item-btn highlight-drawer" data-target="reading-view"><i class="fa-solid fa-book-open-reader"></i> 平行閱讀室</button>
                         <button class="drawer-item-btn highlight-drawer" data-target="output-drill-view"><i class="fa-solid fa-microphone-lines"></i> 三步輸出鑽研</button>
@@ -2945,6 +2991,10 @@
                 <i class="fa-solid fa-route"></i>
                 <span>地圖</span>
             </button>
+            <button class="mobile-nav-btn highlight-mobile" data-target="sentences-view">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>短句300</span>
+            </button>
             <button class="mobile-nav-btn highlight-mobile" data-target="skeleton-view">
                 <i class="fa-solid fa-bolt"></i>
                 <span>骨架</span>
@@ -2952,10 +3002,6 @@
             <button class="mobile-nav-btn highlight-mobile" data-target="reading-view">
                 <i class="fa-solid fa-book-open-reader"></i>
                 <span>閱讀</span>
-            </button>
-            <button class="mobile-nav-btn highlight-mobile" data-target="output-drill-view">
-                <i class="fa-solid fa-microphone-lines"></i>
-                <span>輸出</span>
             </button>
             <a class="mobile-nav-btn" href="quest/#learn" style="text-decoration:none;">
                 <i class="fa-solid fa-gamepad"></i>
@@ -2981,6 +3027,7 @@
     <script src="app.js"></script>
     <script src="knowledge.js"></script>
     <script src="ultra-engine.js"></script>
+    <script type="module" src="sentences/ui-app.mjs"></script>
     <script src="indo-tooltip.js" defer></script>
 </body>
 </html>
