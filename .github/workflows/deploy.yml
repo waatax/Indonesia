@@ -38,6 +38,7 @@ jobs:
           node scripts/test_ultra.mjs
           node scripts/test_sentence_first.mjs
           node scripts/test_four_engine.mjs
+          node scripts/test_nine_source.mjs
 
       - name: Prepare public files
         run: |

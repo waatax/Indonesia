@@ -2189,6 +2189,441 @@ const ultraData = {
         }
       ]
     }
+  },
+
+  // =========================================================================
+  // 12. Nine-Source Cross-Domain Synthesis Engine
+  //     (Tim Ferriss 12 Sentences x Seino 7 Rules/9s Mille-Feuille/State-First/WPM
+  //      x Lonsdale Brain-Soaking/Brain-Box x Kazuma Overlapping/Reverse-Trans
+  //      x Kumehara Addiction Hacks x 13-Week Spiral Roadmap & Conflict Matrix)
+  // =========================================================================
+  nineSource: {
+    // 2.2 Layer 1: Tim Ferriss Deconstruction Dozen (Crash-Test Dummies: apel & Budi)
+    deconstructionDozen: [
+      {
+        no: 1,
+        pillar: '支柱 1：零 be 動詞狀態句 ＋ D-M 指示後置',
+        engRef: 'The apple is red.',
+        id: 'Apel itu merah.',
+        santai: 'Apelnya merah.',
+        wordByWord: 'Apel（蘋果）- itu（那顆）- merah（紅色的）',
+        trap: '結構斷層：① 印尼語形容詞直接作謂語，完全不需要英文 is 或中文「是」（誤加 adalah 反而錯！）；② 定冠詞／指示詞 itu 必須放在名詞後面！',
+        workplaceUpgrade: { id: 'Laporan kuartal ini sangat penting.', zh: '這份季度報告非常重要。（底層骨架完全相同：名詞＋指示詞＋形容詞！）' }
+      },
+      {
+        no: 2,
+        pillar: '支柱 2：名詞所有格後置（零 \'s 零「的」）',
+        engRef: "It is John's apple.",
+        id: 'Itu apel Budi.',
+        santai: 'Itu apelnya Budi.',
+        wordByWord: 'Itu（那是）- apel（蘋果）- Budi（布迪［的］）',
+        trap: '結構斷層：中文說「布迪的蘋果」，印尼語永遠把「擁有者」直接貼在物品後面（apel Budi），中間不加任何「的」！',
+        workplaceUpgrade: { id: 'Ini proposal klien baru kami.', zh: '這是我們新客戶的提案。（物品 proposal 在前，擁有者 klien baru kami 在後）' }
+      },
+      {
+        no: 3,
+        pillar: '支柱 3：雙賓語句型 I（受益者詞綴 meN-...-i）',
+        engRef: 'I give John the apple.',
+        id: 'Saya memberi Budi apel.',
+        santai: 'Aku kasih Budi apel.',
+        wordByWord: 'Saya（我）- memberi（給予）- Budi（布迪）- apel（蘋果）',
+        trap: '結構斷層：直接把「接收人 Budi」緊接在 memberi（口語 kasih）後面時，不需要加介詞 kepada！',
+        workplaceUpgrade: { id: 'Saya memberi tim desain jadwal baru.', zh: '我給了設計團隊新的時程表。' }
+      },
+      {
+        no: 4,
+        pillar: '支柱 3B：包含／排除雙軌「我們」與雙賓語',
+        engRef: 'We give him the apple.',
+        id: 'Kami memberi dia apel.',
+        santai: 'Kami kasih dia apel.',
+        wordByWord: 'Kami（我們［不含你］）- memberi（給）- dia（他／她）- apel（蘋果）',
+        trap: '結構斷層：① 印尼語「我們」強制分 kami（不含聽者）與 kita（包含聽者）；② 主格「他」與受格「他」都是 dia（無 he/him 變格，也不分男女）！',
+        workplaceUpgrade: { id: 'Kami memberi beliau informasi terbaru.', zh: '我們（我方團隊）向他／她（尊稱 beliau）提供了最新資訊。' }
+      },
+      {
+        no: 5,
+        pillar: '支柱 4：物品前置雙賓語（meN-...-kan ＋ kepada）',
+        engRef: 'He gives it to John.',
+        id: 'Dia memberikannya kepada Budi.',
+        santai: 'Dia kasih itu ke Budi.',
+        wordByWord: 'Dia（他）- memberikan（把某物交出）- nya（它）- kepada（給／向）- Budi（布迪）',
+        trap: '結構斷層：中文用「把蘋果給布迪」把受詞提前，印尼語絕無「把」字句！而是動詞加後綴 -kan 緊貼代詞尾綴 -nya（memberikannya），再用 kepada 引出接收人！',
+        workplaceUpgrade: { id: 'Manajer mengirimkan dokumen kontrak kepada mitra lokal.', zh: '經理把合約文件寄給了當地合作夥伴。' }
+      },
+      {
+        no: 6,
+        pillar: '支柱 4B：無性別第三人稱與被動視角切換（di-）',
+        engRef: 'She gives it to him.',
+        id: 'Dia memberikannya kepadanya. (自然口語常轉被動: Apel itu diberikan kepadanya.)',
+        santai: 'Dia kasih itu ke dia.',
+        wordByWord: 'Dia（她／他）- memberikan（給予）- nya（它）- kepada-nya（給-他）',
+        trap: '結構斷層：印尼語無 she/he 性別分化，且當受詞是特定已知物品（那個蘋果）時，母語者極度偏好改用 di- 被動句（Apel itu diberikan...），比英文更常使用被動！',
+        workplaceUpgrade: { id: 'Keputusan rapat sudah disampaikan kepada direktur.', zh: '會議決議已經轉達給董事了。' }
+      },
+      {
+        no: 7,
+        pillar: '支柱 5：是非疑問句零倒裝（句首 apakah 或句尾語調↗）',
+        engRef: 'Is the apple red?',
+        id: 'Apakah apel itu merah?',
+        santai: 'Apelnya merah nggak? / Apel itu merah↗?',
+        wordByWord: 'Apakah（是否）- apel（蘋果）- itu（那顆）- merah（紅的）？',
+        trap: '結構斷層：千萬不要像英文把動詞搬到句首倒裝！印尼語只要保持肯定句原順序，正式句首放 Apakah，日常口語直接在句尾上揚或加 nggak? 即可！',
+        workplaceUpgrade: { id: 'Apakah anggaran proyek ini sudah disetujui?', zh: '這項專案的預算已經核准了嗎？' }
+      },
+      {
+        no: 8,
+        pillar: '支柱 6：複數重疊詞 vs 數量詞免重疊鐵律',
+        engRef: 'The apples are red.',
+        id: 'Apel-apel itu merah. (若有數量詞則不重疊: Tiga apel itu merah.)',
+        santai: 'Apel-apelnya merah.',
+        wordByWord: 'Apel-apel（蘋果們）- itu（那些）- merah（紅的）',
+        trap: '結構斷層：初學者常把所有複數都重疊！其實只有「強調多樣／未指明數量」才重疊（apel-apel）；一旦前面有數字或 banyak（很多），名詞絕對保持單形（banyak apel，嚴禁 banyak apel-apel）！',
+        workplaceUpgrade: { id: 'Banyak pelanggan menyukai fitur pembayaran cepat ini.', zh: '許多顧客喜歡這項快速付款功能。（banyak 後接單形 pelanggan！）' }
+      },
+      {
+        no: 9,
+        pillar: '支柱 7A：義務情態詞 harus（零 to 零變形）',
+        engRef: 'I must give it to him.',
+        id: 'Saya harus memberikannya kepada dia.',
+        santai: 'Aku harus kasih itu ke dia.',
+        wordByWord: 'Saya（我）- harus（必須）- memberikan-nya（給-它）- kepada（向）- dia（他）',
+        trap: '結構斷層：情態助詞 harus（必須）直接貼在動詞前面，中間不需要像英文 want to 加任何介詞，動詞也不因人稱變化！',
+        workplaceUpgrade: { id: 'Kita harus menyelesaikan revisi presentasi sebelum pukul lima.', zh: '我們必須在五點前完成簡報修改。' }
+      },
+      {
+        no: 10,
+        pillar: '支柱 7B：意願情態詞 ingin / mau（書面 vs 口語分流）',
+        engRef: 'I want to give it to him.',
+        id: 'Saya ingin memberikannya kepada dia.',
+        santai: 'Aku mau kasih itu ke dia.',
+        wordByWord: 'Saya（我）- ingin（想要）- memberikan-nya（給-它）- kepada（向）- dia（他）',
+        trap: '結構斷層：正式與商務場合表達「想要」用 ingin 最得體；街頭與朋友日常則 90% 用 mau（雅加達口語 pengen）。',
+        workplaceUpgrade: { id: 'Saya ingin mendiskusikan kerja sama jangka panjang dengan tim Bapak.', zh: '我想與您（先生）的團隊討論長期合作。' }
+      },
+      {
+        no: 11,
+        pillar: '支柱 7C：未來時態標記 akan ＋ 時間詞自由落點',
+        engRef: "I'm going to give it to him tomorrow.",
+        id: 'Saya akan memberikannya kepada dia besok.',
+        santai: 'Besok aku mau kasih itu ke dia.',
+        wordByWord: 'Saya（我）- akan（將會）- memberikan-nya（給-它）- kepada（向）- dia（他）- besok（明天）',
+        trap: '結構斷層：印尼語未來式只需放 akan（口語 mau/bakal）或甚至只放時間詞 besok（明天）即可，時間詞放句首或句尾都極自然！',
+        workplaceUpgrade: { id: 'Saya akan mempresentasikan audit keuangan kuartal ini kepada pemangku kepentingan Senin depan.', zh: '我將在下週一向利害關係人簡報本季財務稽核。（Tim Ferriss 經典職場升級句！）' }
+      },
+      {
+        no: 12,
+        pillar: '支柱 7D：能力否定 tidak bisa（動作前綴脫落直覺）',
+        engRef: "I can't eat the apple.",
+        id: 'Saya tidak bisa memakan apel itu. (日常標準亦常直用根詞: makan apel itu)',
+        santai: 'Aku nggak bisa makan apel itu.',
+        wordByWord: 'Saya（我）- tidak（不）- bisa（能夠）- makan（吃）- apel（蘋果）- itu（那顆）',
+        trap: '結構斷層：makan / minum / pergi / tidur 是印尼語少數「不加 meN- 前綴就已經是標準及物／完整動詞」的高頻根詞！否定能力一律用 tidak bisa（口語 nggak bisa）。',
+        workplaceUpgrade: { id: 'Maaf, saya tidak bisa menghadiri rapat pagi karena jadwal penerbangan berubah.', zh: '抱歉，因為航班時間異動，我無法出席早上的會議。' }
+      }
+    ],
+
+    // 2.2 Layer 3: Seino Takaya 1-Day Minimalist Grammar & State-Sentence First (A = B) + Mental Age Down-Shifter
+    stateSentenceLab: {
+      oneDayRules: [
+        { title: '鐵則 ① 發音＝拼音（1 小時搞定）', keep: '拉丁字母一字一音、重音在倒數第二音節、注意弱 e /ə/ vs /e/ 與字尾 -k 喉塞急煞。', cut: '刪除：複雜音韻學變體與古爪哇借詞罕見讀音。' },
+        { title: '鐵則 ② 語序：SVO ＋ D-M 主角永遠站最前', keep: '大句型跟中文一樣「誰＋做＋什麼」；名詞修飾則「主角名詞在前、形容詞與 ini/itu 在後」（kopi panas ini）。', cut: '刪除：多重關係代名詞嵌套長句文法分析。' },
+        { title: '鐵則 ③ 三大基本時態＝動詞前貼 1 個小詞', keep: '過去完成貼 sudah（還沒貼 belum）、正在進行貼 sedang/lagi、未來貼 akan/mau，動詞本身永遠零變形！', cut: '刪除：12 種時態排列組合表格。' },
+        { title: '鐵則 ④ 否定雙軌 ＆ 疑問零倒裝', keep: '否定動作／形容詞用 tidak，否定名詞身分用 bukan；疑問只需句尾上揚↗或句首加 Apakah。', cut: '刪除：假設語氣變位、複雜書面連接法與罕見環綴。' }
+      ],
+      conversions: [
+        {
+          complexZh: '（大人複雜動作思維）這本商業策略書的內容寫得讓我深受啟發、一直想讀下去。',
+          mentalAgeZh: '（10歲精神年齡＋狀態句 A=B）這本書 ＝ 非常有趣！',
+          stateId: 'Buku ini sangat menarik.',
+          actionCompare: '無需苦想「啟發 menginspirasi」生詞，直接用【主詞 Buku ini ＋ 形容詞 sangat menarik】零動詞完成道地溝通！'
+        },
+        {
+          complexZh: '（大人複雜動作思維）如果每天晚上都能提早就寢的話，對維持身體健康會產生很大的幫助。',
+          mentalAgeZh: '（10歲精神年齡＋狀態句 A=B）早點睡覺 ＝ 對健康很重要！',
+          stateId: 'Tidur lebih awal itu penting untuk kesehatan.',
+          actionCompare: '用 itu 當作等號把動作片語「Tidur lebih awal」打包成主詞 A，後面直接貼形容詞 penting（重要）！'
+        },
+        {
+          complexZh: '（大人複雜動作思維）我們團隊已經把明天要跟客戶提案的所有簡報資料都籌備妥當了。',
+          mentalAgeZh: '（10歲精神年齡＋狀態句 A=B）明天的會議資料 ＝ 已經準備好了！',
+          stateId: 'Materi rapat besok sudah siap.',
+          actionCompare: '避開複雜主被動詞綴 mempersiapkan，直接用狀態形容詞 sudah siap（已經準備好）一秒過關！'
+        },
+        {
+          complexZh: '（大人複雜動作思維）雅加達市區在上下班尖峰時段的交通狀況總是令人寸步難行。',
+          mentalAgeZh: '（10歲精神年齡＋狀態句 A=B）雅加達早晚的馬路 ＝ 超級塞車！',
+          stateId: 'Jalan di Jakarta pagi dan sore sangat macet.',
+          actionCompare: '名詞片語 A（Jalan di Jakarta...）直接等於狀態 B（sangat macet），母語者天天這樣講！'
+        },
+        {
+          complexZh: '（大人複雜動作思維）我目前對於這份合作方案的具體執行細節還抱持著不太確定的態度。',
+          mentalAgeZh: '（10歲精神年齡＋狀態句 A=B）對於這個計畫，我 ＝ 還不確定。',
+          stateId: 'Tentang rencana ini, saya belum yakin.',
+          actionCompare: '用骨架介詞 Tentang（關於）開頭，接狀態句 saya belum yakin（我還沒確定），零卡頓表達立場！'
+        }
+      ]
+    },
+
+    // 3. Physiological & Subconscious Tuning (Lonsdale Brain-Soaking + Seino ASR Pass Gate + 3s Pause Q&A + 50% Media Gate)
+    brainSoaking: {
+      sixStages: [
+        { stage: 1, title: '第 1 階：聽得模糊', desc: '聲音混成一團——放掉「聽懂每個字」的焦慮，只聽印尼語像鼓點般平穩的雙音節旋律與句尾起伏。' },
+        { stage: 2, title: '第 2 階：開始聽清邊界', desc: '大腦聽覺過濾器調頻成功！模糊音流開始自動切出 sudah、tapi、karena、-nya 等清晰音節邊界。' },
+        { stage: 3, title: '第 3 階：準確預測下一音', desc: '聽到 Walaupun... 大腦自動預判轉折語調；聽到 setengah... 自動預判整點數字即將出現。' },
+        { stage: 4, title: '第 4 階：繞過母語直接懂意象', desc: '打破「大腦盒子」雙重轉譯！聽到 kopi panas 腦中直接冒出冒煙黑咖啡的嗅覺與畫面，不再閃過中文字。' },
+        { stage: 5, title: '第 5 階：自然跟著哼唱／唸', desc: '像唱卡拉 OK 捕捉換氣與拉長音，聽到 Terima kasih banyak 或語塊時嘴巴自動同步跟上節奏。' },
+        { stage: 6, title: '第 6 階：無意識脫口而出', desc: '大腦完成如清野孝彌「電車英文腦切換」般的潛意識迴路，遇到情境不經思考直接吐出印尼語區塊！' }
+      ],
+      soakStreams: [
+        {
+          id: 'soak-01',
+          title: '☕ 雅加達早晨咖啡館音流（雙音節重音與鼻音節奏浸泡）',
+          imageryBox: '🧠 大腦盒子五感意象（禁止看中文逐字翻譯！請閉眼想像畫面）：清晨陽光灑進木質咖啡店、研磨咖啡豆香氣、店員微笑遞上熱杯子、手機掃描 QR 碼「嗶」一聲的輕快感。',
+          audioScript: 'Selamat pagi Kak, silakan masuk. Hari ini mau pesan kopi panas atau es kopi susu? Kalau mau duduk kerja, di sebelah jendela ada meja kosong dan colokan listrik. Pembayarannya bisa langsung pakai QRIS ya. Terima kasih banyak, selamat menikmati!'
+        },
+        {
+          id: 'soak-02',
+          title: '🚇 MRT 車站與通勤雨聲旋律（長句連讀與廣播語調浸泡）',
+          imageryBox: '🧠 大腦盒子五感意象：午後突然落下熱帶陣雨的潮濕空氣、走進冷氣涼爽的捷運月台、列車滑入月台的提示音、人群井然有序上車的節奏。',
+          audioScript: 'Perhatian bagi seluruh penumpang, kereta menuju Bundaran HI akan segera tiba di peron satu. Karena di luar sedang hujan deras, mohon berhati-hati saat melangkah karena lantai agak licin. Pastikan barang bawaan Anda tidak tertinggal di dalam kereta.'
+        },
+        {
+          id: 'soak-03',
+          title: '🌙 朋友下班路邊攤閒聊音流（Santai 口語語氣詞 sih / dong / kok 浸泡）',
+          imageryBox: '🧠 大腦盒子五感意象：夜晚微風吹過熱鬧路邊攤、鐵鍋大火快炒的滋滋聲、兩個好友拿著冰茶輕鬆大笑吐槽塞車的溫暖氛圍。',
+          audioScript: 'Eh, kamu udah sampai dari tadi ya? Maaf banget nih, tadi jalanan macet parah pas keluar kantor. Yuk kita pesan nasi goreng sama sate ayam aja, aku udah lapar banget soalnya belum sempat makan dari siang!'
+        }
+      ],
+      speechPassGates: [
+        { id: 'spg-1', target: 'Saya mau pesan kopi panas tanpa gula', zh: '我想點一杯無糖熱咖啡', focus: '清楚發出 tanpa（雙唇 m/p 過渡）與 panas 重音' },
+        { id: 'spg-2', target: 'Maaf saya belum makan siang hari ini', zh: '不好意思我今天還沒吃午餐', focus: 'belum 弱母音 /ə/ 放鬆、makan siang 鼻音連讀' },
+        { id: 'spg-3', target: 'Berapa harga baju putih ini Bu', zh: '阿姨請問這件白衣服多少錢', focus: '輕彈舌 r（berapa / harga）與 D-M 詞序流暢度' },
+        { id: 'spg-4', target: 'Kita ketemu jam setengah delapan di depan stasiun', zh: '我們七點半在車站前面見', focus: 'setengah 舌根鼻音 ng 與 delapan 節奏' },
+        { id: 'spg-5', target: 'Walaupun hujan deras mereka tetap datang tepat waktu', zh: '雖然下大雨他們仍然準時抵達', focus: '長句一口氣換氣節奏與字尾 -k/-t 喉塞收音' }
+      ],
+      threeSecPauseDeck: [
+        { qZh: '問：你吃飽了沒？（還沒，正要去找吃的）', ansId: 'Belum, saya baru mau cari makan.' },
+        { qZh: '問：這杯咖啡可以不要加糖嗎？', ansId: 'Bisa tanpa gula ya, Kak?' },
+        { qZh: '問：我們明天早上七點半（07:30）見面好嗎？', ansId: 'Kita ketemu besok pagi jam setengah delapan ya.' },
+        { qZh: '問：這裡可以用 QRIS 掃碼付款嗎？', ansId: 'Apakah di sini bisa bayar pakai QRIS?' },
+        { qZh: '問：他不是觀光客，他在雅加達工作。', ansId: 'Dia bukan turis, dia kerja di Jakarta.' },
+        { qZh: '問：雖然有點遠，但這家店非常舒服。', ansId: 'Walaupun agak jauh, tempat ini sangat nyaman.' }
+      ],
+      mediaUnlockQuiz: [
+        { audio: 'Jujur aja, film ini ceritanya bagus banget dan bikin terharu.', q: '無字幕原聲測試 1：這位印尼 YouTuber 對這部電影的評價是？', opts: ['老實說劇情超讚而且很感人', '電影太長讓人想睡覺', '票價太貴不推薦去看'], ans: '老實說劇情超讚而且很感人' },
+        { audio: 'Kalau ke Bandung akhir pekan, mending naik kereta cepat biar nggak terjebak macet.', q: '無字幕原聲測試 2：講者建議週末去萬隆怎麼搭車？', opts: ['搭高鐵比較好，以免塞在車陣裡', '自己開車最便宜划算', '週末火車全部停駛'], ans: '搭高鐵比較好，以免塞在車陣裡' },
+        { audio: 'Jangan lupa bawa payung ya, soalnya belakangan ini tiap sore pasti turun hujan.', q: '無字幕原聲測試 3：講者提醒出門要記得什麼？', opts: ['別忘帶傘，因為最近每天傍晚必下雨', '記得擦防曬因為整天大太陽', '出門記得帶護照換錢'], ans: '別忘帶傘，因為最近每天傍晚必下雨' },
+        { audio: 'Menurutku kerja dari rumah memang santai, tapi kadang susah fokus kalau banyak gangguan.', q: '無字幕原聲測試 4：講者對在家工作（WFH）的看法是？', opts: ['確實輕鬆，但干擾多時有時很難專心', '完全無法在家工作因為沒網路', '比去辦公室效率高十倍'], ans: '確實輕鬆，但干擾多時有時很難專心' }
+      ]
+    },
+
+    // 4.2 Seino Takaya 9-Second Mille-Feuille High-Speed Blitz (1-to-1 Chunks + Monolingual Indonesian Definitions!)
+    milleFeuilleDeck: [
+      { id: 'mf01', type: '能動核心', word: 'tergantung pada', syl: 'ter·gan·tung pa·da', zh: '取決於……', monoId: 'dipengaruhi oleh suatu kondisi atau situasi', exId: 'Itu tergantung pada cuaca besok.', exZh: '那取決於明天的天氣。' },
+      { id: 'mf02', type: '能動核心', word: 'sebenarnya', syl: 'se·be·nar·nya', zh: '其實／實際上', monoId: 'sesuai dengan kenyataan yang sesungguhnya', exId: 'Sebenarnya saya masih agak sibuk.', exZh: '其實我現在還有點忙。' },
+      { id: 'mf03', type: '能動核心', word: 'memastikan', syl: 'me·mas·ti·kan', zh: '確認／確保', monoId: 'mengecek lagi supaya benar-benar yakin', exId: 'Saya mau memastikan jadwal kereta.', exZh: '我想確認火車時刻表。' },
+      { id: 'mf04', type: '能動核心', word: 'berangkat', syl: 'be·rang·kat', zh: '出發／啟程', monoId: 'mulai pergi menuju suatu tempat', exId: 'Kita berangkat jam tujuh pagi.', exZh: '我們早上七點出發。' },
+      { id: 'mf05', type: '受動提速', word: 'menghindari', syl: 'meng·hin·da·ri', zh: '避開／避免', monoId: 'menjauh supaya tidak terkena sesuatu', exId: 'Naik MRT untuk menghindari macet.', exZh: '搭捷運以避開塞車。' },
+      { id: 'mf06', type: '能動核心', word: 'kesempatan', syl: 'ke·sem·pat·an', zh: '機會／空檔', monoId: 'waktu atau peluang untuk melakukan sesuatu', exId: 'Terima kasih atas kesempatan ini.', exZh: '感謝給予這次機會。' },
+      { id: 'mf07', type: '能動核心', word: 'pengalaman', syl: 'peng·a·lam·an', zh: '經驗／體驗', monoId: 'hal yang pernah dialami sendiri', exId: 'Ini pengalaman pertama saya di Bali.', exZh: '這是我第一次在峇里島的體驗。' },
+      { id: 'mf08', type: '受動提速', word: 'menyelesaikan', syl: 'me·nye·le·sai·kan', zh: '完成／解決', monoId: 'membuat pekerjaan menjadi tuntas atau beres', exId: 'Dia sudah menyelesaikan laporan itu.', exZh: '他已經完成那份報告了。' },
+      { id: 'mf09', type: '能動核心', word: 'menurut saya', syl: 'me·nu·rut sa·ya', zh: '依我看／我認為', monoId: 'pada pendapat atau pikiran saya', exId: 'Menurut saya, ide ini sangat bagus.', exZh: '依我看，這個點子非常棒。' },
+      { id: 'mf10', type: '能動核心', word: 'tepat waktu', syl: 'te·pat wak·tu', zh: '準時', monoId: 'datang sesuai jam yang ditentukan, tidak terlambat', exId: 'Kereta datang sangat tepat waktu.', exZh: '列車非常準時抵達。' },
+      { id: 'mf11', type: '受動提速', word: 'pembayaran', syl: 'pem·ba·yar·an', zh: '付款／支付', monoId: 'proses memberikan uang untuk membeli sesuatu', exId: 'Pembayaran digital semakin mudah.', exZh: '數位支付愈來愈方便。' },
+      { id: 'mf12', type: '能動核心', word: 'hubungi saya', syl: 'hu·bung·i sa·ya', zh: '聯絡我', monoId: 'kirim pesan atau telepon kepada saya', exId: 'Kalau sudah sampai, hubungi saya ya.', exZh: '如果到了，聯絡我喔。' },
+      { id: 'mf13', type: '受動提速', word: 'diperkirakan', syl: 'di·per·ki·ra·kan', zh: '預估／預計', monoId: 'diduga atau dihitung sebelumnya akan terjadi', exId: 'Hujan diperkirakan turun sore ini.', exZh: '預計今天傍晚會下雨。' },
+      { id: 'mf14', type: '能動核心', word: 'tidak masalah', syl: 'ti·dak ma·sa·lah', zh: '沒問題／不要緊', monoId: 'semuanya baik-baik saja, tidak apa-apa', exId: 'Terlambat lima menit tidak masalah.', exZh: '晚五分鐘沒問題的。' },
+      { id: 'mf15', type: '能動核心', word: 'salah paham', syl: 'sa·lah pa·ham', zh: '誤會／誤解', monoId: 'mengerti secara keliru maksud orang lain', exId: 'Maaf, tadi saya agak salah paham.', exZh: '抱歉，剛才我有點誤會了。' },
+      { id: 'mf16', type: '受動提速', word: 'keputusan', syl: 'ke·pu·tus·an', zh: '決定／決議', monoId: 'hasil pilihan akhir setelah berpikir', exId: 'Itu keputusan yang sangat bijak.', exZh: '那是非常明智的決定。' },
+      { id: 'mf17', type: '能動核心', word: 'berhati-hati', syl: 'ber·ha·ti-ha·ti', zh: '小心注意', monoId: 'waspada dan teliti supaya aman', exId: 'Mohon berhati-hati di jalan.', exZh: '路上請小心注意安全。' },
+      { id: 'mf18', type: '受動提速', word: 'menawarkan', syl: 'me·na·war·kan', zh: '提供／提議', monoId: 'memberi pilihan atau bantuan kepada orang lain', exId: 'Toko itu menawarkan diskon besar.', exZh: '那家店提供大幅折扣。' },
+      { id: 'mf19', type: '能動核心', word: 'sejauh ini', syl: 'se·ja·uh i·ni', zh: '到目前為止', monoId: 'sampai pada saat sekarang ini', exId: 'Sejauh ini semuanya berjalan lancar.', exZh: '到目前為止一切進展順利。' },
+      { id: 'mf20', type: '受動提速', word: 'pemerintah', syl: 'pe·me·rin·tah', zh: '政府當局', monoId: 'lembaga resmi yang mengatur negara', exId: 'Pemerintah membangun jalur kereta baru.', exZh: '政府興建新的鐵路路線。' },
+      { id: 'mf21', type: '能動核心', word: 'langsung saja', syl: 'lang·sung sa·ja', zh: '直接來吧／馬上', monoId: 'tanpa menunggu lagi, segera mulai', exId: 'Mari kita langsung saja mulai rapat.', exZh: '我們直接開始開會吧。' },
+      { id: 'mf22', type: '能動核心', word: 'masuk akal', syl: 'ma·suk a·kal', zh: '合理／說得通', monoId: 'logis dan bisa diterima oleh pikiran', exId: 'Alasan kamu sangat masuk akal.', exZh: '你的理由非常合理。' },
+      { id: 'mf23', type: '受動提速', word: 'meningkatkan', syl: 'me·ning·kat·kan', zh: '提升／增加', monoId: 'membuat sesuatu menjadi lebih tinggi atau baik', exId: 'Kita perlu meningkatkan kecepatan baca.', exZh: '我們需要提升閱讀速度。' },
+      { id: 'mf24', type: '能動核心', word: 'terburu-buru', syl: 'ter·bu·ru-bu·ru', zh: '匆匆忙忙', monoId: 'melakukan sesuatu dengan sangat tergesa-gesa', exId: 'Jangan makan terlalu terburu-buru.', exZh: '吃飯不要太匆忙。' }
+    ],
+
+    // 4.1 & 4.3 Kazuma Reverse Translation + Seino Oral-Note Pre-Editing + Tammet 20x Read-Aloud
+    reverseTranslationLab: [
+      {
+        id: 'rt-01',
+        title: '逆翻譯 1：婉拒聚餐並改約週末（口說筆記式寫作）',
+        zhOriginal: '不好意思今晚沒辦法跟你們去吃晚餐，因為我手邊還有一份緊急報告得趕完；如果這禮拜六大家有空的話，我們再一起去那家新開的咖啡館聚聚吧！',
+        preEditedZh: '【精神年齡降維預編輯】抱歉，今晚我不能一起吃晚餐，因為我還必須完成報告。如果週六有時間，我們一起去那家新咖啡館吧！',
+        targetId: 'Maaf, malam ini saya belum bisa ikut makan malam karena masih harus menyelesaikan laporan. Kalau hari Sabtu ada waktu, mari kita pergi ke kafe baru itu bersama!',
+        keywords: ['maaf', 'malam ini', 'karena', 'harus', 'laporan', 'kalau', 'sabtu', 'kita', 'kafe baru'],
+        trapNote: '切記「那家新咖啡館」必排成 kafe baru itu（D-M 法則），且「我們一起（含聽者）」必用 kita！'
+      },
+      {
+        id: 'rt-02',
+        title: '逆翻譯 2：Gojek 司機溝通地標與避開塞車',
+        zhOriginal: '司機大哥您好，我人現在已經站在購物中心正門口旁邊的便利商店前面了；因為前面那條大馬路好像大塞車，麻煩您待會走後面小巷子比較快喔。',
+        preEditedZh: '【精神年齡降維預編輯】大哥您好，我已經在商場正門旁的超商前面了。因為前面馬路很塞，待會請走後面道路以便更快。',
+        targetId: 'Halo Pak, sekarang saya sudah di depan minimarket di samping pintu utama mal. Karena jalan di depan sangat macet, nanti lewat jalan belakang saja supaya lebih cepat ya.',
+        keywords: ['pak', 'sudah', 'di depan', 'karena', 'macet', 'jalan belakang', 'supaya|biar', 'cepat'],
+        trapNote: '「以便更快」用骨架詞 supaya lebih cepat（口語 biar lebih cepat），空間方位由小到大排列！'
+      },
+      {
+        id: 'rt-03',
+        title: '逆翻譯 3：職場進度回報與請求確認（狀態句＋語塊堆疊）',
+        zhOriginal: '據我所知，客戶昨天已經原則上同意了這份合作報價單，不過關於交貨日期的細節，我覺得我們還是先跟倉庫主管再次確認過會比較保險。',
+        preEditedZh: '【精神年齡降維預編輯】據我所知，昨天客戶已經同意這份報價。但是關於交貨日期，我覺得我們需要先跟倉庫確認。',
+        targetId: 'Setahu saya, kemarin klien sudah setuju dengan penawaran ini. Tetapi tentang tanggal pengiriman, menurut saya kita perlu memastikan lagi dengan bagian gudang dulu.',
+        keywords: ['setahu saya', 'kemarin', 'sudah', 'setuju', 'tapi|tetapi', 'tentang|soal', 'menurut saya', 'kita', 'memastikan'],
+        trapNote: '直接堆疊三個黃金語塊：Setahu saya（據我所知）＋ Tetapi tentang...（但關於）＋ Menurut saya kita perlu...（依我看我們需要），寫作瞬間流暢如母語者！'
+      },
+      {
+        id: 'rt-04',
+        title: '逆翻譯 4：旅遊突發狀況——錢包遺落求助（ter- 意外態）',
+        zhOriginal: '不好意思打擾一下，我剛才搭計程車過來的時候太匆忙，錢包好像不小心掉在車子後座了；請問您可以幫我打電話聯絡車行客服嗎？',
+        preEditedZh: '【精神年齡降維預編輯】不好意思，剛才我太匆忙，所以我的錢包不小心遺留在計程車裡了。請問您可以幫我打電話給客服嗎？',
+        targetId: 'Permisi, tadi saya terlalu terburu-buru jadi dompet saya tidak sengaja tertinggal di dalam taksi. Apakah Anda bisa membantu saya menelepon layanan pelanggan?',
+        keywords: ['permisi|maaf', 'tadi', 'dompet', 'tertinggal', 'di dalam', 'taksi', 'bisa', 'membantu|bantu'],
+        trapNote: '「不小心遺落」必用意外前綴 ter-tinggal（而非主動動詞 meninggalkan）！'
+      }
+    ],
+
+    // 5. Kumehara Keitaro Addiction Engagement Hacks
+    addictionHacks: {
+      habitAnchors: [
+        { id: 'ha1', trigger: '⏰ 早晨鬧鐘響起後 1 分鐘', action: '不看社群訊息，先按「1 分鐘勞動興奮啟動」聽 1 句核心短句開口跟讀！' },
+        { id: 'ha2', trigger: '🪥 刷牙與洗臉的 3 分鐘', action: '播放「泡腦子」雅加達早晨咖啡音流，建立雙音節重音過濾器。' },
+        { id: 'ha3', trigger: '🚶 通勤走路／買咖啡路上', action: '啟動「3 秒暫停問答連播」，邊走邊小聲／嘴型搶答促進腦部供血！' },
+        { id: 'ha4', trigger: '📱 每次滑開手機螢幕', action: '將手機系統副語言或常用 App 設為 Bahasa Indonesia，啟動街頭「彩色浴效應」！' },
+        { id: 'ha5', trigger: '🍱 午休結束前 3 分鐘', action: '刷 1 輪「9 秒千層派極速流（24 詞僅需 3.5 分鐘）」，加厚受動詞彙滲透層。' },
+        { id: 'ha6', trigger: '🚿 洗澡或睡前放鬆時', action: '當成卡拉 OK 唱出今天逆翻譯鎖定的那 1 句印尼語長句！' }
+      ],
+      defaultPledge: {
+        toDo: '週一至週六每天完成「1 組內容型目標」（刷完 1 輪 9 秒千層派 ＋ 1 題逆翻譯／三步閉環），週日設為零罪惡感緩衝日！',
+        notToDo: '決定不做：不再死背孤立字母順序單字表、不在閱讀時逐字查中文電子字典、早起前 15 分鐘不滑短影音。',
+        vision: '13 週後實現畫面：抵達雅加達機場直接用流暢印尼語跟司機聊路況、看懂當地咖啡廳菜單與新聞重點，完全不用腦內中翻印！',
+        cheatSheet: '【我的極限一頁濃縮救命小抄】\n1. 主角站最前 (D-M)：kopi panas ini\n2. 免變位時態：sudah(已) / belum(還沒) / sedang,lagi(正在) / akan,mau(將)\n3. 否定雙軌：bukan+名詞身分；tidak+動詞形容詞\n4. 半點減一：setengah delapan = 7:30\n5. 我們雙軌：kita(含你一起) / kami(我方不含你)\n6. 連寫 di-動詞=被動；分寫 di 地點=在某處'
+      }
+    },
+
+    // 4.3 Standardized AI 3-Stage Collaboration Pipeline Prompts (Tim Ferriss x Seino x Tammet)
+    aiThreeStagePipeline: [
+      {
+        id: 'stage_a_xray',
+        badge: '階段 A（僅限第 1 天看透結構斷層）',
+        title: 'Tim Ferriss 12 核心句「語法 DNA 字對字 X 光剖析」指令',
+        boundaryRule: '⚠️ 衝突協調邊界：字對字直譯對齊僅限第 1 天解剖結構用（讓大腦看清中印沒有「把」字、沒有 is、D-M 後置而徹底對中式直譯死心）；第 3 週起開口與閱讀必須切斷中文仲介！'
+      },
+      {
+        id: 'stage_b_preedit',
+        badge: '階段 B（日常造句與寫作試金石）',
+        title: '清野孝彌「母語預編輯降維」＋ Tim Ferriss 12 金句模塊替換陪練指令',
+        boundaryRule: '💡 精神年齡鐵則：承認自己目前印尼語精神年齡約 10 歲，先讓 AI 把複雜中文念頭降維成清晰狀態句／短區塊，再標出固定鋼骨與可替換零件！'
+      },
+      {
+        id: 'stage_c_voice20',
+        badge: '階段 C（每日散步語音實戰閉環）',
+        title: 'Tammet 三步防錯（強制閉書 20 遍肌肉朗讀）＋ 30 分鐘散步語音通話指令',
+        boundaryRule: '🎙️ 生理迴路鐵則：AI 糾錯後嚴禁直接換題，必須遮蔽文字憑記憶大聲複誦並累計口腔肌肉記憶，把「知識」壓進潛意識反射！'
+      }
+    ],
+
+    // 6.1 13-Week (3-Month) Spiral Action Roadmap & Exit Criteria
+    thirteenWeekBlueprint: [
+      {
+        id: 'w1',
+        weeks: '第 1 週',
+        module: '發音地基與「泡腦子」聽覺調頻',
+        methods: '掌握拉丁一字一音與 e/-k/r 口腔位置；每日泡腦子建立音節過濾器；跟讀 Kazuma 核心 30 短句並通過手機語音辨識及格測試（未穩前不排死板長計畫）。',
+        exitCriteria: '瀏覽器／手機語音辨識 (id-ID) 能正確打出自己朗讀的 5 句核心短句，口腔肌肉適應輕彈 r 與喉塞 -k。',
+        targetView: 'ultralearning-view',
+        targetSub: 'soak'
+      },
+      {
+        id: 'w2',
+        weeks: '第 2 週',
+        module: '1 天極簡文法 ＋ 12 句碰撞假人 DNA 解剖',
+        methods: '執行馬斯克五步減法砍除複雜環綴；1 天搞懂 SVO+D-M、免變位三時態、tidak/bukan 與零倒裝疑問；解剖 Tim Ferriss 12 金句並立起 Tammet 50 功能骨架詞。',
+        exitCriteria: '能不看筆記說出 12 金句結構斷層，並用清野孝彌「狀態句（A=B）」與 50 骨架詞自由組句。',
+        targetView: 'skeleton-view',
+        targetSub: 'ferriss12'
+      },
+      {
+        id: 'w3',
+        weeks: '第 3 週',
+        module: '20 核心動詞裂變與高頻語文區塊（Chunks）封裝',
+        methods: '在語塊替換工作台結合 20 動詞與黃金起手式；建立「週一至週六內容型推進、週日骨牌緩衝日」防崩潰節奏。',
+        exitCriteria: '能反射輸出 30–50 個核心短句與起手式區塊，並啟動五維瓶頸雷達單點鑽研。',
+        targetView: 'skeleton-view',
+        targetSub: 'workbench'
+      },
+      {
+        id: 'w4_5',
+        weeks: '第 4–5 週',
+        module: '逆翻譯寫作試金石與 AI 預編輯防錯閉環',
+        methods: '啟動 Kazuma「逆翻譯」與清野孝彌「口說筆記式寫作」；每日透過 AI 階段 B 預編輯降維與 Tammet 三步防錯閉環（遮蔽朗讀 20 遍）。',
+        exitCriteria: '能不依賴中式逐字直譯寫出 100–200 字印尼語生活短文／口說稿，主動攔截母語直譯陷阱。',
+        targetView: 'output-drill-view',
+        targetSub: 'revtrans'
+      },
+      {
+        id: 'w6_7',
+        weeks: '第 6–7 週',
+        module: '高強度開口實戰、精神年齡迂迴與 3 秒問答流',
+        methods: '執行 8 大多輪情境對話與每日散步「3 秒暫停問答音檔連播」；遇不會生詞善用 10 歲精神年齡與狀態句迂迴溝通不斷線。',
+        exitCriteria: '能維持 15 分鐘日常情境對話不斷線，聽懂 Baku 與 Santai 常見口語切換。',
+        targetView: 'sentences-view',
+        targetSub: 'conversation'
+      },
+      {
+        id: 'w8_9',
+        weeks: '第 8–9 週',
+        module: '9 秒千層派單字爆破與 1 秒提取／單語字典切換',
+        methods: '連續 10 天一輪執行「9 秒四步極速刷詞流」；將新活詞替換進熟練短句，搭配閉卷視覺記憶 SRS 鎖定易忘詞。',
+        exitCriteria: '核心詞彙達「1 秒內想起詞義」標準，並能開始看懂單語印尼文極簡釋義（Kamus Monolingual）。',
+        targetView: 'skeleton-view',
+        targetSub: 'mille9s'
+      },
+      {
+        id: 'w10_11',
+        weeks: '第 10–11 週',
+        module: '熟悉劇情雙語平行閱讀、報紙 3+ 法則與重疊朗讀',
+        methods: '進行《小王子》與都市故事零字典平行閱讀、報紙 3+ 高頻活詞獵捕，搭配 Kazuma「重疊練習（Overlapping）」同步跟音朗讀與 WPM 測速。',
+        exitCriteria: '印尼語閱讀速度邁向 180–240+ WPM，無須腦內中譯即可直接掌握段落畫面與情緒。',
+        targetView: 'reading-view',
+        targetSub: 'parallel'
+      },
+      {
+        id: 'w12_13',
+        weeks: '第 12–13 週',
+        module: '50% 無字幕原聲娛樂解鎖、費曼驗收與長青維護',
+        methods: '通過「50% 原文理解度檢測」正式解鎖無字幕印尼影視／Vlog；完成費曼白板直覺驗收，轉入每週 30 分鐘低強度長青維護模式。',
+        exitCriteria: '不靠中文字幕能聽懂半數以上原聲生活影音，建立終身不退化的印尼語程序記憶與專屬語料庫。',
+        targetView: 'ultralearning-view',
+        targetSub: 'feynman'
+      }
+    ],
+
+    // 6.2 Cross-Source Methodology Conflict Resolution Matrix
+    conflictMatrix: [
+      {
+        conflict: '1. 逐字對照解剖 vs. 嚴禁母語直譯',
+        sides: 'Tim Ferriss 主張「嚴格字對字連字號直譯」解剖 12 句 ↔ Tammet、龍飛虎、清野孝彌皆嚴禁逐字直譯與中文仲介思考。',
+        resolution: '【解剖階段用顯微鏡，輸出階段忘掉直譯】字對字對齊僅限第 1–2 天初學新結構時使用，目的是親眼看清中印結構斷層（如無 is、無「把」、D-M 後置）而對中式直譯徹底死心；進入第 3 週後閱讀與開口強制切斷中文仲介，直接綁定五感意象與聲音！'
+      },
+      {
+        conflict: '2. 第 1 天就開口實戰 vs. 沉默期泡腦子',
+        sides: 'Benny Lewis、Scott Young 主張第 1 天直接開口 ↔ 龍飛虎主張先泡腦子調頻、Kazuma 主張先背熟 30 核心短句。',
+        resolution: '【短句為盾，聽覺為矛——雙軌並行】第 1 天開口絕非零準備瞎聊，而是像清野孝彌帶講稿當導覽志工一樣，帶著「30 核心短句＋狀態句 A=B」上場拿成就感，同時利用通勤刷牙零碎時間「泡腦子」調校聽覺過濾器！'
+      },
+      {
+        conflict: '3. 極限高強度衝刺 vs. 允許失敗與膩了就換',
+        sides: '《超速學習》《馬斯克原理》強調反帕金森死線與高強度鑽研 ↔ 清野孝彌強調「週日緩衝日」、粂原圭太郎強調「1 分鐘啟動、膩了就換」。',
+        resolution: '【戰術區塊極度專注，戰略排程留安全邊際】單次 25–50 分鐘練習或 9 秒刷詞保持高專注與壞消息即時糾錯；但每週排程強制預留「週日骨牌緩衝日」與休養保護盾，防止單日中斷引發骨牌式全盤放棄！'
+      },
+      {
+        conflict: '4. 看原聲影視學外語的時機之爭',
+        sides: '大眾推崇看無字幕影集自然習得 ↔ 清野孝彌警告初學者看原聲劇高達 i+10 只會製造挫敗噪音。',
+        resolution: '【50% 原文理解率雙軌切換線】初學期看印尼影視應開母語字幕，僅用來欣賞語調旋律與捕捉高頻短句；唯有透過骨架詞與 9 秒千層派累積 1,000–3,000 詞、並通過本站「50% 無字幕理解度檢測」後，才移除字幕作為主力聽力強化教材！'
+      }
+    ]
   }
 };
 

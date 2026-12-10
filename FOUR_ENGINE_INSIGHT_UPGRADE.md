@@ -55,3 +55,4 @@
 5. `node scripts/test_ultra.mjs` — 50 骨架、20 動詞、平行閱讀、報紙 3+ 過濾與遊戲化果汁驗證
 6. `node scripts/test_sentence_first.mjs` — 短句優先 30/300/3,000+ 課綱、SM-2 SRS 與 8 大模式驗證
 7. `node scripts/test_four_engine.mjs` — 四引擎白痴指數、報紙活詞匯入工作台閉環、嚴格三步閉書驗證、費曼蘇格拉底白板、八角四階段旅程、巴托四型玩家與 AI 六紅線 Linter 全量驗證
+8. `node scripts/test_nine_source.mjs` — 九大來源大一統驗證（Tim Ferriss 12 句碰撞假人解剖、清野孝彌狀態句 A=B 與 9 秒千層派 `<1 秒` 提取、單語 Kamus ID、龍飛虎泡腦子六階段與 50% 無字幕門檻、Kazuma 重疊朗讀 WPM 與逆翻譯 20 遍朗讀、週日骨牌緩衝日免扣卡連勝銜接、粂原圭太郎 1 分鐘啟動與極限小抄、13 週螺旋藍圖與四大衝突協調矩陣、AI 三階協作指令閉環）

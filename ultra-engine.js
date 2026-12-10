@@ -67,7 +67,20 @@
       questionBook: [],          // [{ id, question, answer, visualHook }]
       feynmanTopicId: 'feyn-01',
       feynmanSubmissions: {},    // { "feyn-01": { text, passed, missing, at } }
-      errorLog: []               // [{ at, category, trap, userRaw }] telemetry history
+      errorLog: [],              // [{ at, category, trap, userRaw }] telemetry history
+      // Nine-Source Cross-Domain Synthesis Persisted State
+      ferrissMastered: [],       // [1..12] Tim Ferriss 12 Deconstruction Dozen sentences mastered
+      milleLayers: 0,            // 0..10 Mille-Feuille 10-day high-speed sweep layers completed
+      oneSecWords: [],           // IDs of words/chunks recalled in <= 1.4s (sub-1-sec recall gate)
+      bestWpm: 0,                // Best Indonesian reading speed WPM
+      overlapCompleted: [],      // Completed Kazuma Overlapping sync-read paragraph keys
+      revTransCompleted: {},     // { "rt-01": { reps: 20, done: true } }
+      soakStage: 1,              // 1..6 Lonsdale Brain-Soaking current physiological stage
+      asrPassedIds: [],          // Seino ASR practical speech pass gate IDs
+      mediaQuizAnswers: {},      // { 0: "pickedOpt" } 50% subtitle-free unlock gate
+      weekExitChecks: {},        // { "w1": true } 13-week spiral roadmap exit criteria
+      habitStackChecks: {},      // { "ha1": true } Kumehara daily habit anchors
+      pledge: null               // { toDo, notToDo, vision, cheatSheet }
     };
   }
 
@@ -277,6 +290,9 @@
 
     // Chapter 5 AI Prompt Studio & 6-Red-Line Linter + Local 3-Step Simulator
     aiModeId: 'corrective_3step',
+    aiPipelineStage: 'stage_a_xray',
+    aiFerrissIdx: 10,        // default sentence #11 ("Saya akan memberikannya kepada dia besok.")
+    aiCustomSceneZh: '我將在下週一向客戶簡報本季行銷計畫。',
     linterInput: '',
     linterReport: null,
     simIdx: 0,
@@ -285,6 +301,41 @@
     simDraft3: '',
     simDiag: null,
     simVerify3: null,
+
+    // Nine-Source Runtime UI States
+    ferrissShowXray: true,   // Conflict #1 toggle: Day-1 word-by-word X-ray vs Week-3 direct intuition
+    ferrissShowUpgrade: true,
+    milleRunning: false,
+    milleIdx: 0,
+    milleSec: 0,             // 0..9 seconds within current card
+    milleTimer: null,
+    milleMonoMode: false,    // Monolingual Indonesian dictionary toggle (Kamus Bahasa Indonesia)
+    milleQuizMode: false,    // 1-second lightning recall check mode
+    milleQuizIdx: 0,
+    milleQuizShownAt: 0,
+    milleQuizMsg: '',
+
+    // Reading Overlapping & WPM Speedometer
+    wpmRunning: false,
+    wpmStartedAt: 0,
+    wpmLastResult: null,
+    overlapPlaying: false,
+
+    // Reverse Translation & 20x Oral Muscle Counter
+    revIdx: 0,
+    revShowPreEdit: false,
+    revDraft: '',
+    revResult: null,
+
+    // Brain-Soaking, ASR Pass Gate & 3-Sec Pause Q&A Audio Loop
+    soakStreamId: 'soak-01',
+    asrGateIdx: 0,
+    asrLastTranscript: '',
+    asrLastOk: null,
+    pauseLoopRunning: false,
+    pauseLoopIdx: 0,
+    pauseLoopPhase: '',
+    pauseLoopTimer: null,
 
     // Octalysis Gamification: TTFW 90s First-Win + CD3 Sentence Sandbox + Combo Flow
     ttfwStep: 1,             // 1: Listen | 2: Read Skeleton | 3: Speak & Win
@@ -669,6 +720,121 @@
     };
   }
 
+  // ==========================================================================
+  // Nine-Source Pure Algorithms
+  // (1-Sec Recall Gate, WPM Speedometer, Reverse Translation Evaluator,
+  //  Content-Based Progress Metrics, Sunday Buffer Domino Check, AI 3-Stage Prompts)
+  // ==========================================================================
+  function evaluateOneSecRecall(card, pickedMeaning, elapsedMs) {
+    if (!card) return { ok: false, withinOneSec: false, elapsedSec: 0 };
+    const expected = ui.milleMonoMode ? card.monoId : card.zh;
+    const ok = pickedMeaning === expected;
+    const safeMs = Math.max(50, Number(elapsedMs) || 9999);
+    // Account for ~450ms human pointer click motor time around 1.0s cognitive retrieval threshold
+    const withinOneSec = ok && safeMs <= 1500;
+    const elapsedSec = Number((safeMs / 1000).toFixed(2));
+    if (withinOneSec && !state.oneSecWords.includes(card.id)) {
+      state.oneSecWords.push(card.id);
+      saveState();
+    }
+    return { ok, withinOneSec, elapsedSec };
+  }
+
+  function calculateReadingWpm(text, elapsedMs) {
+    const words = (String(text || '').trim().match(/\S+/g) || []).length;
+    const minutes = Math.max(0.05, (Number(elapsedMs) || 1000) / 60000);
+    const wpm = Math.min(600, Math.max(20, Math.round(words / minutes)));
+    if (wpm > (state.bestWpm || 0)) {
+      state.bestWpm = wpm;
+      saveState();
+    }
+    const tier = wpm >= 240 ? '🔥 母語高中生級流暢掃讀 (240+ WPM)'
+      : wpm >= 170 ? '⚡ 突破母語仲介門檻 (170–239 WPM)'
+      : '🌱 起步解碼期（持續刷 9 秒千層派將詞義提取壓進 1 秒內！）';
+    return { words, wpm, bestWpm: state.bestWpm, tier };
+  }
+
+  function evaluateReverseTranslation(item, rawAttempt) {
+    const cleaned = normIndo(rawAttempt);
+    if (!cleaned) {
+      return { score: 0, matched: [], missing: item?.keywords || [], passed: false };
+    }
+    const matched = [];
+    const missing = [];
+    for (const kwSpec of (item?.keywords || [])) {
+      const alts = kwSpec.split('|').map(x => normIndo(x));
+      if (alts.some(a => cleaned.includes(a))) matched.push(alts[0]);
+      else missing.push(alts[0]);
+    }
+    const score = item?.keywords?.length ? Math.round((matched.length / item.keywords.length) * 100) : 100;
+    return {
+      score,
+      matched,
+      missing,
+      passed: score >= 70
+    };
+  }
+
+  function isSundayBufferDay(now = Date.now()) {
+    return new Date(now).getDay() === 0;
+  }
+
+  function getContentProgressSummary() {
+    const completedUnits =
+      (state.ferrissMastered?.length || 0) +
+      (state.masteredSkeleton?.length || 0) +
+      (state.fissionPracticed?.length || 0) +
+      (state.outputLocked?.length || 0) +
+      (state.microCompleted?.length || 0) +
+      Object.values(state.revTransCompleted || {}).filter(x => x?.done).length;
+    return {
+      completedUnits,
+      oneSecWordCount: state.oneSecWords?.length || 0,
+      milleLayers: state.milleLayers || 0,
+      bestWpm: state.bestWpm || 0,
+      asrPassed: state.asrPassedIds?.length || 0,
+      sundayBufferActive: isSundayBufferDay()
+    };
+  }
+
+  function compileAiThreeStagePrompt(stageId = ui.aiPipelineStage) {
+    const dozen = data?.nineSource?.deconstructionDozen || [];
+    const picked = dozen[ui.aiFerrissIdx] || dozen[10] || { id: 'Saya akan memberikannya kepada dia besok.', engRef: "I'm going to give it to him tomorrow." };
+    const sceneZh = ui.aiCustomSceneZh || '我將在下週一向客戶簡報本季行銷計畫。';
+
+    if (stageId === 'stage_a_xray') {
+      return [
+        '請充當頂級的「印漢對比語言學家」，列出 Tim Ferriss 的 12 個印尼語（Bahasa Indonesia）核心碰撞假人結構句（以 apel 蘋果與 Budi 為假人名詞）。',
+        '要求在每一句印尼語（並附日常口語 Santai 對照）下方：',
+        '1. 標註嚴格「字對字對齊（使用連字號 - 連接，絕對不要意譯）」的繁體中文直譯；',
+        '2. 一針見血指出這句話在中文／英文與印尼語對比中，語序（D-M 後置、零 be 動詞、無「把」字句）、代詞（kita vs kami、-nya）與時態（免變位體貌詞）上最核心的語法斷層陷阱；',
+        '3. 給出一個將假人名詞替換為「現代台印職場高頻場景」的對照升級例句。',
+        '（注意：此字對字顯微鏡僅供我在第 1 天看透結構差異而對中式直譯徹底死心，請勿堆砌罕見書面同義詞。）'
+      ].join('\n');
+    }
+
+    if (stageId === 'stage_b_preedit') {
+      return [
+        '我正在練習結合清野孝彌「精神年齡 10 歲母語預編輯法」與 Tim Ferriss「12 金句模塊替換法」進行印尼語口語／口說筆記寫作。',
+        `- 我選定的印尼語 12 金句鋼骨是：「${picked.id}」（對應原結構：${picked.engRef}）`,
+        `- 我想表達的真實生活／職場中文念頭是：「${sceneZh}」`,
+        '',
+        '請嚴格依序執行以下四步（遵守馬斯克壞話優先原則，禁止空洞讚美）：',
+        '1. 【母語預編輯降維】：先將我原本複雜的中文念頭，改寫為「10 歲精神年齡、結構極簡清晰」的短句或狀態句（A=B）；',
+        '2. 【中式直譯診斷】：若我自行試寫了印尼語，請一針見血抓出任何母語直譯痕跡（如誤加 adalah、D-M 顛倒、誤用 tidak+名詞）；',
+        '3. 【鋼骨 vs 零件標註】：給出最道地的印尼語表達，並清楚標註哪些是「不可動的語法骨架」、哪些是「可自由替換的語塊零件」；',
+        '4. 【母語同義換句＋閉書驗收】：提供另外 2 個符合雅加達母語者習慣的日常同義換句（Baku 與 Santai 各一），並在最後要求我「遮住螢幕憑記憶重新輸出一次」才算完成！'
+      ].join('\n');
+    }
+
+    return [
+      '請擔任我的「Tammet 三步防錯 × 清野孝彌散步語音通話印尼語教練」（嚴格遵守六大防錯紅線：追求真實勝過討好、零空洞加分讚美、严控 i+1 已知骨架）：',
+      '1. 每次請用繁體中文給我 1 個雅加達真實生活或職場微情境（不要給我任何印尼語提示），等我開口或打字回答；',
+      '2. 收到我的回答後，立刻以客觀遙測指出我的語序、詞綴或中式直譯盲點，並給出最自然的日常口語（Santai）與標準語（Baku）對照；',
+      '3. 【強制閉環】：請立刻要求我「關掉／不看螢幕，憑記憶大聲朗讀道地句子（目標累積 20 遍口腔肌肉記憶）並重述一遍給你確認」，在我完成無提示複述前，絕對不要進入下一題！'
+    ].join('\n');
+  }
+
   function renderTtfwCard() {
     const mount = document.getElementById('ttfw-first-win-root');
     if (!mount) return;
@@ -834,20 +1000,30 @@
     const masteredCount = state.masteredSkeleton.length;
     const fts = data.fourEngine?.forwardTests || [];
     const ftDone = Object.keys(state.forwardTested || {}).length;
+    const ferrissDone = (state.ferrissMastered || []).length;
     const tabs = [
+      { id: 'ferriss12', label: `🔬 12句碰撞假人解剖 (${ferrissDone}/12)` },
+      { id: 'statefirst', label: '⚖️ 1天極簡文法＆狀態句 A=B' },
       { id: 'forward', label: `🔮 學前預測盲測 (${ftDone}/${fts.length})` },
       { id: 'aha', label: '💡 5 名詞頓悟實驗' },
       { id: 'skeleton50', label: `🦴 50 高頻骨架詞 (${masteredCount}/50)` },
       { id: 'reflex', label: '⚡ 條件反射抽測' },
-      { id: 'verbs20', label: '☢️ 20 核心動詞核裂變' },
-      { id: 'workbench', label: `🛠️ 起手式替換工作台 (${state.harvestedLiveWords.length} 活詞)` },
-      { id: 'sandbox', label: '🧩 自由造句沙盒 (CD3)' },
-      { id: 'chunks', label: '🧱 24 黃金語塊圖鑑' },
-      { id: 'speed60', label: '⏱️ 60秒裂變極速賽' }
+      { id: 'verbs20', label: '☢️ 20 核心動詞裂變' },
+      { id: 'workbench', label: `🛠️ 起手式工作台 (${state.harvestedLiveWords.length} 活詞)` },
+      { id: 'mille9s', label: `🍰 9秒千層派刷詞 (Lv.${state.milleLayers}/10)` },
+      { id: 'sandbox', label: '🧩 自由造句沙盒' },
+      { id: 'chunks', label: '🧱 24 黃金語塊' },
+      { id: 'speed60', label: '⏱️ 60秒極速賽' }
     ];
 
     let body = '';
-    if (ui.skTab === 'forward') {
+    if (ui.skTab === 'ferriss12') {
+      body = renderFerrissDozen();
+    } else if (ui.skTab === 'statefirst') {
+      body = renderStateSentenceFirst();
+    } else if (ui.skTab === 'mille9s') {
+      body = renderMilleFeuille9s();
+    } else if (ui.skTab === 'forward') {
       body = renderForwardTesting();
     } else if (ui.skTab === 'aha') {
       body = renderAhaExperiment();
@@ -976,6 +1152,207 @@
         }).join('')}
         <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
           <button type="button" class="ultra-btn primary" data-sk-tab="skeleton50">預測暖身完畢 → 進入 50 高頻骨架詞 →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFerrissDozen() {
+    const list = data.nineSource?.deconstructionDozen || [];
+    const doneCount = (state.ferrissMastered || []).length;
+    return `
+      <div class="ultra-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.65rem;margin-bottom:0.85rem;">
+          <div style="max-width:680px;">
+            <span class="ultra-pill warning">🔬 三重骨架第 1 層 · Tim Ferriss「12 句碰撞假人解構法 (Deconstruction Dozen)」</span>
+            <h3 style="margin-top:0.4rem;">只用「蘋果 (apel)」與「布迪 (Budi)」，1 天逆向解剖印尼語 7 大語法支柱！</h3>
+            <p class="ultra-card-sub" style="margin:0;">
+              <strong>⚖️ 衝突協調邊界（解剖用顯微鏡，輸出忘掉直譯）：</strong>第 1 天開啟「字對字連字號直譯」是為了親眼看清中印結構斷層（零 be 動詞、無「把」字句、所有格後置、數量詞免重疊）而徹底對中式直譯死心；掌握後請一鍵切換至「直接語感模式」與「職場高階替換」！
+            </p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="ultra-btn ${ui.ferrissShowXray ? 'primary' : ''}" data-act="toggle-ferriss-xray">
+              ${ui.ferrissShowXray ? '🔬 字對字顯微鏡：開啟中（Day 1 解剖）' : '🧠 直接語感模式：已切斷直譯（Week 3+）'}
+            </button>
+            <button type="button" class="ultra-btn ${ui.ferrissShowUpgrade ? 'accent' : ''}" data-act="toggle-ferriss-upgrade">
+              ${ui.ferrissShowUpgrade ? '💼 隱藏職場升級句' : '💼 顯示職場高階替換'}
+            </button>
+          </div>
+        </div>
+
+        <div class="skeleton-grid">
+          ${list.map(item => {
+            const mastered = state.ferrissMastered.includes(item.no);
+            return `
+              <article class="skeleton-card ${mastered ? 'mastered' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+                  <span class="ultra-pill purple">#${item.no} · ${esc(item.pillar)}</span>
+                  <button type="button" class="ultra-btn" data-ultra-say="${esc(item.id.split(' (')[0])}">🔊</button>
+                </div>
+                <div style="font-size:1.12rem;font-weight:900;color:var(--primary);margin-top:0.2rem;">${esc(item.id)}</div>
+                <div style="font-size:0.84rem;font-weight:700;color:var(--accent);">🗣️ 口語：${esc(item.santai)} ｜ <small style="color:var(--text-muted);">原句: ${esc(item.engRef)}</small></div>
+                ${ui.ferrissShowXray ? `
+                  <div class="skeleton-reflex">🔬 <strong>字對字對齊：</strong>${esc(item.wordByWord)}</div>
+                  <div class="skeleton-trap">⚡ ${esc(item.trap)}</div>
+                ` : ''}
+                ${ui.ferrissShowUpgrade ? `
+                  <div class="skeleton-example" data-ultra-say="${esc(item.workplaceUpgrade.id)}" title="點擊朗讀職場高階替換句">
+                    <strong>💼 職場同構替換：🔊 ${esc(item.workplaceUpgrade.id)}</strong>
+                    <small>${esc(item.workplaceUpgrade.zh)}</small>
+                  </div>
+                ` : ''}
+                <div class="skeleton-actions">
+                  <button type="button" class="ultra-btn ${mastered ? 'success' : ''}" data-toggle-ferriss="${item.no}">
+                    ${mastered ? '✓ 已看透此結構' : '標記已解剖掌握'}
+                  </button>
+                  <button type="button" class="ultra-btn" data-ferriss-to-ai="${item.no - 1}">🤖 送入 AI 替換陪練</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+        <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <span class="ultra-pill success">已解剖掌握 ${doneCount} / 12 條印尼語底層 DNA</span>
+          <button type="button" class="ultra-btn primary" data-sk-tab="statefirst">下一步：三重骨架第 3 層「狀態句優先 A=B」→</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStateSentenceFirst() {
+    const lab = data.nineSource?.stateSentenceLab;
+    if (!lab) return '';
+    return `
+      <div class="ultra-card">
+        <span class="ultra-pill success">⚖️ 清野孝彌鐵則一：1 天內學完印尼語極簡核心文法（切忌把文法讀到把熱情讀死！）</span>
+        <h3 style="margin-top:0.4rem;">踢足球只需知道不能用手：印尼語上場實戰僅需這 4 條鐵則</h3>
+        <div class="fe-dual-list" style="margin-bottom:1.1rem;">
+          ${lab.oneDayRules.map(r => `
+            <div class="fe-prune-panel emphasize">
+              <strong style="color:var(--text-main);">${esc(r.title)}</strong>
+              <p style="margin:0.35rem 0;font-size:0.86rem;color:var(--success);font-weight:700;">✅ 保留上場：${esc(r.keep)}</p>
+              <small style="color:var(--text-muted);">✂️ ${esc(r.cut)}</small>
+            </div>
+          `).join('')}
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border-color);margin:1rem 0;" />
+        <span class="ultra-pill purple">🧠 三重骨架第 3 層 · 狀態句優先策略 (A = B) × 10 歲精神年齡降維</span>
+        <h3 style="margin-top:0.4rem;">開口不卡頓神技：把複雜動作句降維成「零 be 動詞狀態句（A ＝ B）」！</h3>
+        <p class="ultra-card-sub">清野孝彌指出：初學者開口當機，是因為想用「幼兒園詞彙講出 30 歲大人的複雜動作句」！印尼語連英文的 am/is/are 都不用寫，只要把念頭轉成<strong>「主題 A ＋ 狀態形容詞 B」</strong>，第 1 天就能流暢表達立場：</p>
+
+        ${lab.conversions.map(c => `
+          <div class="guess-card">
+            <div style="font-size:0.84rem;color:var(--text-muted);">${esc(c.complexZh)}</div>
+            <div style="font-size:0.9rem;font-weight:800;color:var(--purple);margin:0.3rem 0;">⤵️ ${esc(c.mentalAgeZh)}</div>
+            <div class="aha-sentence-row">
+              <div>
+                <div class="aha-sentence-id">${highlightSkeletonTokens(c.stateId)}</div>
+                <div class="aha-sentence-zh">💡 ${esc(c.actionCompare)}</div>
+              </div>
+              <div style="display:flex;gap:0.35rem;">
+                <button type="button" class="ultra-btn primary" data-ultra-say="${esc(c.stateId)}">🔊 朗讀</button>
+                <button type="button" class="ultra-btn" data-add-srs="st:${esc(c.stateId)}" data-srs-front="${esc(c.mentalAgeZh)}" data-srs-back="${esc(c.stateId)}" data-srs-note="${esc(c.actionCompare)}">+ SRS</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderMilleFeuille9s() {
+    const deck = data.nineSource?.milleFeuilleDeck || [];
+    if (!deck.length) return '';
+    const cur = deck[ui.milleIdx % deck.length] || deck[0];
+    const stepPhase = ui.milleSec < 2 ? 1 : ui.milleSec < 4 ? 2 : ui.milleSec < 6 ? 3 : 4;
+
+    if (ui.milleQuizMode) {
+      const qCard = deck[ui.milleQuizIdx % deck.length] || deck[0];
+      const correctText = ui.milleMonoMode ? qCard.monoId : qCard.zh;
+      const distractors = deck
+        .filter(d => d.id !== qCard.id)
+        .slice(0, 8)
+        .sort((a, b) => a.id.localeCompare(b.id))
+        .slice(0, 3)
+        .map(d => ui.milleMonoMode ? d.monoId : d.zh);
+      const opts = [correctText, ...distractors].sort((a, b) => a.localeCompare(b));
+
+      return `
+        <div class="ultra-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <span class="ultra-pill warning">⚡ 清野孝彌「1 秒內想起詞義」閃電提取檢核（270 WPM 閱讀提速門檻）</span>
+            <div style="display:flex;gap:0.4rem;">
+              <button type="button" class="ultra-btn ${ui.milleMonoMode ? 'accent' : ''}" data-act="toggle-mille-mono">
+                ${ui.milleMonoMode ? '🇮🇩 單語印尼文釋義測驗中' : '🇹🇼 切換印尼文單語字典測驗'}
+              </button>
+              <button type="button" class="ultra-btn" data-act="exit-mille-quiz">返回 9 秒千層派刷詞</button>
+            </div>
+          </div>
+          <p class="ultra-card-sub">若母語者認字需 0.2 秒、初學者需 1 秒以上，讀長文會慢 5 倍！請在看到詞組瞬間<strong>「1 秒內」</strong>反射點選正確含義（已達標 1 秒提取：<strong>${state.oneSecWords.length} / ${deck.length}</strong> 詞）：</p>
+          <div class="srs-card-box">
+            <div style="font-size:1.8rem;font-weight:900;color:var(--primary);margin-bottom:0.85rem;">${esc(qCard.word)}</div>
+            <div class="guess-options" style="flex-direction:column;max-width:540px;margin:0 auto;">
+              ${opts.map(opt => `
+                <button type="button" class="ultra-choice-btn" data-mille-qpick="${esc(opt)}">
+                  <strong>${esc(opt)}</strong>
+                </button>
+              `).join('')}
+            </div>
+            ${ui.milleQuizMsg ? `<p style="margin:0.75rem 0 0;font-weight:800;color:var(--primary);">${esc(ui.milleQuizMsg)}</p>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="ultra-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
+          <div style="max-width:650px;">
+            <span class="ultra-pill accent">🍰 清野孝彌鐵則五 · 9 秒千層派記憶法（一對一高頻語塊 × 單語字典切換）</span>
+            <h3 style="margin-top:0.4rem;">不查、不停、不糾結！每詞 9 秒四步極速滲透（目前已刷第 ${state.milleLayers} / 10 層千層派）</h3>
+            <p class="ultra-card-sub" style="margin:0;">每個詞僅花 9 秒走完「①看拼字 → ②模仿發音 → ③對上一對一意思 → ④掃過例句」自動跳下一張！連續刷滿 10 層，記憶如千層派般從「好像看過」進化為「0.5 秒直接懂」：</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="ultra-btn ${ui.milleMonoMode ? 'accent' : ''}" data-act="toggle-mille-mono">
+              ${ui.milleMonoMode ? '🇮🇩 單語字典模式 (Kamus ID)' : '🇮🇩 切換單語印尼文解釋'}
+            </button>
+            <button type="button" class="ultra-btn warning" data-act="start-mille-quiz">⚡ 測驗「1 秒內提取」(${state.oneSecWords.length}/${deck.length})</button>
+          </div>
+        </div>
+
+        <div class="reading-protocol-bar">
+          <div class="protocol-step ${stepPhase === 1 ? 'active' : stepPhase > 1 ? 'done' : ''}">0–2s ① 看清拼字音節</div>
+          <div class="protocol-step ${stepPhase === 2 ? 'active' : stepPhase > 2 ? 'done' : ''}">2–4s ② 模仿開口發音</div>
+          <div class="protocol-step ${stepPhase === 3 ? 'active' : stepPhase > 3 ? 'done' : ''}">4–6s ③ 對上一對一詞義</div>
+          <div class="protocol-step ${stepPhase === 4 ? 'active' : ''}">6–9s ④ 掃過真實例句</div>
+        </div>
+
+        <div class="srs-card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
+            <span class="ultra-pill purple">${esc(cur.type)} · 第 ${(ui.milleIdx % deck.length) + 1} / ${deck.length} 詞</span>
+            <span class="ultra-pill ${ui.milleRunning ? 'warning' : ''}" id="fe-mille-clock">⏱️ 本卡計時：${ui.milleSec} / 9 秒</span>
+          </div>
+          <div style="font-size:1.9rem;font-weight:900;color:var(--primary);">${esc(cur.word)}</div>
+          <div style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.65rem;">音節：${esc(cur.syl)}</div>
+
+          <div style="padding:0.75rem 1rem;background:var(--surface);border:1.5px solid var(--border-color);border-radius:10px;max-width:560px;margin:0 auto 0.75rem;">
+            ${ui.milleMonoMode
+              ? `<div style="font-size:1.05rem;font-weight:800;color:var(--accent);">🇮🇩 Kamus ID：${esc(cur.monoId)}</div><small style="color:var(--text-muted);">（用簡單印尼語直接理解新詞＝外語獨立思考里程碑！）</small>`
+              : `<div style="font-size:1.15rem;font-weight:900;color:var(--text-main);">🎯 一對一核心義：${esc(cur.zh)}</div><small style="color:var(--text-muted);">🇮🇩 單語解釋預覽：${esc(cur.monoId)}</small>`
+            }
+          </div>
+
+          <div style="font-size:0.98rem;font-weight:800;color:var(--text-main);">${highlightSkeletonTokens(cur.exId)}</div>
+          <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.9rem;">${esc(cur.exZh)}</div>
+
+          <div style="display:flex;justify-content:center;gap:0.55rem;flex-wrap:wrap;">
+            <button type="button" class="ultra-btn primary" data-act="mille-toggle">
+              ${ui.milleRunning ? '⏸️ 暫停 9 秒極速流' : '▶️ 啟動 9 秒千層派自動極速流'}
+            </button>
+            <button type="button" class="ultra-btn" data-ultra-say="${esc(cur.word + '. ' + cur.exId)}">🔊 發音</button>
+            <button type="button" class="ultra-btn" data-act="mille-next">下一張 (不糾結秒過) →</button>
+          </div>
         </div>
       </div>
     `;
@@ -1444,14 +1821,16 @@
     if (!mount || !data) return;
 
     const modes = [
-      { id: 'parallel', label: '📘 動作 A：雙語平行神作（防查字典猜詞）' },
-      { id: 'micro', label: '🌱 動作 B：降維微故事（高重複語序本能化）' },
-      { id: 'news', label: '📰 動作 C：印尼新聞 3+ 高頻詞自動過濾器' }
+      { id: 'parallel', label: '📘 動作 A：雙語平行＆重疊朗讀 WPM' },
+      { id: 'micro', label: '🌱 動作 B：降維微故事（語序本能化）' },
+      { id: 'news', label: '📰 動作 C：報紙 3+ 活詞過濾器' },
+      { id: 'soak', label: `🎧 動作 D：泡腦子六階調頻＆50%無字幕門檻 (S${state.soakStage}/6)` }
     ];
 
     let body = '';
     if (ui.readMode === 'parallel') body = renderParallelReader();
     else if (ui.readMode === 'micro') body = renderMicroStories();
+    else if (ui.readMode === 'soak') body = renderBrainSoakingLab();
     else body = renderNewsFilter();
 
     mount.innerHTML = `
@@ -1639,10 +2018,13 @@
 
             <div class="read-aloud-bar">
               <div>
-                <strong>🗣️ 步驟 4：大聲朗讀兩遍驗收（已完成 ${readPasses} / 2 遍）</strong>
-                <div style="font-size:0.84rem;color:var(--text-muted);">第 1 遍跟著語音唸出節奏，第 2 遍看著原文流暢盲讀！</div>
+                <strong>🗣️ 步驟 4：大聲朗讀兩遍 ＋ Kazuma「重疊練習（Overlapping）」（已完成 ${readPasses} / 2 遍）</strong>
+                <div style="font-size:0.84rem;color:var(--text-muted);">重疊練習：按下「🎧 同步重疊跟讀」在音檔播放的<strong>同一秒同步開口跟著唸</strong>，將聽、說、讀三感官壓縮合一！</div>
               </div>
               <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button type="button" class="ultra-btn accent" data-overlap-say="${esc(para.id)}" data-overlap-key="${passKey}">
+                  🎧 啟動 Kazuma 同步重疊朗讀 ${state.overlapCompleted.includes(passKey) ? '✓' : ''}
+                </button>
                 <button type="button" class="ultra-btn success" data-read-aloud-pass="${passKey}">
                   ${readPasses >= 2 ? '🎉 本段已完成 2 遍朗讀 (+1)' : `✓ 完成第 ${readPasses + 1} 遍大聲朗讀`}
                 </button>
@@ -1651,8 +2033,145 @@
                 ` : ''}
               </div>
             </div>
+
+            <div class="fe-struggle-banner" style="margin-top:0.85rem;margin-bottom:0;">
+              <div>
+                <strong>⚡ 清野孝彌「閱讀速率 WPM 測速儀」（目標從 120 邁向 200–270 WPM · 最佳紀錄：${state.bestWpm || 0} WPM）</strong>
+                <div style="font-size:0.81rem;color:var(--text-muted);">按下開始計時 → 不在腦內翻成中文字，直接順著印尼語原文抓意象讀完本段 → 按結束計算 WPM！</div>
+                ${ui.wpmLastResult ? `<div style="margin-top:0.35rem;font-size:0.86rem;font-weight:900;color:var(--primary);">📊 本段實測：${ui.wpmLastResult.wpm} WPM（共 ${ui.wpmLastResult.words} 詞）· ${esc(ui.wpmLastResult.tier)}</div>` : ''}
+              </div>
+              <div>
+                ${!ui.wpmRunning
+                  ? `<button type="button" class="ultra-btn primary" data-act="wpm-start">⏱️ 開始本段 WPM 測速</button>`
+                  : `<button type="button" class="ultra-btn warning" data-wpm-stop="${esc(para.id)}">⏹️ 我讀完了！結算 WPM</button>`
+                }
+              </div>
+            </div>
           </div>
         ` : ''}
+      </div>
+    `;
+  }
+
+  function renderBrainSoakingLab() {
+    const bs = data.nineSource?.brainSoaking;
+    if (!bs) return '';
+    const curStream = bs.soakStreams.find(s => s.id === ui.soakStreamId) || bs.soakStreams[0];
+    const gateItem = bs.speechPassGates[ui.asrGateIdx % bs.speechPassGates.length] || bs.speechPassGates[0];
+    const pauseItem = bs.threeSecPauseDeck[ui.pauseLoopIdx % bs.threeSecPauseDeck.length] || bs.threeSecPauseDeck[0];
+
+    const mediaTotal = bs.mediaUnlockQuiz.length;
+    const mediaCorrect = bs.mediaUnlockQuiz.filter((q, idx) => state.mediaQuizAnswers[idx] === q.ans).length;
+    const mediaAnswered = Object.keys(state.mediaQuizAnswers || {}).length;
+    const mediaPct = mediaAnswered > 0 ? Math.round((mediaCorrect / mediaTotal) * 100) : 0;
+
+    return `
+      <div class="ultra-card">
+        <span class="ultra-pill accent">🎧 第 3 章 · 龍飛虎「泡腦子（Brain Soaking）」六階段聽覺過濾器 × 大腦盒子五感直連</span>
+        <h3 style="margin-top:0.4rem;">徹底擺脫「外語聾子」：嚴禁看中文字幕，只聽旋律節奏＋想像五感畫面！</h3>
+        <p class="ultra-card-sub">母語者看到火龍果是「五感意象 → 聲音」，低效學習者卻是「意象 → 中文字 → 翻譯成印尼文（雙重轉譯卡頓）」！選一段純印尼語音流閉眼浸泡，標記你目前達到的生理調頻階段：</p>
+
+        <div class="fe-journey-stepper" style="grid-template-columns:repeat(auto-fit,minmax(165px,1fr));">
+          ${bs.sixStages.map(st => `
+            <button type="button" class="fe-journey-step ${state.soakStage === st.stage ? 'current' : ''}" style="text-align:left;cursor:pointer;" data-pick-soak-stage="${st.stage}">
+              <div style="font-weight:900;color:var(--text-main);margin-bottom:0.2rem;">${esc(st.title)} ${state.soakStage >= st.stage ? '✓' : ''}</div>
+              <div style="font-size:0.77rem;color:var(--text-muted);line-height:1.45;">${esc(st.desc)}</div>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="ultra-subtabs" style="margin-top:0.8rem;margin-bottom:0.8rem;">
+          ${bs.soakStreams.map(s => `
+            <button type="button" class="ultra-subtab-btn ${s.id === curStream.id ? 'active' : ''}" data-pick-soak-stream="${s.id}">
+              ${esc(s.title.split('（')[0])}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="sandbox-live-stage">
+          <div style="font-weight:800;color:var(--purple);font-size:0.9rem;margin-bottom:0.65rem;">${esc(curStream.imageryBox)}</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="ultra-btn primary" data-ultra-say="${esc(curStream.audioScript)}">🔊 閉眼純音頻泡腦子（1.0x 原生旋律）</button>
+            <button type="button" class="ultra-btn" data-ultra-slow="${esc(curStream.audioScript)}">🐢 0.72x 音節邊界切分聆聽</button>
+          </div>
+          <details style="margin-top:0.65rem;font-size:0.84rem;color:var(--text-muted);">
+            <summary style="cursor:pointer;font-weight:700;">👁️ 泡完 3 遍後才可點開檢視印尼語音節原文（無中文逐字翻譯，防大腦盒子退化）</summary>
+            <div style="margin-top:0.45rem;font-weight:800;color:var(--text-main);line-height:1.6;">${highlightSkeletonTokens(curStream.audioScript)}</div>
+          </details>
+        </div>
+      </div>
+
+      <div class="ultra-card">
+        <span class="ultra-pill success">🎙️ 清野孝彌鐵則二 · 手機語音辨識實戰及格門檻 ＆ 卡拉 OK 口腔肌肉訓練</span>
+        <h3 style="margin-top:0.4rem;">拒絕完美主義拖延：只要語音辨識聽得懂，發音即達實戰及格線！（已過關 ${state.asrPassedIds.length}/${bs.speechPassGates.length}）</h3>
+        <p class="ultra-card-sub">「你能準確發出的音，才是你能聽取的音！」像唱卡拉 OK 抓換氣與節奏（練到舌尖與臉部微痠代表新神經迴路建立中），點擊收音測試系統能否辨識出目標句：</p>
+
+        <div class="output-prompt-box" data-no-indo-tip="1">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+            <span class="ultra-pill accent">及格檢測 #${(ui.asrGateIdx % bs.speechPassGates.length) + 1} · 口腔重點：${esc(gateItem.focus)}</span>
+            <button type="button" class="ultra-btn" data-act="next-asr-gate">換下一句 ↻</button>
+          </div>
+          <div style="font-size:1.25rem;font-weight:900;color:var(--primary);margin:0.45rem 0 0.2rem;">${esc(gateItem.target)}</div>
+          <div style="font-size:0.88rem;color:var(--text-muted);">${esc(gateItem.zh)}</div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+            <button type="button" class="ultra-btn" data-ultra-say="${esc(gateItem.target)}">🔊 先聽母語卡拉 OK 節奏</button>
+            <button type="button" class="ultra-btn primary mic-btn ${ui.outRecording ? 'recording' : ''}" data-act="run-asr-gate">
+              ${ui.outRecording ? '⏹️ 停止收音' : '🎙️ 開口實測語音辨識及格線 (id-ID)'}
+            </button>
+            <button type="button" class="ultra-btn success" data-act="manual-pass-asr">✓ 我已用手機鍵盤語音實測通過</button>
+          </div>
+          ${ui.asrLastTranscript ? `
+            <div style="margin-top:0.65rem;font-size:0.88rem;font-weight:800;color:${ui.asrLastOk ? 'var(--success)' : 'var(--warning)'};">
+              ${ui.asrLastOk ? '✅ 實戰及格通過！' : '↻ 差一點點（注意重音與字尾收音）：'} 系統聽見「${esc(ui.asrLastTranscript)}」
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="fe-struggle-banner" style="margin-bottom:0;">
+          <div>
+            <strong>🚶 粂原圭太郎 × 清野孝彌「3 秒暫停問答錄音連播器」（邊走路／捂耳製造聽覺違和感）</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted);">自動循環：唸中文提問 → <strong>停頓 3 秒讓你捂住耳朵或邊走邊搶答</strong> → 播道地印尼語正解！目前題目：${esc(pauseItem.qZh)}</div>
+            ${ui.pauseLoopPhase ? `<div style="font-size:0.85rem;font-weight:900;color:var(--purple);margin-top:0.25rem;">${esc(ui.pauseLoopPhase)}</div>` : ''}
+          </div>
+          <button type="button" class="ultra-btn ${ui.pauseLoopRunning ? 'warning' : 'accent'}" data-act="toggle-3s-loop">
+            ${ui.pauseLoopRunning ? '⏹️ 停止 3 秒問答連播' : '▶️ 啟動 3 秒暫停問答連播'}
+          </button>
+        </div>
+      </div>
+
+      <div class="ultra-card">
+        <span class="ultra-pill warning">🎬 衝突協調第 4 點 · 原聲影視「50% 無字幕理解率」雙軌解鎖檢測儀</span>
+        <h3 style="margin-top:0.4rem;">現在該關掉中文字幕看印尼劇／YouTube 了嗎？（目前實測理解率：${mediaPct}%）</h3>
+        <p class="ultra-card-sub">
+          ${mediaPct >= 50
+            ? '🎉 <strong>已達 ≥ 50% 門檻！</strong>你可以正式關掉中文字幕看印尼 Vlog／影集作為主力聽力強化材料！'
+            : '🛡️ <strong>未滿 50% 前保護策略（防 i+10 挫敗）：</strong>看印尼影視請先開母語字幕「僅欣賞語調與抓熟識短句」，主力先刷 50 骨架＋9 秒千層派！'}
+        </p>
+        ${bs.mediaUnlockQuiz.map((mq, idx) => {
+          const picked = state.mediaQuizAnswers[idx];
+          return `
+            <div class="guess-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+                <strong>${esc(mq.q)}</strong>
+                <button type="button" class="ultra-btn primary" data-ultra-say="${esc(mq.audio)}">🔊 盲聽無字幕原音</button>
+              </div>
+              <div class="guess-options">
+                ${mq.opts.map(opt => {
+                  let cls = '';
+                  if (picked) {
+                    if (opt === mq.ans) cls = 'correct';
+                    else if (opt === picked) cls = 'wrong';
+                  }
+                  return `
+                    <button type="button" class="ultra-choice-btn ${cls}" data-media-qidx="${idx}" data-media-opt="${esc(opt)}">
+                      ${esc(opt)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
       </div>
     `;
   }
@@ -1963,8 +2482,11 @@
     const mount = document.getElementById('output-drill-view-root');
     if (!mount || !data) return;
 
+    const revList = data.nineSource?.reverseTranslationLab || [];
+    const revDone = Object.values(state.revTransCompleted || {}).filter(x => x?.done).length;
     const tabs = [
       { id: 'loop', label: `🎤 嚴格三步防錯閉環 (${state.outputLocked.length}/${data.outputScenarios.length})` },
+      { id: 'revtrans', label: `✍️ 逆翻譯寫作＆20遍朗讀 (${revDone}/${revList.length})` },
       { id: 'drill', label: `🎯 Direct-Then-Drill 瓶頸鑽研庫 (${data.bottleneckDrills.length} 大戰術)` }
     ];
 
@@ -1988,7 +2510,7 @@
           </div>
         </div>
         ${renderBottleneckRadarCard()}
-        ${ui.outTab === 'loop' ? renderClosedLoopTrainer() : renderBottleneckDrills()}
+        ${ui.outTab === 'loop' ? renderClosedLoopTrainer() : ui.outTab === 'revtrans' ? renderReverseTranslationLab() : renderBottleneckDrills()}
       </div>
     `;
   }
@@ -2211,6 +2733,74 @@
     `;
   }
 
+  function renderReverseTranslationLab() {
+    const list = data.nineSource?.reverseTranslationLab || [];
+    if (!list.length) return '';
+    const cur = list[ui.revIdx % list.length] || list[0];
+    const rec = state.revTransCompleted[cur.id] || { reps: 0, done: false };
+
+    return `
+      <div class="ultra-card">
+        <span class="ultra-pill purple">✍️ 第 4.1 & 4.3 章 · Kazuma「逆翻譯」× 清野孝彌「寫作即高速口說試金石」× Tammet 20 遍朗讀</span>
+        <h3 style="margin-top:0.4rem;">口說其實就是高速寫作：先降維母語精神年齡，再用區塊堆疊逆翻譯！</h3>
+        <p class="ultra-card-sub">口說靠氣勢能蒙混過關，但<strong>寫作是最誠實的試金石</strong>！不必糾結完美拼字，當作「口說筆記」直接堆疊已知語塊；卡住時點開「10 歲精神年齡母語預編輯」，對照批改後<strong>關掉文字大聲朗讀滿 20 遍</strong>壓進潛意識：</p>
+
+        <div class="ultra-subtabs" style="margin-top:0;margin-bottom:0.9rem;">
+          ${list.map((it, idx) => `
+            <button type="button" class="ultra-subtab-btn ${idx === (ui.revIdx % list.length) ? 'active' : ''}" data-pick-rev="${idx}">
+              #${idx + 1} ${esc(it.title.split('：')[1] || it.title)} ${state.revTransCompleted[it.id]?.done ? '✅' : ''}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="output-prompt-box" data-no-indo-tip="1">
+          <span class="ultra-pill accent">${esc(cur.title)}</span>
+          <div class="output-prompt-zh" style="font-size:1.08rem;">「${esc(cur.zhOriginal)}」</div>
+          <button type="button" class="ultra-btn" data-act="toggle-rev-preedit">
+            ${ui.revShowPreEdit ? '🙈 隱藏預編輯提示' : '🧠 卡住了？先看清野孝彌「10 歲精神年齡母語預編輯降維」'}
+          </button>
+          ${ui.revShowPreEdit ? `<div style="margin-top:0.55rem;font-weight:800;color:var(--purple);font-size:0.92rem;">${esc(cur.preEditedZh)}</div>` : ''}
+        </div>
+
+        <textarea id="fe-rev-textarea" class="output-textarea" placeholder="把寫作當成口說筆記（邊寫邊小聲唸出來刺激三感官），試著把上面那段話翻回印尼語區塊...">${esc(ui.revDraft)}</textarea>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.55rem;">
+          <button type="button" class="ultra-btn primary" data-act="check-revtrans">🔍 對照母語原文批改逆翻譯</button>
+        </div>
+
+        ${ui.revResult ? `
+          <div class="diagnosis-box">
+            <strong>📡 逆翻譯區塊命中率：${ui.revResult.score}% ${ui.revResult.passed ? '（核心區塊架構完整！）' : '（發現詞彙／區塊缺口，正是寫作試金石的價值！）'}</strong>
+            ${ui.revResult.missing.length ? `<div style="font-size:0.86rem;color:var(--warning);font-weight:700;">🔧 可補上的道地積木區塊：${ui.revResult.missing.map(m => `<code>${esc(m)}</code>`).join('、')}</div>` : ''}
+            <div class="diagnosis-trap">⚠️ ${esc(cur.trapNote)}</div>
+            <div class="diagnosis-ref">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                <div>
+                  <span class="ultra-pill success">🇮🇩 道地母語原文對照</span>
+                  <div style="font-size:1.05rem;font-weight:900;margin-top:0.35rem;color:var(--text-main);line-height:1.55;">${highlightSkeletonTokens(cur.targetId)}</div>
+                </div>
+                <div style="display:flex;gap:0.35rem;">
+                  <button type="button" class="ultra-btn primary" data-ultra-say="${esc(cur.targetId)}">🔊 聽語流</button>
+                  <button type="button" class="ultra-btn" data-ultra-slow="${esc(cur.targetId)}">🐢 慢速</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="read-aloud-bar">
+              <div>
+                <strong>🎙️ Tammet 階段 C：閉書口腔肌肉朗讀 20 遍計數器（目前累計：${rec.reps} / 20 遍）</strong>
+                <div style="font-size:0.82rem;color:var(--text-muted);">每不看文字大聲流暢唸完 5 遍點擊一次「+5 遍」，滿 20 遍徹底內化為高速口說直覺！</div>
+              </div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button type="button" class="ultra-btn accent" data-rev-rep="${cur.id}" data-rep-add="1">+1 遍朗讀</button>
+                <button type="button" class="ultra-btn success" data-rev-rep="${cur.id}" data-rep-add="5">+5 遍閉書朗讀 🔥</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
   // ==========================================================================
   // VIEW 4: STAGE 0 METALEARNING & ULTRALEARNING DASHBOARD (#ultralearning-view-root)
   // ==========================================================================
@@ -2242,17 +2832,20 @@
     if (!mount || !data) return;
 
     const dueCount = getDueSrsCards().length;
+    const weekDone = Object.values(state.weekExitChecks || {}).filter(Boolean).length;
     const tabs = [
-      { id: 'planner', label: '✂️ 減法地圖＆白痴指數裁剪' },
-      { id: 'srs', label: `🧠 閉卷 SRS＆問題筆記本 (${dueCount} 到期)` },
-      { id: 'feynman', label: '🧑‍🏫 費曼白板＆八角動機艙' },
-      { id: 'ai-prompt', label: '🤖 AI Prompt 六紅線遙測艙' },
-      { id: 'timer', label: '⏱️ 專注區塊計時器' },
-      { id: 'audit', label: '📋 九大原則＆A/B 實驗室' }
+      { id: 'roadmap13w', label: `🌀 13週螺旋藍圖＆衝突協調 (${weekDone}/8)` },
+      { id: 'planner', label: '✂️ 減法地圖＆白痴指數' },
+      { id: 'timer', label: '⚡ 1分鐘成癮啟動＆小抄' },
+      { id: 'srs', label: `🧠 閉卷 SRS＆問題筆記本 (${dueCount})` },
+      { id: 'feynman', label: '🧑‍🏫 費曼白板＆八角動機' },
+      { id: 'ai-prompt', label: '🤖 AI 三階指令＆六紅線艙' },
+      { id: 'audit', label: '📋 九大原則＆A/B 實驗' }
     ];
 
     let body = '';
-    if (ui.ultraTab === 'planner') body = renderMetalearningPlanner();
+    if (ui.ultraTab === 'roadmap13w') body = render13WeekAndConflicts();
+    else if (ui.ultraTab === 'planner') body = renderMetalearningPlanner();
     else if (ui.ultraTab === 'timer') body = renderFocusTimer();
     else if (ui.ultraTab === 'srs') body = renderSrsDeck();
     else if (ui.ultraTab === 'feynman') body = renderFeynmanAndOctalysisStudio();
@@ -2434,17 +3027,97 @@
     `;
   }
 
+  function render13WeekAndConflicts() {
+    const ns = data.nineSource;
+    if (!ns) return '';
+    const cp = getContentProgressSummary();
+
+    return `
+      <div class="ultra-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+          <div>
+            <span class="ultra-pill success">📊 清野孝彌「內容型目標進度條」× 鐵則三「週日骨牌失敗緩衝日」</span>
+            <h3 style="margin-top:0.35rem;">拒絕「每天坐滿 30 分鐘」的假努力：越專注完成內容，越快贏回自由時間！</h3>
+          </div>
+          <span class="ultra-pill ${cp.sundayBufferActive ? 'warning' : 'accent'}">
+            ${cp.sundayBufferActive ? '🛡️ 今日為週日骨牌緩衝日（自由補進度或無罪惡感休養！）' : '🗓️ 週一～週六推進日（週日自動享有免費骨牌緩衝保護）'}
+          </span>
+        </div>
+
+        <div class="fe-kpi-grid">
+          <div class="fe-kpi-box highlight">
+            <small style="font-weight:800;color:var(--success);">📦 已攻克內容單元總數</small>
+            <div class="fe-kpi-num">${cp.completedUnits} <small style="font-size:0.82rem;">單元／句組</small></div>
+            <small style="color:var(--text-muted);">12金句 + 50骨架 + 20動詞 + 閉環輸出 + 逆翻譯</small>
+          </div>
+          <div class="fe-kpi-box">
+            <small style="font-weight:800;color:var(--primary);">⚡ 1 秒內閃電提取詞數</small>
+            <div class="fe-kpi-num">${cp.oneSecWordCount} <small style="font-size:0.82rem;">詞 (千層派 Lv.${cp.milleLayers}/10)</small></div>
+            <small style="color:var(--text-muted);">逼近母語者 0.2–1.0 秒直覺反應</small>
+          </div>
+          <div class="fe-kpi-box">
+            <small style="font-weight:800;color:var(--accent);">📖 最佳無中譯閱讀速率</small>
+            <div class="fe-kpi-num">${cp.bestWpm || '—'} <small style="font-size:0.82rem;">WPM</small></div>
+            <small style="color:var(--text-muted);">語音辨識實戰及格：${cp.asrPassed}/5 關</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="ultra-card">
+        <span class="ultra-pill purple">🌀 第 6.1 章 · 九大來源收斂「13 週（3 個月）螺旋式實戰課表與過關檢核」</span>
+        <h3 style="margin-top:0.4rem;">從零基礎「泡腦子＋12 句解剖」到第 13 週「無字幕原聲解鎖」完整路徑</h3>
+        <p class="ultra-card-sub">點擊右側按鈕可直接跳轉該週對應的本站實戰工具；達成「階段過關檢核標準（Exit Criteria）」即可勾選推進：</p>
+
+        ${ns.thirteenWeekBlueprint.map(wk => {
+          const checked = !!state.weekExitChecks[wk.id];
+          return `
+            <div class="sprint-day-row ${checked ? 'checked' : ''}" style="align-items:flex-start;">
+              <label style="display:flex;align-items:flex-start;gap:0.65rem;cursor:pointer;flex:1;">
+                <input type="checkbox" data-week-exit="${wk.id}" ${checked ? 'checked' : ''} style="margin-top:0.3rem;" />
+                <div>
+                  <div><span class="ultra-pill accent" style="margin-right:0.4rem;">${esc(wk.weeks)}</span><strong>${esc(wk.module)}</strong></div>
+                  <div style="font-size:0.85rem;color:var(--text-main);margin-top:0.3rem;line-height:1.5;">🛠️ <strong>執行整合：</strong>${esc(wk.methods)}</div>
+                  <div style="font-size:0.83rem;color:var(--success);font-weight:700;margin-top:0.2rem;">🏁 過關檢核：${esc(wk.exitCriteria)}</div>
+                </div>
+              </label>
+              <button type="button" class="ultra-btn primary" data-week-go-view="${wk.targetView}" data-week-go-sub="${wk.targetSub}">直達工具 →</button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="ultra-card">
+        <span class="ultra-pill warning">⚖️ 第 6.2 章 · 跨來源四大方法論表面衝突協調與適用邊界矩陣</span>
+        <h3 style="margin-top:0.4rem;">為什麼大師主張看似相反？因為它們分別掌管「不同階段與不同認知目標」！</h3>
+        <div class="fe-dual-list">
+          ${ns.conflictMatrix.map(cm => `
+            <div class="fe-prune-panel emphasize">
+              <strong style="color:var(--primary);font-size:0.96rem;">${esc(cm.conflict)}</strong>
+              <p style="margin:0.35rem 0;font-size:0.83rem;color:var(--text-muted);">${esc(cm.sides)}</p>
+              <div style="font-size:0.86rem;font-weight:700;color:var(--text-main);line-height:1.55;">✅ ${esc(cm.resolution)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   function renderFocusTimer() {
     const presets = [
+      { min: 1, label: '⚡ 1 分鐘勞動興奮啟動', desc: '粂原圭太郎《成癮式學習法》核心：人類是「先動起來大腦才分泌多巴胺」！只做 60 秒立刻破除拖延！' },
       { min: 5, label: '🚀 5 分鐘啟動法則', desc: '對抗拖延！告訴自己只練 5 分鐘就好，輕鬆跨過啟動阻力。' },
       { min: 10, label: '🧠 10 分鐘費曼掙扎計時', desc: '遇到長難句或語法卡關時，強迫自己先推敲 10 分鐘不偷看答案！' },
       { min: 25, label: '🍅 25 分鐘番茄鐘', desc: '高度專注 25 分鐘（關閉手機與通知），休息 5 分鐘。' },
       { min: 50, label: '🔥 50 分鐘深度區塊', desc: 'Ultralearning 黃金區塊：前 20 分閱讀輸入、後 30 分開口輸出與鑽研！' }
     ];
+    const hacks = data.nineSource?.addictionHacks;
+    const pledge = state.pledge || hacks?.defaultPledge || { toDo: '', notToDo: '', vision: '', cheatSheet: '' };
+
     return `
       <div class="ultra-card" style="text-align:center;">
-        <h3 style="justify-content:center;">⏱️ Ultralearning 專注力區塊計時器</h3>
-        <p class="ultra-card-sub">建議學習高難度平行閱讀解碼或三步造句時選擇安靜環境；做機械式跟讀或 SRS 閃卡時可在微吵咖啡廳保持高喚醒度。</p>
+        <span class="ultra-pill warning">🔥 第 5 章 · 粂原圭太郎《成癮式學習法》「投入大於效率」× 勞動興奮啟動器</span>
+        <h3 style="justify-content:center;margin-top:0.4rem;">⏱️ 1 分鐘勞動興奮啟動 ＆ 深度專注區塊計時器</h3>
+        <p class="ultra-card-sub">別當不斷換教材的「學習方法收藏家」！沒動力時直接點<strong>「⚡ 1 分鐘勞動興奮啟動」</strong>，也可以邊走路邊唸或躲進無誘惑狹窄角落啟動<strong>彩色浴效應</strong>。</p>
         <div class="ultra-subtabs" style="justify-content:center;margin-bottom:0.8rem;">
           ${presets.map(p => `
             <button type="button" class="ultra-subtab-btn ${ui.timerMode === p.min ? 'active' : ''}" data-timer-preset="${p.min}">
@@ -2458,11 +3131,53 @@
         </p>
         <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;">
           <button type="button" class="ultra-btn primary" data-act="timer-toggle">
-            ${ui.timerRunning ? '⏸️ 暫停計時' : '▶️ 開始專注區塊'}
+            ${ui.timerRunning ? '⏸️ 暫停計時' : '▶️ 立即啟動多巴胺專注'}
           </button>
           <button type="button" class="ultra-btn" data-act="timer-reset">🔄 重設</button>
         </div>
       </div>
+
+      ${hacks ? `
+        <div class="ultra-card">
+          <h3>🔗 日常習慣堆疊掛載點（清野孝彌同時推進多語的時間駭客）</h3>
+          <p class="ultra-card-sub">不用戒手機，而是把手機設為印尼語，並將聽讀直接掛在每天必定發生的生理習慣後面：</p>
+          ${hacks.habitAnchors.map(ha => `
+            <div class="sprint-day-row ${state.habitStackChecks[ha.id] ? 'checked' : ''}">
+              <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;flex:1;">
+                <input type="checkbox" data-habit-check="${ha.id}" ${state.habitStackChecks[ha.id] ? 'checked' : ''} />
+                <span><strong>${esc(ha.trigger)} → </strong>${esc(ha.action)}</span>
+              </label>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="ultra-card">
+          <h3>📝 成癮承諾三欄（要做 ／ 決定不做 ／ 實現畫面）＆ 極限一頁小抄濃縮器</h3>
+          <p class="ultra-card-sub">粂原圭太郎發現「做一頁極限小抄」強迫大腦在有限空間提煉最核心重點，做完小抄的瞬間其實就已經全學會了！</p>
+          <div style="display:grid;gap:0.65rem;">
+            <div>
+              <label style="font-size:0.84rem;font-weight:800;color:var(--success);">✅ 要做的內容型目標 (To-Do)：</label>
+              <input type="text" id="fe-pledge-todo" value="${esc(pledge.toDo)}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border-color);border-radius:8px;background:var(--background);color:var(--text-main);box-sizing:border-box;" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem;font-weight:800;color:var(--primary);">✂️ 為省出時間決定不做的事 (Not-To-Do)：</label>
+              <input type="text" id="fe-pledge-nottodo" value="${esc(pledge.notToDo)}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border-color);border-radius:8px;background:var(--background);color:var(--text-main);box-sizing:border-box;" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem;font-weight:800;color:var(--accent);">🌟 13 週後目標實現的具象五感畫面 (Vision)：</label>
+              <input type="text" id="fe-pledge-vision" value="${esc(pledge.vision)}" style="width:100%;padding:0.55rem 0.8rem;border:1.5px solid var(--border-color);border-radius:8px;background:var(--background);color:var(--text-main);box-sizing:border-box;" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem;font-weight:800;color:var(--purple);">📄 我的極限一頁救命小抄（只准留最關鍵的 6 條印尼語公式！）：</label>
+              <textarea id="fe-pledge-cheatsheet" class="output-textarea" style="min-height:125px;">${esc(pledge.cheatSheet)}</textarea>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <button type="button" class="ultra-btn primary" data-act="save-pledge">💾 儲存成癮承諾與極限小抄</button>
+              <span id="fe-pledge-msg" style="font-size:0.84rem;font-weight:800;color:var(--success);"></span>
+            </div>
+          </div>
+        </div>
+      ` : ''}
     `;
   }
 
@@ -2752,6 +3467,44 @@
           <span id="fe-copy-prompt-msg" style="font-size:0.84rem;font-weight:800;color:var(--success);align-self:center;"></span>
         </div>
       </div>
+
+      ${data.nineSource?.aiThreeStagePipeline ? `
+        <div class="ultra-card">
+          <span class="ultra-pill accent">🧬 第 4.3 章 · Tim Ferriss × 清野孝彌 × Tammet「AI 三階協作指令閉環」</span>
+          <h3 style="margin-top:0.35rem;">從第 1 天「12 句 DNA X 光解剖」到日常「母語預編輯替換」與「散步 20 遍語音閉環」</h3>
+          <div class="ultra-subtabs" style="margin-top:0;margin-bottom:0.8rem;">
+            ${data.nineSource.aiThreeStagePipeline.map(st => `
+              <button type="button" class="ultra-subtab-btn ${ui.aiPipelineStage === st.id ? 'active' : ''}" data-pick-ai-pipeline="${st.id}">
+                ${esc(st.badge.split('（')[0])} · ${esc(st.title.slice(0, 16))}...
+              </button>
+            `).join('')}
+          </div>
+          ${(() => {
+            const curPipe = data.nineSource.aiThreeStagePipeline.find(x => x.id === ui.aiPipelineStage) || data.nineSource.aiThreeStagePipeline[0];
+            const dozen = data.nineSource.deconstructionDozen || [];
+            const pipePrompt = compileAiThreeStagePrompt(curPipe.id);
+            return `
+              <div style="padding:0.7rem 0.95rem;background:var(--background);border-left:4px solid var(--accent);border-radius:8px;font-size:0.85rem;margin-bottom:0.7rem;">
+                <strong>${esc(curPipe.badge)} — ${esc(curPipe.title)}</strong><br/>
+                <span style="color:var(--text-muted);">${esc(curPipe.boundaryRule)}</span>
+              </div>
+              ${curPipe.id === 'stage_b_preedit' ? `
+                <div style="display:grid;gap:0.5rem;margin-bottom:0.7rem;">
+                  <select id="fe-pipe-ferriss-select" style="padding:0.5rem 0.75rem;border:1.5px solid var(--border-color);border-radius:8px;background:var(--surface);color:var(--text-main);font-weight:700;">
+                    ${dozen.map((d, idx) => `<option value="${idx}" ${idx === ui.aiFerrissIdx ? 'selected' : ''}>#${d.no} 鋼骨：${esc(d.id)} (${esc(d.engRef)})</option>`).join('')}
+                  </select>
+                  <input type="text" id="fe-pipe-scene-input" value="${esc(ui.aiCustomSceneZh)}" placeholder="輸入你想表達的真實生活／職場中文句子..." style="padding:0.55rem 0.8rem;border:1.5px solid var(--border-color);border-radius:8px;background:var(--surface);color:var(--text-main);" />
+                </div>
+              ` : ''}
+              <textarea id="fe-pipe-prompt-box" class="fe-prompt-code" style="min-height:155px;" readonly>${esc(pipePrompt)}</textarea>
+              <div style="margin-top:0.55rem;display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="ultra-btn primary" data-act="copy-pipeline-prompt">📋 一鍵複製此階段 AI 協作指令</button>
+                <span id="fe-copy-pipe-msg" style="font-size:0.84rem;font-weight:800;color:var(--success);"></span>
+              </div>
+            `;
+          })()}
+        </div>
+      ` : ''}
 
       <div class="ultra-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
@@ -3885,6 +4638,354 @@
         renderUltralearningView();
         return;
       }
+
+      // =====================================================================
+      // Nine-Source Interactive Controls (Ferriss 12, Mille-Feuille 9s,
+      // Overlapping & WPM, Brain-Soaking/ASR/3s Loop/50% Media, Reverse Trans,
+      // 13-Week Roadmap, Addiction Pledge & AI 3-Stage Pipeline)
+      // =====================================================================
+      if (t.closest('[data-act="toggle-ferriss-xray"]')) {
+        ui.ferrissShowXray = !ui.ferrissShowXray;
+        renderSkeletonView();
+        return;
+      }
+      if (t.closest('[data-act="toggle-ferriss-upgrade"]')) {
+        ui.ferrissShowUpgrade = !ui.ferrissShowUpgrade;
+        renderSkeletonView();
+        return;
+      }
+      const toggleFerriss = t.closest('[data-toggle-ferriss]');
+      if (toggleFerriss) {
+        const no = Number(toggleFerriss.getAttribute('data-toggle-ferriss'));
+        const i = state.ferrissMastered.indexOf(no);
+        if (i >= 0) state.ferrissMastered.splice(i, 1);
+        else {
+          state.ferrissMastered.push(no);
+          rewardPoints(10, { category: 'skeleton' });
+        }
+        saveState();
+        renderSkeletonView();
+        return;
+      }
+      const ferrissToAi = t.closest('[data-ferriss-to-ai]');
+      if (ferrissToAi) {
+        ui.aiFerrissIdx = Number(ferrissToAi.getAttribute('data-ferriss-to-ai')) || 0;
+        ui.aiPipelineStage = 'stage_b_preedit';
+        ui.ultraTab = 'ai-prompt';
+        if (typeof window.indoSwitchView === 'function') window.indoSwitchView('ultralearning-view');
+        renderUltralearningView();
+        return;
+      }
+
+      // 9-Second Mille-Feuille High-Speed Blitz & 1-Second Recall Gate
+      if (t.closest('[data-act="toggle-mille-mono"]')) {
+        ui.milleMonoMode = !ui.milleMonoMode;
+        if (ui.milleQuizMode) ui.milleQuizShownAt = Date.now();
+        renderSkeletonView();
+        return;
+      }
+      if (t.closest('[data-act="mille-toggle"]')) {
+        const deck = data.nineSource?.milleFeuilleDeck || [];
+        if (ui.milleRunning) {
+          clearInterval(ui.milleTimer);
+          ui.milleRunning = false;
+        } else if (deck.length) {
+          ui.milleRunning = true;
+          speakId(deck[ui.milleIdx % deck.length].word, false);
+          ui.milleTimer = setInterval(() => {
+            ui.milleSec++;
+            if (ui.milleSec === 2) {
+              const c = deck[ui.milleIdx % deck.length];
+              if (c) speakId(c.word, false);
+            } else if (ui.milleSec === 6) {
+              const c = deck[ui.milleIdx % deck.length];
+              if (c) speakId(c.exId, false);
+            }
+            if (ui.milleSec >= 9) {
+              ui.milleSec = 0;
+              ui.milleIdx++;
+              if (ui.milleIdx % deck.length === 0) {
+                state.milleLayers = Math.min(10, (state.milleLayers || 0) + 1);
+                rewardPoints(25, { category: 'skeleton', chargeChest: true });
+                saveState();
+              }
+            }
+            renderSkeletonView();
+          }, 1000);
+        }
+        renderSkeletonView();
+        return;
+      }
+      if (t.closest('[data-act="mille-next"]')) {
+        const deck = data.nineSource?.milleFeuilleDeck || [];
+        ui.milleSec = 0;
+        ui.milleIdx++;
+        if (deck.length && ui.milleIdx % deck.length === 0) {
+          state.milleLayers = Math.min(10, (state.milleLayers || 0) + 1);
+          rewardPoints(20, { category: 'skeleton', chargeChest: true });
+          saveState();
+        }
+        if (deck.length) speakId(deck[ui.milleIdx % deck.length].word, false);
+        renderSkeletonView();
+        return;
+      }
+      if (t.closest('[data-act="start-mille-quiz"]')) {
+        clearInterval(ui.milleTimer);
+        ui.milleRunning = false;
+        ui.milleQuizMode = true;
+        ui.milleQuizIdx = 0;
+        ui.milleQuizMsg = '';
+        ui.milleQuizShownAt = Date.now();
+        renderSkeletonView();
+        return;
+      }
+      if (t.closest('[data-act="exit-mille-quiz"]')) {
+        ui.milleQuizMode = false;
+        ui.milleQuizMsg = '';
+        renderSkeletonView();
+        return;
+      }
+      const milleQPick = t.closest('[data-mille-qpick]');
+      if (milleQPick && ui.milleQuizMode) {
+        const deck = data.nineSource?.milleFeuilleDeck || [];
+        const card = deck[ui.milleQuizIdx % deck.length];
+        const elapsed = Date.now() - (ui.milleQuizShownAt || Date.now());
+        const res = evaluateOneSecRecall(card, milleQPick.getAttribute('data-mille-qpick'), elapsed);
+        if (res.withinOneSec) {
+          ui.milleQuizMsg = `⚡ ${res.elapsedSec} 秒瞬間提取成功（已列入 <1 秒直覺詞庫）！`;
+          rewardPoints(8, { category: 'skeleton', combo: 2 });
+        } else if (res.ok) {
+          ui.milleQuizMsg = `✓ 答對（耗時 ${res.elapsedSec} 秒），繼續刷千層派壓進 1 秒內！`;
+        } else {
+          ui.milleQuizMsg = `↻ 答錯沒關係，不糾結！再刷幾層千層派自然會滲透！`;
+          window.IndoGameJuice?.SoundJuice?.error?.();
+        }
+        ui.milleQuizIdx++;
+        ui.milleQuizShownAt = Date.now();
+        renderSkeletonView();
+        return;
+      }
+
+      // Kazuma Overlapping & Seino WPM Speedometer
+      const overlapBtn = t.closest('[data-overlap-say]');
+      if (overlapBtn) {
+        const txt = overlapBtn.getAttribute('data-overlap-say');
+        const key = overlapBtn.getAttribute('data-overlap-key');
+        speakId(txt, false);
+        if (key && !state.overlapCompleted.includes(key)) {
+          state.overlapCompleted.push(key);
+          rewardPoints(15, { category: 'reading', chargeChest: true });
+          saveState();
+        }
+        renderReadingView();
+        return;
+      }
+      if (t.closest('[data-act="wpm-start"]')) {
+        ui.wpmRunning = true;
+        ui.wpmStartedAt = Date.now();
+        ui.wpmLastResult = null;
+        renderReadingView();
+        return;
+      }
+      const wpmStopBtn = t.closest('[data-wpm-stop]');
+      if (wpmStopBtn && ui.wpmRunning) {
+        const elapsed = Math.max(1500, Date.now() - (ui.wpmStartedAt || Date.now()));
+        ui.wpmRunning = false;
+        ui.wpmLastResult = calculateReadingWpm(wpmStopBtn.getAttribute('data-wpm-stop'), elapsed);
+        rewardPoints(12, { category: 'reading' });
+        renderReadingView();
+        return;
+      }
+
+      // Brain-Soaking, ASR Pass Gate, 3-Sec Pause Loop & 50% Media Gate
+      const soakStageBtn = t.closest('[data-pick-soak-stage]');
+      if (soakStageBtn) {
+        state.soakStage = Number(soakStageBtn.getAttribute('data-pick-soak-stage')) || 1;
+        saveState();
+        renderReadingView();
+        return;
+      }
+      const soakStreamBtn = t.closest('[data-pick-soak-stream]');
+      if (soakStreamBtn) {
+        ui.soakStreamId = soakStreamBtn.getAttribute('data-pick-soak-stream');
+        renderReadingView();
+        return;
+      }
+      if (t.closest('[data-act="next-asr-gate"]')) {
+        ui.asrGateIdx++;
+        ui.asrLastTranscript = '';
+        ui.asrLastOk = null;
+        renderReadingView();
+        return;
+      }
+      if (t.closest('[data-act="manual-pass-asr"]')) {
+        const gates = data.nineSource?.brainSoaking?.speechPassGates || [];
+        const g = gates[ui.asrGateIdx % gates.length];
+        if (g && !state.asrPassedIds.includes(g.id)) {
+          state.asrPassedIds.push(g.id);
+          rewardPoints(15, { category: 'output' });
+          saveState();
+        }
+        ui.asrLastTranscript = g ? g.target : '已實測通過';
+        ui.asrLastOk = true;
+        renderReadingView();
+        return;
+      }
+      if (t.closest('[data-act="run-asr-gate"]')) {
+        const gates = data.nineSource?.brainSoaking?.speechPassGates || [];
+        const g = gates[ui.asrGateIdx % gates.length];
+        startVoiceInput(
+          (transcript) => {
+            ui.asrLastTranscript = transcript;
+            const targetWords = normIndo(g?.target || '').split(' ').filter(Boolean);
+            const spokenNorm = normIndo(transcript);
+            const hits = targetWords.filter(w => spokenNorm.includes(w)).length;
+            const ok = targetWords.length > 0 && (hits / targetWords.length) >= 0.7;
+            ui.asrLastOk = ok;
+            if (ok && g && !state.asrPassedIds.includes(g.id)) {
+              state.asrPassedIds.push(g.id);
+              rewardPoints(20, { category: 'output', chargeChest: true });
+              saveState();
+            }
+            renderReadingView();
+          },
+          (rec) => {
+            ui.outRecording = rec;
+            renderReadingView();
+          }
+        );
+        return;
+      }
+      if (t.closest('[data-act="toggle-3s-loop"]')) {
+        const deck = data.nineSource?.brainSoaking?.threeSecPauseDeck || [];
+        if (ui.pauseLoopRunning) {
+          clearTimeout(ui.pauseLoopTimer);
+          ui.pauseLoopRunning = false;
+          ui.pauseLoopPhase = '';
+          renderReadingView();
+        } else if (deck.length) {
+          ui.pauseLoopRunning = true;
+          const stepLoop = () => {
+            if (!ui.pauseLoopRunning) return;
+            const item = deck[ui.pauseLoopIdx % deck.length];
+            ui.pauseLoopPhase = '⏳ 停頓 3 秒！請捂耳／邊走邊大聲搶答印尼語...';
+            renderReadingView();
+            ui.pauseLoopTimer = setTimeout(() => {
+              if (!ui.pauseLoopRunning) return;
+              ui.pauseLoopPhase = `🔊 母語核對：${item.ansId}`;
+              speakId(item.ansId, false);
+              renderReadingView();
+              ui.pauseLoopTimer = setTimeout(() => {
+                if (!ui.pauseLoopRunning) return;
+                ui.pauseLoopIdx++;
+                stepLoop();
+              }, 3800);
+            }, 3000);
+          };
+          stepLoop();
+        }
+        return;
+      }
+      const mediaQBtn = t.closest('[data-media-qidx]');
+      if (mediaQBtn) {
+        const idx = Number(mediaQBtn.getAttribute('data-media-qidx'));
+        const opt = mediaQBtn.getAttribute('data-media-opt');
+        state.mediaQuizAnswers[idx] = opt;
+        saveState();
+        renderReadingView();
+        return;
+      }
+
+      // Reverse Translation & 20x Oral Muscle Repetition Counter
+      const pickRev = t.closest('[data-pick-rev]');
+      if (pickRev) {
+        ui.revIdx = Number(pickRev.getAttribute('data-pick-rev')) || 0;
+        ui.revDraft = '';
+        ui.revResult = null;
+        ui.revShowPreEdit = false;
+        renderOutputDrillView();
+        return;
+      }
+      if (t.closest('[data-act="toggle-rev-preedit"]')) {
+        ui.revShowPreEdit = !ui.revShowPreEdit;
+        renderOutputDrillView();
+        return;
+      }
+      if (t.closest('[data-act="check-revtrans"]')) {
+        const ta = document.getElementById('fe-rev-textarea');
+        ui.revDraft = ta ? ta.value : ui.revDraft;
+        const list = data.nineSource?.reverseTranslationLab || [];
+        const cur = list[ui.revIdx % list.length];
+        ui.revResult = evaluateReverseTranslation(cur, ui.revDraft);
+        if (cur) speakId(cur.targetId, false);
+        renderOutputDrillView();
+        return;
+      }
+      const revRepBtn = t.closest('[data-rev-rep]');
+      if (revRepBtn) {
+        const rid = revRepBtn.getAttribute('data-rev-rep');
+        const add = Number(revRepBtn.getAttribute('data-rep-add')) || 1;
+        const curRec = state.revTransCompleted[rid] || { reps: 0, done: false };
+        curRec.reps = Math.min(20, curRec.reps + add);
+        if (curRec.reps >= 20 && !curRec.done) {
+          curRec.done = true;
+          rewardPoints(30, { category: 'output', chargeChest: true });
+          window.IndoGameJuice?.burstConfetti?.(45);
+        } else {
+          rewardPoints(5, { category: 'output' });
+        }
+        state.revTransCompleted[rid] = curRec;
+        saveState();
+        renderOutputDrillView();
+        return;
+      }
+
+      // 13-Week Roadmap Jump & Addiction Pledge Save & AI 3-Stage Pipeline
+      const weekGo = t.closest('[data-week-go-view]');
+      if (weekGo) {
+        const view = weekGo.getAttribute('data-week-go-view');
+        const sub = weekGo.getAttribute('data-week-go-sub');
+        if (view === 'skeleton-view' && sub) { ui.skTab = sub; renderSkeletonView(); }
+        if (view === 'reading-view' && sub) { ui.readMode = sub; renderReadingView(); }
+        if (view === 'output-drill-view' && sub) { ui.outTab = sub; renderOutputDrillView(); }
+        if (view === 'ultralearning-view' && sub) {
+          if (sub === 'soak') { ui.readMode = 'soak'; renderReadingView(); if (typeof window.indoSwitchView === 'function') window.indoSwitchView('reading-view'); return; }
+          ui.ultraTab = sub; renderUltralearningView();
+        }
+        if (view === 'sentences-view' && window.IndoSentenceFirst?.openTab && sub) {
+          window.IndoSentenceFirst.openTab(sub);
+          return;
+        }
+        if (typeof window.indoSwitchView === 'function') window.indoSwitchView(view);
+        return;
+      }
+      if (t.closest('[data-act="save-pledge"]')) {
+        state.pledge = {
+          toDo: document.getElementById('fe-pledge-todo')?.value || '',
+          notToDo: document.getElementById('fe-pledge-nottodo')?.value || '',
+          vision: document.getElementById('fe-pledge-vision')?.value || '',
+          cheatSheet: document.getElementById('fe-pledge-cheatsheet')?.value || ''
+        };
+        saveState();
+        const msg = document.getElementById('fe-pledge-msg');
+        if (msg) msg.textContent = '✓ 已儲存你的成癮承諾與極限一頁小抄！';
+        return;
+      }
+      const pickPipe = t.closest('[data-pick-ai-pipeline]');
+      if (pickPipe) {
+        ui.aiPipelineStage = pickPipe.getAttribute('data-pick-ai-pipeline');
+        renderUltralearningView();
+        return;
+      }
+      if (t.closest('[data-act="copy-pipeline-prompt"]')) {
+        const sceneIn = document.getElementById('fe-pipe-scene-input');
+        if (sceneIn) ui.aiCustomSceneZh = sceneIn.value;
+        const txt = compileAiThreeStagePrompt(ui.aiPipelineStage);
+        try { navigator.clipboard?.writeText(txt); } catch {}
+        const msg = document.getElementById('fe-copy-pipe-msg');
+        if (msg) msg.textContent = '✓ 已複製此階段 AI 協作指令！';
+        return;
+      }
     });
 
     // Checkbox & Input change listeners
@@ -3896,6 +4997,24 @@
       } else if (t.id === 'toggle-news-dim') {
         ui.newsDimRare = t.checked;
         renderReadingView();
+      } else if (t.id === 'fe-pipe-ferriss-select') {
+        ui.aiFerrissIdx = Number(t.value) || 0;
+        renderUltralearningView();
+      } else if (t.id === 'fe-pipe-scene-input') {
+        ui.aiCustomSceneZh = t.value;
+        renderUltralearningView();
+      } else if (t.hasAttribute('data-week-exit')) {
+        const key = t.getAttribute('data-week-exit');
+        state.weekExitChecks[key] = t.checked;
+        if (t.checked) rewardPoints(15, { category: 'drill', chargeChest: true });
+        saveState();
+        renderUltralearningView();
+      } else if (t.hasAttribute('data-habit-check')) {
+        const key = t.getAttribute('data-habit-check');
+        state.habitStackChecks[key] = t.checked;
+        if (t.checked) rewardPoints(8);
+        saveState();
+        renderUltralearningView();
       } else if (t.hasAttribute('data-sprint-check')) {
         const key = t.getAttribute('data-sprint-check');
         state.sprintChecks[key] = t.checked;
@@ -3916,7 +5035,7 @@
   // ==========================================================================
   async function boot() {
     try {
-      const res = await fetch('ultra-data.json?v=20261210-four-engine');
+      const res = await fetch('ultra-data.json?v=20261210-nine-source');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       data = await res.json();
 
@@ -3951,7 +5070,13 @@
         evaluateFeynmanExplanation,
         buildAiTelemetryContext,
         compileSystemPrompt,
+        compileAiThreeStagePrompt,
         lintPromptAgainstRedLines,
+        evaluateOneSecRecall,
+        calculateReadingWpm,
+        evaluateReverseTranslation,
+        isSundayBufferDay,
+        getContentProgressSummary,
         addSrsCard,
         getDueSrsCards,
         reviewSrsCard,

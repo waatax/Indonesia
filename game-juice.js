@@ -382,8 +382,15 @@
     const yesterday = todayKey(now - DAY_MS);
     if (profile.streak.lastDay === today) return { changed: false, current: profile.streak.current };
 
+    const twoDaysAgo = todayKey(now - 2 * DAY_MS);
+    const isMondayAfterSundayBuffer = new Date(now).getDay() === 1 && profile.streak.lastDay === twoDaysAgo;
+
     if (!profile.streak.lastDay || profile.streak.lastDay === yesterday) {
       profile.streak.current += 1;
+    } else if (isMondayAfterSundayBuffer) {
+      // Seino Takaya Rule 3: Built-in Sunday Buffer Domino Gap (zero freeze cost, zero streak break!)
+      profile.streak.current += 1;
+      showToast('🗓️ 週日骨牌緩衝日自動銜接！', `週六至週一完美銜接，不扣凍結卡，連勝推進至 ${profile.streak.current} 天！`, '🛡️', 'Rare');
     } else if (profile.settings.restMode) {
       // Ethical Rest Mode Shield: preserves streak guilt-free!
       profile.streak.current = Math.max(1, profile.streak.current);
