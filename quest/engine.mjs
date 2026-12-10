@@ -570,7 +570,9 @@ export function createGame({ storage, now = () => Date.now(), course }) {
       rec.at = now();
 
       // Track bottleneck skill stats for Direct-Then-Drill diagnostics
-      const skillKey = item.skill || (item.type === 'listen' ? 'listening' : item.type === 'read' ? 'reading' : (item.type === 'recall' || item.type === 'input') ? 'output' : 'skeleton');
+      const skillKey = (s.mode === 'drill' && s.drillSkill)
+        ? s.drillSkill
+        : (item.skill || (item.type === 'listen' ? 'listening' : item.type === 'read' ? 'reading' : (item.type === 'recall' || item.type === 'input') ? 'output' : 'skeleton'));
       state.skills ||= {};
       const sRec = (state.skills[skillKey] ||= { s: 0, m: 0 });
       sRec.s++;

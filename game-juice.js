@@ -51,7 +51,23 @@
     { id: 'bottleneck_slayer', icon: '🎯', title: '瓶頸殲滅專家', desc: '完成 3 次以上 Direct-Then-Drill 瓶頸單點鑽研', rarity: 'Epic', secret: false, test: p => (p.counters.drill || 0) >= 3 },
     { id: 'chest_explorer', icon: '🎁', title: '群島寶藏旅人', desc: '透過真實學習充能開啟 3 個驚喜寶箱 (CD7)', rarity: 'Rare', secret: false, test: p => (p.chestsOpened || 0) >= 3 },
     { id: 'streak_7_flame', icon: '🔥', title: 'Menyala 7 日火焰', desc: '連續學習打卡達到 7 天不中斷', rarity: 'Legendary', secret: false, test: p => (p.streak?.current || 0) >= 7 },
+    { id: 'feynman_mentor', icon: '🧑‍🏫', title: '費曼白話導師', desc: '在費曼直覺白板完成至少 1 題底層語法白話講解驗收 (CD1+CD3)', rarity: 'Epic', secret: false, test: p => (p.feynmanPassed || 0) >= 1 },
+    { id: 'fission_sprinter', icon: '⚡', title: '60 秒骨架裂變王', desc: '在自願開啟的 60 秒骨架極速賽單局達成 6 題以上正確裂變', rarity: 'Epic', secret: false, test: p => (p.fissionBestScore || 0) >= 6 },
     { id: 'night_decoder', icon: '🦉', title: '暗夜破譯者（隱藏彩蛋）', desc: '在深夜 23:00–04:00 完成一次印尼語練習', rarity: 'Epic', secret: true, test: (p, ctx) => { const h = ctx?.hour ?? new Date().getHours(); return (h >= 23 || h < 4) && p.totalActions >= 1; } }
+  ];
+
+  const PLAYER_TYPES = {
+    achiever:   { id: 'achiever',   icon: '🏆', name: '成就者 (Achiever)',   hat: '白帽左腦 CD2+CD4', focus: '精通破關、消除五維瓶頸雷達紅區、收齊 50 骨架與語塊圖鑑' },
+    explorer:   { id: 'explorer',   icon: '🧭', name: '探索者 (Explorer)',   hat: '黃金角落 CD3+CD7', focus: '雙語平行經典書庫免字典破譯、報紙 3+ 活詞彩蛋、A/B 學習實驗' },
+    socializer: { id: 'socializer', icon: '🤝', name: '社交者 (Socializer)', hat: '白帽右腦 CD5+CD1', focus: '跨文化稱謂溫度、師徒制費曼白話教學卡與共學戰報分享' },
+    killer:     { id: 'killer',     icon: '⚡', name: '競技者 (Killer)',     hat: '自願緊迫 CD6+CD2', focus: '自願開啟 60 秒骨架詞裂變極速賽，挑戰鄰近前 10% 反應段位' }
+  };
+
+  const JOURNEY_STAGES = [
+    { id: 'discovery',   order: 1, icon: '🔭', name: '1. 發現階段 (Discovery)',   drives: 'CD7 好奇心 ＋ CD1 跨文化使命', tip: '先玩 90 秒極速首勝與 5 名詞頓悟實驗，親眼見證不背單字也能裂變長句！' },
+    { id: 'onboarding',  order: 2, icon: '🌱', name: '2. 加入階段 (Onboarding)',  drives: 'CD2 發展成就 ＋ 隱性遊戲化首勝', tip: '用強調／排除法砍掉冷門環綴，在自由沙盒用 5 名詞＋骨架詞造出前 10 句道地印尼話！' },
+    { id: 'scaffolding', order: 3, icon: '🧗', name: '3. 攀登階段 (Scaffolding)', drives: 'CD3 創造授權 ＋ CD5 共學 ＋ 自願 CD6 死線', tip: '進入語塊裂變工作台、平行閱讀猜詞與五維瓶頸雷達鑽研，避開過度外在點數疲乏！' },
+    { id: 'endgame',     order: 4, icon: '👑', name: '4. 結束階段 (Endgame)',     drives: '純白帽：CD1 導師傳承 ＋ CD3/CD4 個人語料庫 (IKEA 效應)', tip: '拒絕連勝歸零黑帽綁架！用費曼白板傳承直覺、維護個人語塊資產或轉入每週 30 分鐘保鮮模式。' }
   ];
 
   // ==========================================================================
@@ -111,6 +127,9 @@
       eggsCollected: [],
       customSentences: [],
       badges: [],
+      playerType: 'explorer',
+      feynmanPassed: 0,
+      fissionBestScore: 0,
       counters: { skeleton: 0, reading: 0, output: 0, drill: 0, srs: 0 },
       streak: { current: 0, highest: 0, lastDay: '' },
       sessionStartedAt: Date.now(),
@@ -571,6 +590,68 @@
     }
   }
 
+  function getPlayerType() {
+    return PLAYER_TYPES[profile.playerType] || PLAYER_TYPES.explorer;
+  }
+
+  function setPlayerType(typeId) {
+    if (!PLAYER_TYPES[typeId]) return false;
+    profile.playerType = typeId;
+    saveProfile();
+    return true;
+  }
+
+  function getJourneyStage() {
+    const lvl = GamificationMath.getLevel(profile.xp);
+    const acts = profile.totalActions || 0;
+    if (lvl >= 6 || acts >= 120) return JOURNEY_STAGES[3]; // Endgame
+    if (acts >= 20 || (profile.counters.reading >= 2 && profile.counters.output >= 2)) return JOURNEY_STAGES[2]; // Scaffolding
+    if (profile.ttfwDone || acts >= 3) return JOURNEY_STAGES[1]; // Onboarding
+    return JOURNEY_STAGES[0]; // Discovery
+  }
+
+  function recordFeynmanPass() {
+    profile.feynmanPassed = (profile.feynmanPassed || 0) + 1;
+    rewardAction({ xp: 25, category: 'output', chargeChest: true, label: '費曼直覺驗收通過' });
+    return profile.feynmanPassed;
+  }
+
+  function recordFissionSprint(score) {
+    const clean = Math.max(0, Number(score) || 0);
+    const isNewBest = clean > (profile.fissionBestScore || 0);
+    if (isNewBest) profile.fissionBestScore = clean;
+    rewardAction({ xp: Math.max(10, clean * 4), category: 'skeleton', chargeChest: clean >= 4, label: '60 秒骨架裂變完賽' });
+    return { score: clean, best: profile.fissionBestScore, isNewBest, bracket: getFissionBracket(clean) };
+  }
+
+  function getFissionBracket(score = profile.fissionBestScore || 0) {
+    const s = Math.max(0, Number(score) || 0);
+    const percentile = s >= 10 ? '前 5% 傳奇裂變段位' : s >= 7 ? '前 10% 菁英反射段位' : s >= 4 ? '前 25% 流利起步段位' : '鄰近熱身進步區間';
+    const base = Math.max(3, s);
+    return {
+      percentile,
+      peers: [
+        { name: 'Ardi (泗水極速組)', score: base + 2, icon: '⚡' },
+        { name: '你（本局／最佳紀錄）', score: s, icon: '🔥', isMe: true },
+        { name: 'Lin (台北自學組)', score: Math.max(1, base - 1), icon: '🦴' },
+        { name: 'Sinta (萬隆共學組)', score: Math.max(1, base - 2), icon: '🌱' }
+      ].sort((a, b) => b.score - a.score)
+    };
+  }
+
+  function getStrategyMetrics() {
+    const winStates = (profile.counters.skeleton || 0) + (profile.counters.reading || 0) + (profile.counters.output || 0) + (profile.counters.srs || 0);
+    return {
+      journey: getJourneyStage(),
+      player: getPlayerType(),
+      winStates,
+      ikeaAssets: (profile.customSentences?.length || 0),
+      speakingLoops: profile.counters.output || 0,
+      dictFreeReads: profile.counters.reading || 0,
+      srsRetrievals: profile.counters.srs || 0
+    };
+  }
+
   // ==========================================================================
   // Global Compact HUD Dock + Nusantara Passport & Ethics Modal
   // ==========================================================================
@@ -616,6 +697,26 @@
           <span>距下一級還需 ${prog.xpNeededForNext - prog.xpInLevel} XP</span>
         </div>
         <div class="gj-progress-bar"><div class="gj-progress-fill" style="width:${prog.percent}%"></div></div>
+
+        <!-- Octalysis Level 2 Journey Stage + Level 3 Bartle Player Switcher -->
+        <div class="gj-journey-banner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <strong>${getJourneyStage().icon} 當前八角旅程：${esc(getJourneyStage().name)}</strong>
+            <span class="gj-rarity-tag gj-rarity-Rare" style="margin:0;">${esc(getJourneyStage().drives)}</span>
+          </div>
+          <div style="font-size:0.8rem;opacity:0.88;margin-top:4px;">${esc(getJourneyStage().tip)}</div>
+          <div style="margin-top:9px;font-size:0.8rem;font-weight:800;">🎭 切換你的學習動機人格（Level-3 Bartle 動態適配）：</div>
+          <div class="gj-player-type-row">
+            ${Object.values(PLAYER_TYPES).map(pt => `
+              <button type="button" class="gj-ptype-btn ${profile.playerType === pt.id ? 'active' : ''}" data-gj-ptype="${pt.id}">
+                <span>${pt.icon} ${esc(pt.name.split(' ')[0])}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-muted, #64748b);margin-top:5px;">
+            ✨ 目前適配（${esc(getPlayerType().hat)}）：${esc(getPlayerType().focus)}
+          </div>
+        </div>
 
         <div class="passport-grid">
           <div class="passport-pillar"><strong>🦴 骨架與造句</strong><div style="font-size:1.2rem;font-weight:900;margin-top:4px;">${profile.counters.skeleton} 次 · ${profile.customSentences.length} 自創句</div></div>
@@ -727,6 +828,13 @@
           renderPassportModal();
           return;
         }
+        const ptBtn = e.target.closest('[data-gj-ptype]');
+        if (ptBtn) {
+          setPlayerType(ptBtn.getAttribute('data-gj-ptype'));
+          SoundJuice.click();
+          renderPassportModal();
+          return;
+        }
         if (e.target.closest('[data-gj-copy-report]')) {
           const text = buildShareReport();
           try { navigator.clipboard?.writeText(text); } catch {}
@@ -784,6 +892,8 @@
     HapticJuice,
     ACHIEVEMENTS,
     RANKS,
+    PLAYER_TYPES,
+    JOURNEY_STAGES,
     getProfile: () => profile,
     subscribe: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     rewardAction,
@@ -794,6 +904,13 @@
     getLocalCohort,
     buildShareReport,
     updateSetting,
+    getPlayerType,
+    setPlayerType,
+    getJourneyStage,
+    recordFeynmanPass,
+    recordFissionSprint,
+    getFissionBracket,
+    getStrategyMetrics,
     isDoubleXpActive,
     spawnFloatie,
     burstConfetti,

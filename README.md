@@ -1,8 +1,33 @@
 # 🇮🇩 Indo Learning Hub & Indo Quest
 
-> **短句優先學習系統 (30→300→3,000+) × 高頻骨架法 × Ultralearning 超速習得架構 · BIPA 導引 × Duolingo 遊戲化引擎**
+> **四引擎驅動之語言學習系統（不背單字骨架引擎 × Ultralearning 認知練習引擎 × 馬斯克第一性原理減法引擎 × 八角框架動態動機引擎 ＋ AI 六紅線遙測教練）× 短句優先 (30→300→3,000+) × Indo Quest 闖關引擎**
 > **線上體驗網址**：[https://waatax.github.io/Indonesia/](https://waatax.github.io/Indonesia/)
 > **遊戲化闖關入口**：[https://waatax.github.io/Indonesia/quest/#learn](https://waatax.github.io/Indonesia/quest/#learn)
+
+---
+
+## 🚀 四引擎驅動架構與 AI Prompt 六紅線遙測升級（Four-Engine Deep Optimization）
+
+深度整合《7天學會全球最難語言》不背單字學習法、《Ultralearning》九大原則、《馬斯克原理》第一性原理五步減法，以及《遊戲化實戰全書》八角框架，完整落地六大核心模組與第 5 章 AI Prompt 遙測工程（詳見 [FOUR_ENGINE_INSIGHT_UPGRADE.md](FOUR_ENGINE_INSIGHT_UPGRADE.md)）：
+
+1. **✂️ 模組 2.1 減法地圖與專案啟動大廳 (`#ultralearning-view` → `減法地圖＆白痴指數裁剪`)**
+   - 內建**馬斯克效用公式**、**五步工作法過濾檢核**、四組真實用途**「強調／排除法」（Emphasize/Exclude）目標精靈**（14 天旅遊生存／30 天日常流利／90 天台印商務／BIPA 進階檢定）與**學習「白痴指數」計算器**（投入小時數 ÷ 真實可用句數，提速最高達 50×），附帶 10% 實戰補回檢驗與第 6 階結案三路徑分流（快速重學／每週 30 分維持／專業精通）及 JSON 備份匯出。
+2. **⚡ 模組 2.2 骨架詞與語塊裂變引擎 (`#skeleton-view`)**
+   - 新增 **🔮 學前預測盲測（Forward-Testing）**，在看規則前先預測 D-M 後置、`belum`、`bukan`、`setengah` 與 `di-` 被動。
+   - 新增 **🛠️ 黃金起手式替換裂變工作台（Chunk Workbench）**（鎖定 `Menurut saya...`、`Itu tergantung pada...` 等起手式，自由替換人稱、體貌、報紙匯入活詞與邏輯連詞，一鍵切換 Baku/Santai 雙語體）與**自願開啟之「⏱️ 60 秒骨架詞裂變極速賽」**（僅展示鄰近區間與前 10% 段位，完賽導回白帽真實溝通意義）。
+3. **📖 模組 2.3 雙語平行沉浸閱讀器 (`#reading-view`)**
+   - 擴充家喻戶曉的**經典熟悉劇情雙語讀本**（🦊《小王子與狐狸：馴養的秘密》、👠《灰姑娘午夜鐘聲》），憑已知劇情在 0.5 秒內零字典綁定生詞與骨架。
+   - **📰 報紙 3+ 次高頻活詞過濾器**打通閉環：點擊「⚡ 匯入語塊庫 + SRS」即可將高頻活詞自動送入語塊替換裂變工作台與視覺記憶 SRS！
+4. **🎤 模組 2.4 直接實戰與瓶頸鑽研實驗室 (`#output-drill-view`)**
+   - 新增即時 **📡 五維 SVG 速率瓶頸雷達圖**（同步彙整主站與 `Indo Quest` 錯題遙測）與第六大戰術 **🎙️ 音調與口腔肌肉模仿對比鑽研（Copycat Prosody）**。
+   - 強制執行**嚴格三步防錯閉環（紅線一、二、五）**：第 2 步採「壞消息優先 · 無關自尊數據遙測」直指中式直譯陷阱；第 3 步遮蔽答案並**實際檢驗閉書重說／盲打骨架命中率（≥ 75% 且零直譯殘留）**才授予過關鎖定。
+5. **🧠 模組 2.5 主動提取與科學抗遺忘引擎 (`#ultralearning-view` → `閉卷 SRS＆問題筆記本`)**
+   - SRS 翻面前提供**閉卷主動提取（Free Recall）輸入框**與 **🖼️ 視覺記憶術畫面錨點**（Scott Young 2× 留存法），並內建 **📓 問題筆記本（Question-Book）** 將被動抄筆記轉為自我提問卡同步至 SRS。
+6. **🧑‍🏫 模組 2.6 & 第 4 章 八角動機調控與費曼直覺驗收區 (`#ultralearning-view` → `費曼白板＆八角動機艙`)**
+   - **⏳ 10 分鐘掙扎計時護盾 ＋ 蘇格拉底費曼白板**（鎖定解答防超前劇透，自動偵測白話解釋概念缺口並給予最小蘇格拉底線索）。
+   - **八角框架策略資訊板**、**四階段玩家旅程自動偵測（發現→加入→攀登→結束）**與**巴托四型玩家（成就者／探索者／社交者／競技者）動態任務適配**。
+7. **🤖 第 5 章 AI Prompt 工程與六紅線遙測中心 (`#ultralearning-view` → `AI Prompt 六紅線遙測艙`)**
+   - 自動注入本機**六大上下文遙測參數**，動態編譯五大標準化場景 System Prompt，內建**六大防錯紅線自動 Linter 檢核器**與**離線免金鑰三步狀態機 AI 遙測教練模擬器**。
 
 ---
 
@@ -94,6 +119,9 @@ node scripts/test_ultra.mjs
 # 編譯並驗證 Kazu 理念啟發短句優先系統（30 核心 / 300 生活 / 3,000+ 造句 / 8 對話 / SM-2 SRS / 自適應計畫）
 node scripts/build_sentence_first_data.mjs
 node scripts/test_sentence_first.mjs
+
+# 驗證四引擎架構（白痴指數裁剪、經典平行閱讀、報紙活詞匯入工作台、嚴格三步閉環、費曼白板、八角四階段旅程與 AI 六紅線 Linter）
+node scripts/test_four_engine.mjs
 ```
 
 ### 💻 本機啟動與維護方式

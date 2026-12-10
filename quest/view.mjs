@@ -601,8 +601,8 @@ function renderFeedbackSheet() {
         <div class="feedback-content">
           <div class="feedback-info">
             <div class="feedback-header-row">
-              <h3 class="feedback-title">🎉 ${fb.remediated ? '征服成功！' : '太棒了！Bagus sekali!'}</h3>
-              ${fb.streak >= 2 ? `<span class="combo-pill">🔥 連對 ${fb.streak} 題！手感極佳！</span>` : ''}
+              <h3 class="feedback-title">🔩 ${fb.remediated ? '神經迴路閉環修復完成！' : '語境結構精準命中！'}</h3>
+              ${fb.streak >= 2 ? `<span class="combo-pill">🔥 連破 ${fb.streak} 題條件反射！</span>` : ''}
             </div>
             <p class="feedback-text">${esc(answerText(fb.item))}</p>
             ${fb.item.why ? `<p style="font-size:13px;color:#15803d;margin-top:2px;">💡 ${esc(fb.item.why)}</p>` : ''}
@@ -1455,6 +1455,24 @@ function handleSubmitAnswer() {
     sound.sfx('wrong');
     try { navigator.vibrate?.([40, 60, 40]); } catch {}
     window.IndoGameJuice?.SoundJuice?.error?.();
+    // Sync Quest error attribution directly to shared Four-Engine telemetry store
+    try {
+      const rawUltra = localStorage.getItem('indo_ultralearning_state_v1');
+      const uState = rawUltra ? JSON.parse(rawUltra) : { drillMistakes: {}, errorLog: [] };
+      uState.drillMistakes ||= { listening: 0, reading: 0, skeleton: 0, register: 0, output: 0 };
+      const qSkill = res.item?.skill === 'affix' ? 'reading' : (res.item?.skill || 'skeleton');
+      if (qSkill in uState.drillMistakes) uState.drillMistakes[qSkill] += 1;
+      else uState.drillMistakes.skeleton = (uState.drillMistakes.skeleton || 0) + 1;
+      uState.errorLog ||= [];
+      uState.errorLog.unshift({
+        at: Date.now(),
+        category: `Quest:${qSkill}`,
+        trap: (res.item?.why || res.item?.prompt || 'Quest 錯題遙測').slice(0, 80),
+        userRaw: String(val || '').slice(0, 60)
+      });
+      if (uState.errorLog.length > 20) uState.errorLog.length = 20;
+      localStorage.setItem('indo_ultralearning_state_v1', JSON.stringify(uState));
+    } catch {}
     if (ui.autoSpeak && targetSpoken) {
       setTimeout(() => {
         sound.play({ text: targetSpoken });

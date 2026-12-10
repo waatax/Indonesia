@@ -42,7 +42,7 @@ for (const ch of ultra.chunks) {
   assert.ok(ch.baku && ch.santai && ch.zh && ch.subs.length >= 3, `Incomplete chunk: ${ch.id}`);
 }
 
-assert.equal(ultra.parallelStories.length, 4, 'Must have 4 Parallel Bilingual Stories');
+assert.ok(ultra.parallelStories.length >= 6, 'Must have >= 6 Parallel Bilingual Stories (modern + familiar classics)');
 for (const ps of ultra.parallelStories) {
   assert.ok(ps.paragraphs.length >= 3, `Parallel story ${ps.id} needs >= 3 paragraphs`);
   for (const p of ps.paragraphs) {
@@ -62,7 +62,7 @@ for (const ms of ultra.microStories) {
 
 assert.equal(ultra.newsDigests.length, 4, 'Must have 4 News Digests');
 assert.ok(ultra.outputScenarios.length >= 16, 'Must have >= 16 3-step closed-loop output scenarios');
-assert.equal(ultra.bottleneckDrills.length, 5, 'Must have 5 Direct-Then-Drill tactics');
+assert.ok(ultra.bottleneckDrills.length >= 6, 'Must have >= 6 Direct-Then-Drill tactics (including Copycat Prosody)');
 assert.equal(ultra.metalearning.threeColumns.length, 3, 'Must have 3-column metalearning analysis');
 assert.equal(ultra.metalearning.sprints.length, 3, 'Must have 7-day, 30-day & maintenance sprints');
 assert.equal(ultra.metalearning.ninePrinciples.length, 9, 'Must have 9 Ultralearning weekly audit principles');

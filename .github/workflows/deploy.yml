@@ -37,6 +37,7 @@ jobs:
           node scripts/test_tooltip.mjs
           node scripts/test_ultra.mjs
           node scripts/test_sentence_first.mjs
+          node scripts/test_four_engine.mjs
 
       - name: Prepare public files
         run: |

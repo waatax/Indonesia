@@ -1042,21 +1042,194 @@
 }
 
 /* ==========================================================================
+   Four-Engine Deep Optimization Extensions
+   (Idiot Index, Chunk Workbench, 60s Fission Arena, Bottleneck SVG Radar,
+    Question-Book, Feynman Struggle Shield, Octalysis Dashboard & AI Prompt Studio)
+   ========================================================================== */
+.fe-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
+    margin: 0.9rem 0;
+}
+
+.fe-kpi-box {
+    background: var(--background);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.fe-kpi-box.highlight {
+    border-color: var(--success);
+    background: var(--success-light);
+}
+
+.fe-kpi-box.warn {
+    border-color: var(--warning);
+}
+
+.fe-kpi-num {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.fe-dual-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 0.85rem;
+}
+
+.fe-prune-panel {
+    background: var(--background);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+}
+
+.fe-prune-panel.emphasize {
+    border-left: 4px solid var(--success);
+}
+
+.fe-prune-panel.exclude {
+    border-left: 4px solid var(--primary);
+}
+
+.fe-prune-panel ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--text-main);
+}
+
+.fe-radar-layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 300px) 1fr;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.fe-radar-svg-wrap {
+    background: var(--background);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fe-prompt-code {
+    width: 100%;
+    min-height: 210px;
+    padding: 0.9rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-color);
+    background: var(--background);
+    color: var(--text-main);
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.fe-redline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.85rem;
+}
+
+.fe-redline-card {
+    background: var(--background);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.fe-redline-card.pass {
+    border-color: var(--success);
+}
+
+.fe-redline-card.fail {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.fe-journey-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin: 0.85rem 0;
+}
+
+.fe-journey-step {
+    background: var(--background);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    font-size: 0.83rem;
+}
+
+.fe-journey-step.current {
+    border: 2px solid var(--primary);
+    background: var(--primary-light);
+}
+
+.fe-speed-arena {
+    background: var(--background);
+    border: 2px solid #f59e0b;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+}
+
+.fe-struggle-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--purple-light);
+    border: 1.5px solid var(--purple);
+    margin-bottom: 0.85rem;
+}
+
+/* ==========================================================================
    Responsive Design (Tablet & Mobile Portrait <= 768px)
    ========================================================================== */
 @media (max-width: 900px) {
-    .ultra-4step-grid {
+    .ultra-4step-grid,
+    .fe-journey-stepper {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .three-col-grid,
-    .parallel-columns {
+    .parallel-columns,
+    .fe-dual-list,
+    .fe-radar-layout {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 600px) {
     .ultra-4step-grid,
-    .loop-steps-header {
+    .loop-steps-header,
+    .fe-journey-stepper {
         grid-template-columns: 1fr;
     }
     .ultra-hero-card,

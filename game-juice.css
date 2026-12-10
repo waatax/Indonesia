@@ -439,6 +439,39 @@
 .gj-rarity-Epic      { background: rgba(139,92,246,0.16); color: #7c3aed; }
 .gj-rarity-Legendary { background: rgba(245,158,11,0.2);  color: #b45309; }
 
+.gj-journey-banner {
+  margin: 0.9rem 0;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--background, var(--soft, #f8fafc));
+  border: 1.5px solid var(--border-color, var(--line, #e2e8f0));
+}
+
+.gj-player-type-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.gj-ptype-btn {
+  border: 1.5px solid var(--border-color, var(--line, #cbd5e1));
+  background: var(--surface, var(--card, #fff));
+  color: var(--text-main, var(--ink, #1e293b));
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.gj-ptype-btn.active {
+  background: var(--primary, #2fb36b);
+  border-color: var(--primary, #2fb36b);
+  color: #fff;
+}
+
 @media (max-width: 768px) {
   .gj-hud-dock {
     bottom: 70px;

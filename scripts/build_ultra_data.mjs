@@ -942,6 +942,131 @@ const ultraData = {
           ]
         }
       ]
+    },
+    {
+      id: 'ps-05',
+      isClassic: true,
+      icon: '🦊',
+      title: 'Pangeran Kecil dan Rahasia Rubah（經典熟悉劇情：《小王子與狐狸》）',
+      level: 'A2–B1 · 經典名著平行猜詞',
+      summary: '利用早已熟悉的《小王子》馴養狐狸經典場景，不查字典在 0.5 秒內將 menjinakkan（馴養）、unik（獨一無二）與 penting（重要）綁定情感畫面！',
+      paragraphs: [
+        {
+          no: 1,
+          zh: '那一天，小王子在草地上遇見了一隻小狐狸。小王子覺得有點孤單，便禮貌地說：「來陪我一起玩吧，我現在心情非常難過。」但狐狸搖搖頭回答：「我還不能跟你玩，因為我還沒有被你馴養。」小王子好奇地問：「『馴養』是什麼意思呢？」',
+          id: 'Pada hari itu, Pangeran Kecil bertemu dengan seekor rubah kecil di padang rumput. Karena merasa agak kesepian, Pangeran Kecil berkata dengan sopan, "Ayo bermain bersamaku, sekarang hatiku sangat sedih." Namun rubah itu menggeleng dan menjawab, "Aku belum bisa bermain denganmu karena aku belum dijinakkan." Pangeran Kecil bertanya dengan penasaran, "Apa artinya menjinakkan itu?"',
+          sentences: [
+            { id: 'Pada hari itu, Pangeran Kecil bertemu dengan seekor rubah kecil di padang rumput.', zh: '那一天，小王子在草地上遇見了一隻小狐狸。' },
+            { id: 'Karena merasa agak kesepian, Pangeran Kecil berkata dengan sopan, "Ayo bermain bersamaku, sekarang hatiku sangat sedih."', zh: '因為覺得有點孤單，小王子禮貌地說：「來陪我玩吧，現在我的心非常難過。」' },
+            { id: 'Namun rubah itu menggeleng dan menjawab, "Aku belum bisa bermain denganmu karena aku belum dijinakkan." Pangeran Kecil bertanya dengan penasaran, "Apa artinya menjinakkan itu?"', zh: '然而那隻狐狸搖頭回答：「我還不能陪你玩，因為我還沒被馴養。」小王子好奇地問：「馴養是什麼意思呢？」' }
+          ],
+          guessTargets: [
+            { phrase: 'belum dijinakkan', question: '憑藉《小王子》的經典劇情，狐狸說「Aku belum bisa bermain denganmu karena aku belum dijinakkan」，dijinakkan 是什麼意思？', options: ['被馴養（建立連結）', '吃飽晚餐', '學會飛翔'], answer: '被馴養（建立連結）', rootNote: 'di-（被動）+ jinak（溫馴）+ -kan → 被馴養；主動為 menjinakkan' },
+            { phrase: 'merasa agak kesepian', question: '小王子獨自一人所以邀狐狸陪他玩，merasa agak kesepian 代表？', options: ['覺得有點孤單', '覺得非常炎熱', '覺得時間太晚'], answer: '覺得有點孤單', rootNote: 'ke- + sepi（安靜/寂寞）+ -an → 孤單寂寞的狀態' }
+          ],
+          affixNotes: [
+            { form: 'bertemu', breakdown: 'ber- + temu（遇見）', meaning: '遇見、見面（口語常說 ketemu）' },
+            { form: 'dijinakkan', breakdown: 'di- + jinak（溫馴）+ -kan', meaning: '被馴養、被建立信任關係' }
+          ]
+        },
+        {
+          no: 2,
+          zh: '狐狸溫柔地解釋：「『馴養』的意思就是『建立關係』。對我來說，你現在還只是一個跟其他十萬個男孩一模一樣的小男孩，我不需要你，你也不需要我。但是，如果你馴養了我，我們就會互相需要；對我而言，你將成為全世界獨一無二的人！」',
+          id: 'Rubah itu menjelaskan dengan lembut, "Menjinakkan artinya menciptakan ikatan. Bagiku sekarang, kamu masih sama saja seperti seratus ribu anak laki-laki lainnya; aku tidak membutuhkanmu, dan kamu juga tidak membutuhkanku. Tetapi kalau kamu menjinakkanku, kita akan saling membutuhkan. Bagiku, kamu akan menjadi satu-satunya yang unik di seluruh dunia!"',
+          sentences: [
+            { id: 'Rubah itu menjelaskan dengan lembut, "Menjinakkan artinya menciptakan ikatan."', zh: '狐狸溫柔地解釋：「馴養的意思就是創造羈絆連結。」' },
+            { id: 'Bagiku sekarang, kamu masih sama saja seperti seratus ribu anak laki-laki lainnya; aku tidak membutuhkanmu, dan kamu juga tidak membutuhkanku.', zh: '對現在的我而言，你還跟其他十萬個小男孩一樣；我不需要你，你也不需要我。' },
+            { id: 'Tetapi kalau kamu menjinakkanku, kita akan saling membutuhkan. Bagiku, kamu akan menjadi satu-satunya yang unik di seluruh dunia!', zh: '但如果你馴養了我，我們就會彼此需要。對我來說，你將成為全世界唯一且獨一無二的存在！' }
+          ],
+          guessTargets: [
+            { phrase: 'menciptakan ikatan', question: '狐狸解釋馴養的真諦時說「Menjinakkan artinya menciptakan ikatan」，這代表什麼？', options: ['創造羈絆／建立關係', '綁住繩索限制自由', '忘記過去的回憶'], answer: '創造羈絆／建立關係', rootNote: 'meN-cipta-kan（創造）+ ikat-an（連結/羈絆）' },
+            { phrase: 'saling membutuhkan', question: '馴養之後「kita akan saling membutuhkan」，saling 加在動詞前代表？', options: ['互相需要彼此', '永遠不再見面', '獨自一人生活'], answer: '互相需要彼此', rootNote: 'saling（互相）+ meN-butuh-kan（B 不脫落：需要）→ 互相需要' }
+          ],
+          affixNotes: [
+            { form: 'menjelaskan', breakdown: 'meN- + jelas（清楚）+ -kan', meaning: '解釋、說明清楚' },
+            { form: 'membutuhkan', breakdown: 'meN- + butuh（需要）+ -kan', meaning: '需要（後接人或事物，-ku/-mu 表我/你）' }
+          ]
+        },
+        {
+          no: 3,
+          zh: '離別前，狐狸把牠一生最重要的秘密送給小王子：「只有用心才能看清楚；真正重要的東西，用眼睛是看不見的。正是因為你為你的玫瑰花費了那麼多時間，你的玫瑰才會變得如此珍貴。」小王子低聲重複了一遍，好讓自己永遠記在心裡。',
+          id: 'Sebelum berpisah, rubah itu memberikan rahasia terpentingnya kepada Pangeran Kecil, "Orang hanya bisa melihat dengan jelas melalui hati; hal yang paling penting tidak terlihat oleh mata. Waktu yang kamu habiskan untuk mawarmu itulah yang membuat mawarmu menjadi begitu berharga." Pangeran Kecil mengulangi kalimat itu pelan-pelan supaya dia selalu mengingatnya.',
+          sentences: [
+            { id: 'Sebelum berpisah, rubah itu memberikan rahasia terpentingnya kepada Pangeran Kecil, "Orang hanya bisa melihat dengan jelas melalui hati; hal yang paling penting tidak terlihat oleh mata."', zh: '離別前，狐狸將最重要的秘密送給小王子：「人們只有透過心才能看清楚；最重要的東西用眼睛是看不見的。」' },
+            { id: 'Waktu yang kamu habiskan untuk mawarmu itulah yang membuat mawarmu menjadi begitu berharga.', zh: '正是你為你的玫瑰所花費的時間，使你的玫瑰變得如此珍貴。' },
+            { id: 'Pangeran Kecil mengulangi kalimat itu pelan-pelan supaya dia selalu mengingatnya.', zh: '小王子輕聲重複那句話，以便自己永遠記住它。' }
+          ],
+          guessTargets: [
+            { phrase: 'tidak terlihat oleh mata', question: '《小王子》最著名的金句「hal yang paling penting tidak terlihat oleh mata」意思是？', options: ['用眼睛是看不見的', '價格非常昂貴', '每個人都早就知道'], answer: '用眼睛是看不見的', rootNote: 'tidak（不）+ ter-lihat（可被看見）+ oleh（被/由）+ mata（眼睛）' }
+          ],
+          affixNotes: [
+            { form: 'terpenting', breakdown: 'ter-（最高級）+ penting（重要）', meaning: '最重要的（= paling penting）' },
+            { form: 'mengulangi', breakdown: 'meN- + ulang（重複）+ -i', meaning: '重複、複誦' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ps-06',
+      isClassic: true,
+      icon: '👠',
+      title: 'Sepatu Kaca pada Tengah Malam（經典熟悉劇情：《灰姑娘午夜鐘聲》）',
+      level: 'A2 · 經典童話平行猜詞',
+      summary: '藉由家喻戶曉的午夜十二點魔法消失與遺落玻璃鞋劇情，零字典秒懂 lonceng berbunyi（鐘聲響起）與 tertinggal di tangga（遺落在階梯上）！',
+      paragraphs: [
+        {
+          no: 1,
+          zh: '舞會當晚，王宮大廳裡燈火輝煌。當身穿藍色禮服的灰姑娘走進大廳時，所有賓客都安靜下來看著她，因為沒有人知道這位優雅的女孩是誰。王子立刻走上前邀請她跳舞，兩人開心地聊了一整晚，完全忘了時間正在流逝。',
+          id: 'Pada malam pesta dansa, aula istana tampak sangat terang dan indah. Ketika Cinderella masuk ke dalam aula dengan gaun biru, semua tamu langsung terdiam melihatnya karena tidak ada seorang pun yang tahu siapa gadis anggun itu. Sang pangeran segera mendekat untuk mengajaknya berdansa, lalu mereka mengobrol dengan gembira sepanjang malam sampai lupa bahwa waktu terus berjalan.',
+          sentences: [
+            { id: 'Pada malam pesta dansa, aula istana tampak sangat terang dan indah.', zh: '在舞會之夜，王宮大廳顯得非常明亮華美。' },
+            { id: 'Ketika Cinderella masuk ke dalam aula dengan gaun biru, semua tamu langsung terdiam melihatnya karena tidak ada seorang pun yang tahu siapa gadis anggun itu.', zh: '當灰姑娘穿著藍色禮服走進大廳，所有賓客立刻安靜看著她，因為沒人知道這位優雅女孩是誰。' },
+            { id: 'Sang pangeran segera mendekat untuk mengajaknya berdansa, lalu mereka mengobrol dengan gembira sepanjang malam sampai lupa bahwa waktu terus berjalan.', zh: '王子立刻走近邀她共舞，接著他們整晚開心交談，直到忘記時間一直在流逝。' }
+          ],
+          guessTargets: [
+            { phrase: 'semua tamu langsung terdiam', question: '灰姑娘走進大廳驚豔全場時，「semua tamu langsung terdiam」是什麼畫面？', options: ['所有賓客頓時安靜下來', '所有賓客大聲抗議', '所有賓客立刻回家'], answer: '所有賓客頓時安靜下來', rootNote: 'ter-（不由自主的瞬間狀態）+ diam（安靜）→ 頓時鴉雀無聲' }
+          ],
+          affixNotes: [
+            { form: 'mendekat', breakdown: 'meN- + dekat（近）', meaning: '靠近、走上前' },
+            { form: 'mengajaknya', breakdown: 'meN- + ajak（邀請）+ -nya（她）', meaning: '邀請她' }
+          ]
+        },
+        {
+          no: 2,
+          zh: '突然間，王宮高塔上的大鐘敲響了午夜十二點的第一聲！灰姑娘猛然想起仙女的叮囑：午夜一過，禮服與馬車都會變回原本的模樣。她急忙對王子說：「對不起，我現在必須馬上離開！」還沒等王子追問原因，她就轉身往宮門外飛奔而去。',
+          id: 'Tiba-tiba, lonceng besar di menara istana mulai berbunyi menandakan pukul dua belas tengah malam! Cinderella langsung teringat pesan ibu peri bahwa setelah tengah malam, gaun indah dan keretanya akan berubah kembali seperti semula. Dengan panik dia berkata kepada pangeran, "Maafkan saya, sekarang saya harus segera pergi!" Sebelum pangeran sempat bertanya kenapa, dia sudah berlari cepat keluar dari pintu istana.',
+          sentences: [
+            { id: 'Tiba-tiba, lonceng besar di menara istana mulai berbunyi menandakan pukul dua belas tengah malam!', zh: '突然間，王宮高塔的大鐘開始響起，宣告午夜十二點到來！' },
+            { id: 'Cinderella langsung teringat pesan ibu peri bahwa setelah tengah malam, gaun indah dan keretanya akan berubah kembali seperti semula.', zh: '灰姑娘立刻想起仙女教母的叮嚀：午夜過後，美麗禮服和馬車都會變回原狀。' },
+            { id: 'Dengan panik dia berkata kepada pangeran, "Maafkan saya, sekarang saya harus segera pergi!" Sebelum pangeran sempat bertanya kenapa, dia sudah berlari cepat keluar dari pintu istana.', zh: '她慌張地對王子說：「請原諒我，現在我必須立刻離開！」王子還來不及問為什麼，她已飛奔衝出宮門。' }
+          ],
+          guessTargets: [
+            { phrase: 'lonceng besar ... mulai berbunyi', question: '午夜十二點到了，高塔上的 lonceng besar mulai berbunyi 是發生什麼事？', options: ['大鐘開始敲響', '大門被鎖起來', '突然下起暴風雨'], answer: '大鐘開始敲響', rootNote: 'lonceng（鐘）+ ber-bunyi（發出聲音）→ 鐘聲響起' },
+            { phrase: 'berubah kembali seperti semula', question: '午夜魔法失效後，禮服與馬車會 berubah kembali seperti semula，意思是？', options: ['變回原本的樣子', '變得更加昂貴', '飛上天空消失'], answer: '變回原本的樣子', rootNote: 'ber-ubah（改變）+ kembali（回）+ seperti semula（如起初原狀）' }
+          ],
+          affixNotes: [
+            { form: 'berbunyi', breakdown: 'ber- + bunyi（聲音）', meaning: '發出聲響、響起' },
+            { form: 'teringat', breakdown: 'ter-（突然閃現）+ ingat（記得）', meaning: '猛然想起' }
+          ]
+        },
+        {
+          no: 3,
+          zh: '因為跑得太急，她左腳的一隻玻璃鞋不小心遺落在長長的石階上，但她已經沒有時間回頭去撿了。王子追到階梯上，小心翼翼地拾起那隻閃亮的玻璃鞋，並在心裡下定決心：「不管她住在哪裡，明天我一定要走遍全國找到這隻鞋的主人！」',
+          id: 'Karena berlari terlalu terburu-buru, sebelah sepatu kaca di kaki kirinya tertinggal di tangga batu yang panjang, tetapi dia sudah tidak punya waktu untuk kembali mengambilnya. Pangeran mengejar sampai ke tangga, lalu mengambil sepatu kaca yang berkilau itu dengan hati-hati sambil berjanji dalam hati, "Di mana pun dia tinggal, besok saya pasti akan mencari pemilik sepatu ini di seluruh negeri!"',
+          sentences: [
+            { id: 'Karena berlari terlalu terburu-buru, sebelah sepatu kaca di kaki kirinya tertinggal di tangga batu yang panjang, tetapi dia sudah tidak punya waktu untuk kembali mengambilnya.', zh: '因為跑得太匆忙，她左腳的一隻玻璃鞋遺落在長石階上，但她已經沒時間回頭撿了。' },
+            { id: 'Pangeran mengejar sampai ke tangga, lalu mengambil sepatu kaca yang berkilau itu dengan hati-hati sambil berjanji dalam hati.', zh: '王子追到階梯上，小心翼翼撿起那隻閃耀的玻璃鞋，並在心裡許下承諾。' },
+            { id: '"Di mana pun dia tinggal, besok saya pasti akan mencari pemilik sepatu ini di seluruh negeri!"', zh: '「無論她住在哪裡，明天我一定會在全國找到這隻鞋的主人！」' }
+          ],
+          guessTargets: [
+            { phrase: 'sebelah sepatu kaca ... tertinggal di tangga', question: '童話最高潮的一幕！sepatu kaca tertinggal di tangga 是什麼畫面？', options: ['一隻玻璃鞋遺落在階梯上', '玻璃鞋在舞池摔碎了', '把鞋子送給了仙女'], answer: '一隻玻璃鞋遺落在階梯上', rootNote: 'sebelah（成對物品的一隻）+ sepatu kaca（玻璃鞋）+ ter-tinggal（意外遺留）+ di tangga（在階梯）' }
+          ],
+          affixNotes: [
+            { form: 'mengambilnya', breakdown: 'meN- + ambil（拿取）+ -nya（它）', meaning: '把它撿／拿起來' },
+            { form: 'pemilik', breakdown: 'peN- + milik（擁有）', meaning: '擁有者、主人' }
+          ]
+        }
+      ]
     }
   ],
 
@@ -1435,6 +1560,21 @@ const ultraData = {
         { audio: 'Promo khusus hari ini: beli dua es kopi susu, gratis satu roti panggang. Hanya berlaku untuk pembayaran QRIS.', prompt: '🧾 實戰破譯促銷海報：享有買二送一的條件是什麼？', options: ['限今天且必須使用 QRIS 付款', '必須外帶才打折', '只有早上七點前有效'], answer: '限今天且必須使用 QRIS 付款', explain: '前置解碼：gratis（免費）+ hanya berlaku untuk（僅適用於）+ pembayaran QRIS。' },
         { audio: 'Peringatan cuaca: sebagian wilayah Jakarta diperkirakan akan mengalami hujan deras disertai angin kencang sore ini.', prompt: '🌦️ 實戰破譯氣象推播：今天傍晚外出該做什麼準備？', options: ['帶雨具注意強風豪雨（hujan deras + angin kencang）', '天氣非常炎熱乾燥', '明天早上才會變天'], answer: '帶雨具注意強風豪雨（hujan deras + angin kencang）', explain: '前置解碼：diperkirakan（預估）+ hujan deras（大雨）+ angin kencang（強風）。' }
       ]
+    },
+    {
+      id: 'prosody_copycat',
+      tactic: '音調模仿對比法 (Copycat Prosody & Phonetics)',
+      skillTag: 'output',
+      icon: '🎙️',
+      title: '口腔肌肉與語調對比模仿鑽研',
+      desc: '拆解印尼語最關鍵的口腔程序記憶：倒數第二音節重音、句尾上揚問句、弱化 e /ə/ vs 前母音 /e/、字尾 -k 喉塞音與輕彈舌 r！',
+      items: [
+        { audio: 'Sudah makan? / Sudah makan.', prompt: '耳辨並模仿語調對比：印尼語口語不加 apakah 時，如何單靠「語調」把肯定句「Sudah makan.」變成問句？', options: ['句尾音調明顯上揚（makan↗），重音仍落在倒數第二音節 ma-', '把每個音節都改成中文四聲重讀', '必須把動詞放到句尾倒裝'], answer: '句尾音調明顯上揚（makan↗），重音仍落在倒數第二音節 ma-', explain: '印尼語無字彙聲調，但有「語句語調」：句尾上揚即為是非問句，句尾平降即為肯定回答！' },
+        { audio: 'enam / enak', prompt: '模仿印尼語唯一一組「同字母雙母音 e」對比：enam（六）與 enak（好吃）的開頭 e 發音有何差異？', options: ['enam 發中央弱母音 /ə/（如英文 ago 的 a），enak 發清晰前母音 /e/（如英文 bed）', '兩個字開頭母音完全一模一樣', 'enam 的 e 不發音直接念 nam'], answer: 'enam 發中央弱母音 /ə/（如英文 ago 的 a），enak 發清晰前母音 /e/（如英文 bed）', explain: '80% 印尼前綴（se-, ke-, pe-, ber-, me-）與 enam/empat/beli 都發放鬆的 /ə/；enak/besok/merah 則發嘴角微張的 /e/！' },
+        { audio: 'bapak / tidak / enak', prompt: '口腔煞車肌肉訓練：bapak、tidak、enak 字尾的「-k」道地發音應該怎麼收尾？', options: ['舌根輕頂軟顎立刻「喉塞急煞」（不吐氣爆破），絕不念成「克的氣音」', '用力噴氣念出「克！」', '完全省略連閉氣都不用'], answer: '舌根輕頂軟顎立刻「喉塞急煞」（不吐氣爆破），絕不念成「克的氣音」', explain: '字尾 -k 是喉塞音 /ʔ/（像台語「鴨 ah」急收音），一旦噴出「克」氣音就會聽起來濃濃外國腔！' },
+        { audio: 'terima kasih / rumah baru', prompt: '彈舌 r 肌肉模仿：唸 terima 與 baru 時，印尼語的「r」口腔動作是什麼？', options: ['舌尖輕觸上齒齦靠氣流快速輕彈 1–2 下（/r/），不像美式英語捲舌向後縮', '舌頭往喉嚨深處捲成美式兒化音', '用嘴唇摩擦發 /v/ 的音'], answer: '舌尖輕觸上齒齦靠氣流快速輕彈 1–2 下（/r/），不像美式英語捲舌向後縮', explain: '放鬆舌尖輕拍上齒齦（類似日語 ra 或快速唸中文「得拉」的過渡拍擊），語流立刻清脆道地！' },
+        { audio: 'dengan bunga / banyak nyamuk', prompt: '鼻音連讀對比：dengan（和/用）的 ng 與 banyak（很多）的 ny 發音部位差在哪裡？', options: ['ng 用舌根貼軟顎發 /ŋ/（連後面母音不拆開），ny 用舌面貼硬顎發單一鼻音 /ɲ/（像中文「娘」開頭）', 'ny 要拆成 n + y 兩個音節停頓念', '兩者都念成一般的 /n/'], answer: 'ng 用舌根貼軟顎發 /ŋ/（連後面母音不拆開），ny 用舌面貼硬顎發單一鼻音 /ɲ/（像中文「娘」開頭）', explain: '記住音節切分：de·ngan（ng 跟後母音連讀！）、ba·nyak（ny 跟後母音連讀！），跟讀兩遍建立口腔慣性！' }
+      ]
     }
   ],
 
@@ -1531,6 +1671,524 @@ const ultraData = {
       { id: 'p8', name: '8. 直覺 (Intuition)', q: '我能用簡單白話解釋為什麼用 tidak/bukan、D-M 詞序與詞綴邏輯，而不只是死記中文翻譯嗎？', fixLabel: '寫費曼白話筆記', targetView: 'ultralearning-view' },
       { id: 'p9', name: '9. 實驗精神 (Experimentation)', q: '當進步變慢撞上高原期時，我是否嘗試換新語料、調語速或設定新限制做 A/B 實驗？', fixLabel: '紀錄 A/B 實驗', targetView: 'ultralearning-view' }
     ]
+  },
+
+  // =========================================================================
+  // 11. Four-Engine Architecture Blueprint Data (Tammet x Ultralearning x Musk x Octalysis + AI Prompt Specs)
+  // =========================================================================
+  fourEngine: {
+    muskPrinciples: {
+      utilityFormula: '總學習效用 ＝（真實開口與無字典閱讀場景數 × 平均理解流暢度）－（背誦孤立名詞摩擦 ＋ 過度文法消耗）',
+      fiveSteps: [
+        { step: 1, title: '1. 質疑學習要求', desc: '追問每個練習是否直接促成「真實印尼語聽說讀產出」——若只是為了背冷僻植物／動物單字表，一律視為冗餘。' },
+        { step: 2, title: '2. 刪除低效步驟（10% 補回檢驗）', desc: '砍掉孤立名詞背誦與脫離語境的複雜環綴填空；若實戰中未發現有 10% 必須補回，代表刪得還不夠徹底！' },
+        { step: 3, title: '3. 簡化與優化', desc: '確定「50 骨架＋平行閱讀＋三步閉環」不可缺少後，才極致簡化操作摩擦，絕不優化不該存在的功能。' },
+        { step: 4, title: '4. 加速與並行（反帕金森死線）', desc: 'Day 1 學骨架詞的同時即並行開啟熟悉劇情的雙語閱讀，並設定緊迫但非災難性的 7 天／30 天衝刺期限。' },
+        { step: 5, title: '5. 自動化與系統接管', desc: '在驗證有效的閉環上，才交由 SRS 間隔排程、報紙 3+ 詞頻過濾與 AI 六紅線遙測教練自動接管。' }
+      ],
+      pruningProfiles: [
+        {
+          id: 'travel_14d',
+          title: '🏝️ 14 天峇里島／雅加達旅遊生存衝刺',
+          badge: '極致減法 · 最快開口',
+          deadlineDays: 14,
+          preheatHours: 10,
+          tradHours: 80,
+          tradSentences: 25,
+          prunedHours: 8,
+          prunedSentences: 120,
+          emphasizeList: [
+            '50 個高頻骨架詞（重點鎖定 saya/kita、sudah/belum、mau/bisa、di/ke/dari、tidak/bukan）',
+            '點餐辣度甜度（sedikit pedas / tanpa gula）、Gojek 定位（sesuai titik）、QRIS 掃碼與市場殺價',
+            '尊稱系統（Pak / Bu / Mas / Mbak / Kak）與數字千位 ribu、半點 setengah 時間陷阱'
+          ],
+          excludeList: [
+            '果斷延後：新聞抽象環綴（ke-...-an / peN-...-an / per-...-an）與正式公文書信變體',
+            '果斷延後：文學成語俗諺（Peribahasa）與複雜被動句型二式',
+            '果斷延後：超過 300 核心生活句以外的低頻名詞拼寫測驗'
+          ],
+          tenPercentRestoreNote: '實戰僅在「看機場／車站正式告示牌」時需補回約 10% 基礎被動詞綴 di-（如 ditutup 關閉、dilarang 禁止）。'
+        },
+        {
+          id: 'daily_30d',
+          title: '🗣️ 30 天印尼日常流利溝通（B1 聽說讀）',
+          badge: '標準四引擎主力專案',
+          deadlineDays: 30,
+          preheatHours: 25,
+          tradHours: 180,
+          tradSentences: 45,
+          prunedHours: 25,
+          prunedSentences: 320,
+          emphasizeList: [
+            '100% 條件反射掌握 50 功能骨架詞 ＋ 20 核心動詞核裂變 ＋ 24 組黃金起手式 Chunks',
+            'Baku（標準閱讀）↔ Santai（雅加達日常口語 nggak/udah/lagi/gimana）雙向秒切',
+            '6 篇雙語平行故事防查字典掃描 ＋ 報紙 3+ 高頻活詞匯入造句工作台 ＋ 16 組三步防錯閉環'
+          ],
+          excludeList: [
+            '果斷延後：冷門學術專有名詞、古典馬來文獻詞彙與罕見方言俚語',
+            '果斷延後：死背 K/T/S/P 鼻音同化例外清單（改由閱讀高頻動詞自然眼熟剝根）'
+          ],
+          tenPercentRestoreNote: '進入第 3 週新聞閱讀時，精準補回 10% 高頻主被動詞綴（meN- / di- / ter-）剝根能力即可暢讀。'
+        },
+        {
+          id: 'biz_90d',
+          title: '💼 90 天台印商務駐點與跨文化協作',
+          badge: '職場會議 · 正式得體',
+          deadlineDays: 90,
+          preheatHours: 35,
+          tradHours: 320,
+          tradSentences: 70,
+          prunedHours: 60,
+          prunedSentences: 600,
+          emphasizeList: [
+            '職場禮貌委婉語塊（Menurut saya... / Sebenarnya... tapi... / Bagaimana kalau kita...）',
+            '會議時間異動（dipindahkan / setengah sepuluh）、報價付款（pembayaran / layanan）與 WA 商務溝通',
+            '新聞 3+ 高頻商業與交通詞彙 ＋ 三步防錯攔截華語直譯（避免生硬冒犯長輩或客戶）'
+          ],
+          excludeList: [
+            '果斷延後：過度隨便的街頭青少女流行迷因（如 bucin / salting 僅需聽懂不需主動用於商務）',
+            '果斷延後：與業務無關的動植物、地理百科式生詞表'
+          ],
+          tenPercentRestoreNote: '商務簡報階段精準補回 10% 正式書面連接詞（namun / oleh karena itu / meskipun demikian）。'
+        },
+        {
+          id: 'bipa_exam',
+          title: '🎓 BIPA 進階檢定與深度閱讀精通',
+          badge: '雙語體全開 · 詞綴解碼',
+          deadlineDays: 90,
+          preheatHours: 45,
+          tradHours: 400,
+          tradSentences: 90,
+          prunedHours: 75,
+          prunedSentences: 850,
+          emphasizeList: [
+            '完整 Imbuhan 構詞家族（meN-/-kan/-i、di-、ter-、ber-、peN-...-an、ke-...-an）1 秒剝根直覺',
+            '書面正式語體（Baku）精準寫作與長難句邏輯骨架拆解（walaupun 不疊 tapi、D-M 多層 yang 修飾）',
+            '費曼白板自我講解語法底層邏輯 ＋ 高頻 Peribahasa 文化隱喻理解'
+          ],
+          excludeList: [
+            '果斷延後：無上下文的字典孤立背誦（所有進階詞一律從平行文本與報紙 3+ 活詞語境吸收）'
+          ],
+          tenPercentRestoreNote: '寫作衝刺期補回 10% 嚴格拼寫連分寫規範（di kantor 分寫 vs ditulis 連寫、-nya 連寫）。'
+        }
+      ],
+      offRamps: [
+        {
+          id: 'relearn',
+          icon: '🔖',
+          title: '路徑 A：短期應急達標 →「未來快速重學錨點」',
+          when: '適合旅遊或短期出差結束後暫不需每日使用印尼語者',
+          action: '匯出保存你的「50 骨架詞 ＋ 核心 30 句 SRS JSON 備份包」。未來再次赴印尼前 3 天重跑一次條件反射抽測，即可喚醒 85% 記憶！'
+        },
+        {
+          id: 'maintain',
+          icon: '🌱',
+          title: '路徑 B：通用語言掌握 →「每週 30 分鐘低強度維持模式」',
+          when: '適合已達成日常溝通、希望終身保鮮不退化者（Scott Young 維護法）',
+          action: '開啟護照「🛡️ 休養保護盾」卸除打卡焦慮；每週僅花 30 分鐘清空到期 SRS 卡＋朗讀 1 篇印尼新聞／與語伴對話 20 分鐘。'
+        },
+        {
+          id: 'mastery',
+          icon: '👑',
+          title: '路徑 C：邁向母語級專業深度 →「下一輪專項超速專案」',
+          when: '適合準備長駐雅加達、商務談判或挑戰高階專業閱讀者',
+          action: '切換目標精靈至「90 天商務協作」或「BIPA 深度閱讀」，在費曼白板擔任導師解釋規則並建立專屬領域語塊庫！'
+        }
+      ]
+    },
+
+    chunkWorkbench: {
+      starters: [
+        { id: 'cw1', baku: 'Menurut saya,', santai: 'Menurutku,', zh: '依我看／我覺得，' },
+        { id: 'cw2', baku: 'Saya kurang yakin apakah', santai: 'Aku kurang yakin apa', zh: '我不太確定是否' },
+        { id: 'cw3', baku: 'Masalahnya adalah', santai: 'Soalnya,', zh: '問題在於／關鍵是' },
+        { id: 'cw4', baku: 'Setahu saya,', santai: 'Setahuku,', zh: '據我所知，' },
+        { id: 'cw5', baku: 'Hal itu tergantung pada', santai: 'Itu tergantung sama', zh: '那取決於（後接條件）', isNounFollower: true },
+        { id: 'cw6', baku: 'Sebenarnya,', santai: 'Sebenernya,', zh: '老實說／其實，' }
+      ],
+      subjects: [
+        { id: 'kita', zh: '我們（咱們）' },
+        { id: 'saya', zh: '我' },
+        { id: 'mereka', zh: '他們' },
+        { id: 'penumpang', zh: '乘客們' }
+      ],
+      aspects: [
+        { id: 'perlu', zh: '需要' },
+        { id: 'belum bisa', zh: '還不能' },
+        { id: 'sudah harus', zh: '已經必須' },
+        { id: 'masih bisa', zh: '仍然可以' }
+      ],
+      actions: [
+        { id: 'berangkat lebih awal ke', zh: '提早出發前往' },
+        { id: 'memeriksa ulang', zh: '重新確認' },
+        { id: 'membicarakan', zh: '討論關於' },
+        { id: 'menggunakan', zh: '使用' }
+      ],
+      defaultLiveWords: [
+        { word: 'stasiun MRT', zh: 'MRT 車站', source: '核心場景' },
+        { word: 'pembayaran QRIS', zh: 'QRIS 數位支付', source: '新聞高頻' },
+        { word: 'rencana besok', zh: '明天的計畫', source: '核心場景' },
+        { word: 'layanan kereta', zh: '列車服務', source: '新聞高頻' },
+        { word: 'kedai kopi lokal', zh: '在地咖啡館', source: '新聞高頻' }
+      ],
+      connectors: [
+        { id: 'karena cuaca sedang hujan deras', zh: '，因為外頭正在下大雨' },
+        { id: 'kalau ingin tiba tepat waktu', zh: '，如果想要準時抵達的話' },
+        { id: 'tapi kita harus tanya jadwalnya dulu', zh: '，但我們得先問清楚時刻表' },
+        { id: 'supaya perjalanan lebih nyaman', zh: '，好讓整趟行程更順暢舒適' }
+      ]
+    },
+
+    forwardTests: [
+      {
+        id: 'ft-01',
+        topic: '語序直覺預測（學前盲測：D-M 後置修飾）',
+        question: '在還沒看規則前先猜猜看：如果 kopi 是「咖啡」、panas 是「熱的」、ini 是「這」，印尼語的「這杯熱咖啡」會怎麼排列？',
+        options: ['kopi panas ini（咖啡 → 熱 → 這）', 'ini panas kopi（這 → 熱 → 咖啡）', 'panas kopi ini（熱 → 咖啡 → 這）'],
+        answer: 'kopi panas ini（咖啡 → 熱 → 這）',
+        insight: '🎯 學前預測激活大腦！印尼語鐵律是「主角永遠站最前面（D-M 法則）」：先講主角 kopi，再貼特徵 panas，最後指認 ini！'
+      },
+      {
+        id: 'ft-02',
+        topic: '時間體貌預測（學前盲測：免變位時態）',
+        question: '印尼語動詞 makan（吃）永遠不變形。猜猜看當朋友問你吃飽沒，你想說「我還沒吃（等一下會去吃）」，該用哪個小詞放動詞前？',
+        options: ['Saya belum makan.（未完成體貌 belum）', 'Saya tidak makan.（一般否定 tidak）', 'Saya bukan makan.（名詞否定 bukan）'],
+        answer: 'Saya belum makan.（未完成體貌 belum）',
+        insight: '🎯 猜過一次終身難忘！tidak makan 聽起來像「我絕食／不吃東西」，表達「尚未但未來會做」永遠用骨架詞 belum！'
+      },
+      {
+        id: 'ft-03',
+        topic: '否定雙軌預測（學前盲測：tidak vs bukan）',
+        question: '已知 dokter 是名詞「醫生」、sibuk 是形容詞「忙碌」。猜猜「他不是醫生，他很忙」哪一句才合乎印尼語底層邏輯？',
+        options: ['Dia bukan dokter, dia sibuk.', 'Dia tidak dokter, dia sibuk.', 'Dia bukan dokter, dia bukan sibuk.'],
+        answer: 'Dia bukan dokter, dia sibuk.',
+        insight: '🎯 名詞身分歸屬一律用 bukan 否定；動詞與形容詞一律用 tidak 否定（且形容詞前不需加動詞 is）！'
+      },
+      {
+        id: 'ft-04',
+        topic: '時間沙漏預測（學前盲測：setengah 半點邏輯）',
+        question: '已知 tujuh 是 7、delapan 是 8、setengah 是「一半」。猜猜印尼人約「jam setengah delapan」是指幾點幾分？',
+        options: ['07:30（邁向第 8 小時走了一半）', '08:30（8 點過後一半）', '04:00（8 的一半）'],
+        answer: '07:30（邁向第 8 小時走了一半）',
+        insight: '🎯 這是最多華人遲到或早到一小時的陷阱！印尼時間往前看下一個整點：setengah delapan ＝ 差半小時到八點 ＝ 7:30！'
+      },
+      {
+        id: 'ft-05',
+        topic: '主被動詞綴預測（學前盲測：meN- vs di-）',
+        question: '新聞裡看到「Buku ini ditulis oleh Budi」（buku=書, tulis=寫）。猜猜連寫的前綴 di- 把 tulis 變成了什麼意思？',
+        options: ['被寫（這本書是由 Budi 所寫的）', '正在寫（這本書正在寫 Budi）', '在寫字的地方（地點介詞）'],
+        answer: '被寫（這本書是由 Budi 所寫的）',
+        insight: '🎯 瞬間打通報紙閱讀任督二脈：連寫 di- + 動詞 ＝ 被動語態；分開寫 di + 地點（di kantor）＝ 在某地！'
+      }
+    ],
+
+    questionBookSeeds: [
+      {
+        id: 'qb-01',
+        question: '【自我提問】為什麼印尼人問「吃飽沒」不能回 Tidak makan，而必須回 Belum？',
+        answer: '因為 tidak 否定意願或習慣（我不吃），belum 才代表「到目前為止尚未，但之後會吃」！例句：Saya belum makan siang.',
+        visualHook: '🖼️ 視覺記憶畫面：想像面前有一個「空盤子上面擺著沙漏⏳」＝ BELUM（時間還沒到，等一下就有飯吃）！'
+      },
+      {
+        id: 'qb-02',
+        question: '【自我提問】跟印尼店員說「我們想點餐」該用 Kita 還是 Kami？邀朋友「我們走吧」呢？',
+        answer: '對店員說話不包含店員一起吃，用 Kami（Kami mau pesan）；邀朋友一起行動包含對方，用 Kita（Yuk kita pergi）！',
+        visualHook: '🖼️ 視覺記憶畫面：Ki-TA 結尾像「他也在圈圈裡擁抱🤗」；Ka-MI 結尾像「只有 Me 我方團隊舉手🙋」！'
+      },
+      {
+        id: 'qb-03',
+        question: '【自我提問】要怎麼在 1 秒內算準印尼語「jam setengah sembilan」是幾點？',
+        answer: '直接把後面的數字「減 1 再加 30 分」！sembilan (9) - 1 = 8:30（朝向 9 點的一半）。',
+        visualHook: '🖼️ 視覺記憶畫面：想像時鐘分針走到 6，正抬頭「仰望下一個整點 9 的山頂⛰️」＝ 8:30！'
+      },
+      {
+        id: 'qb-04',
+        question: '【自我提問】中文說「雖然很遠，但是很舒服」，翻成印尼語時最容易踩到什麼雙連詞地雷？',
+        answer: '用了 Walaupun jauh 後，後半句「絕對不可再加 tapi」，應直接說 tempat ini sangat nyaman 或加 tetap（仍然）！',
+        visualHook: '🖼️ 視覺記憶畫面：Walaupun 和 Tapi 是兩隻「王不見王的鬥雞🐓」，同一句裡只能留一隻！'
+      },
+      {
+        id: 'qb-05',
+        question: '【自我提問】閱讀看到 menyapu、memakai、menulis、mengambil 時，怎麼 1 秒還原被吃掉的字根首字母？',
+        answer: '記住清音 K-T-S-P 鼻音同化鐵律：meng→K(ambil/kirim)、men→T(tulis)、meny→S(sapu)、mem→P(pakai)！',
+        visualHook: '🖼️ 視覺記憶畫面：口訣「KTSP 碰到鼻音麵團就融化隱身🫠」，看到 meny- 99% 原形是 S 開頭！'
+      },
+      {
+        id: 'qb-06',
+        question: '【自我提問】在雅加達路邊聽到「Gue nggak ngerti gimana bayarnya」，對應哪 4 個標準書面詞？',
+        answer: 'Gue = Saya/Aku（我），nggak = tidak（不），ngerti = mengerti（懂），gimana = bagaimana（如何）！',
+        visualHook: '🖼️ 視覺記憶畫面：想像標準西裝（Baku）脫掉外套變夾腳拖T恤（Santai），頭尾音節被海風吹掉一半🌴！'
+      }
+    ],
+
+    feynmanTopics: [
+      {
+        id: 'feyn-01',
+        title: '1. 用一句白話向小學生解釋：tidak 與 bukan 到底差在哪？',
+        prompt: '請不看講義，用最簡單的白話解釋「什麼時候必須用 bukan、什麼時候用 tidak」，並自己造出 1 個對比例句（例如：不是學生 vs 不累）。',
+        socraticHint: '🤔 蘇格拉底線索（不直接給答案）：先想想看「醫生／咖啡」跟「喝／忙碌」在詞性上有什麼本質差別？如果把名詞貼上身分標籤，撕掉標籤要用哪一個詞？',
+        checkpoints: ['名詞|身分', '動詞|形容詞', 'bukan', 'tidak'],
+        modelIntuition: '✅ 費曼直覺基準：只要後面是「名詞或身分標籤」（誰／什麼東西），一律用 bukan（Dia bukan mahasiswa）；只要後面是「動作或狀態形容」（做什麼／怎麼樣），一律用 tidak（Dia tidak capek）！'
+      },
+      {
+        id: 'feyn-02',
+        title: '2. 解釋為什麼 jam setengah delapan 是 7:30 而不是 8:30？',
+        prompt: '試著向剛到雅加達的朋友解釋印尼人看時鐘「半點（setengah）」的思維模型，並舉出「6:30」的正確印尼語說法。',
+        socraticHint: '🤔 蘇格拉底線索：當你喝完「半杯第 8 杯水」時，你喝滿 8 杯了嗎？還是正從第 7 杯邁向第 8 杯的一半？那邁向 7 點的一半（6:30）該接哪個數字？',
+        checkpoints: ['半|一半|前|差|邁向|朝向', '7:30|七點半', 'setengah tujuh'],
+        modelIntuition: '✅ 費曼直覺基準：印尼語的 setengah X 是「邁向第 X 點鐘的路程走了一半（X - 0.5）」，所以 setengah delapan 是 7:30，而 6:30 就是 jam setengah tujuh！'
+      },
+      {
+        id: 'feyn-03',
+        title: '3. 解釋印尼語「D-M 後置修飾法則」為什麼跟中文剛好相反？',
+        prompt: '請用「中心主角先出場」的概念，解釋為什麼中文說「這件白衣服」，印尼語卻要倒過來排，並寫出正確印尼語詞序。',
+        socraticHint: '🤔 蘇格拉底線索：想像鏡頭先對準核心物品「衣服（baju）」，再補拍顏色「白（putih）」，最後手指出「這件（ini）」——排起來順序是什麼？',
+        checkpoints: ['名詞|主角|中心|前面|先', 'baju putih ini'],
+        modelIntuition: '✅ 費曼直覺基準：印尼語採 D-M（被修飾主角 D 在前，修飾特徵 M 在後）：先亮出主角 baju（衣服），再疊加屬性 putih（白色），最後鎖定指示詞 ini（這）→ baju putih ini！'
+      },
+      {
+        id: 'feyn-04',
+        title: '4. 解釋 kita 與 kami 兩個「我們」在社交場合用錯會發生什麼尷尬？',
+        prompt: '想像你跟同事對餐廳服務生說「我們想點餐」，若誤用 kita 會變成什麼意思？請白話說明兩者界線並各造一短句。',
+        socraticHint: '🤔 蘇格拉底線索：看聽你講話的那個人（服務生）有沒有要坐下來一起付錢吃這頓飯？包含聽者 vs 排除聽者各是哪一個字？',
+        checkpoints: ['包含|一起|聽者|對方', '排除|不含', 'kita', 'kami'],
+        modelIntuition: '✅ 費曼直覺基準：kita 包含聽話者（對服務生說 Kita mau pesan 會變成邀服務生坐下來一起點餐吃！）；對外人代表我方團隊必須用排除聽者的 kami（Kami mau pesan）！'
+      },
+      {
+        id: 'feyn-05',
+        title: '5. 解釋印尼語動詞不變形，如何精準表達過去、正在與未來？',
+        prompt: '請以 minum kopi（喝咖啡）為例，用白話解釋印尼語如何只靠替換動詞前面的「時間體貌骨架詞」切換三種時態。',
+        socraticHint: '🤔 蘇格拉底線索：動詞 minum 完全不動，像火車頭一樣在它前面掛上「已經／還沒／正在／將會」四節小車廂，分別對應哪幾個骨架詞？',
+        checkpoints: ['sudah|udah', 'belum', 'sedang|lagi', 'akan|mau'],
+        modelIntuition: '✅ 費曼直覺基準：印尼語把時態外包給動詞前的骨架標記：sudah minum（已喝過）、belum minum（還沒喝）、sedang/lagi minum（正在喝）、akan/mau minum（將要喝），動詞本身零變位！'
+      },
+      {
+        id: 'feyn-06',
+        title: '6. 解釋閱讀新聞的連寫 di- 與日常地點介詞 di 怎麼一秒分清？',
+        prompt: '為什麼 di kantor 要空格分開寫，而 dibeli 卻要連在一起寫？兩者在語法功能上有什麼天壤之別？',
+        socraticHint: '🤔 蘇格拉底線索：kantor（辦公室）是地點名詞，beli（買）是動作動詞——當 di 黏在動詞身上時，主詞是「買的人」還是「被買的東西」？',
+        checkpoints: ['地點|名詞|分開|空格', '被動|動詞|連寫', 'di'],
+        modelIntuition: '✅ 費曼直覺基準：空格分寫的「di + 地點名詞」（di kantor 在辦公室）表靜態空間位置；連寫的「di- + 動詞字根」（dibeli 被購買）則是被動語態詞綴！'
+      }
+    ],
+
+    octalysis: {
+      strategyDashboard: [
+        { pillar: '1. 業務與學習指標（遊戲目標）', logic: '真實語境產出率', metricKey: 'outcomes', desc: '7 天／30 天真實語境無提示開口率、平行文本零字典閱讀完成率、SRS 長期留存率' },
+        { pillar: '2. 目標使用者（Players）', logic: '四型動機光譜', metricKey: 'players', desc: '涵蓋成就者（精通認證）、探索者（語境解碼）、社交者（共學傳承）與殺手（極速裂變）' },
+        { pillar: '3. 期望行動（破關狀態 Win-States）', logic: '四大高直接性動作', metricKey: 'winstates', desc: '完成 50 骨架反射測驗、完成雙語無字典猜詞朗讀、執行三步閉書重說、完成 SRS 閉卷提取' },
+        { pillar: '4. 回饋機制（觸發 Triggers）', logic: '無關自尊數據遙測', metricKey: 'triggers', desc: '即時攔截中式直譯陷阱、五維速率瓶頸雷達圖、新聞 3+ 高頻金黃高亮、遺忘臨界提醒' },
+        { pillar: '5. 誘因與獎勵（Rewards）', logic: '白帽賦能優先於點數', metricKey: 'rewards', desc: '解鎖經典平行故事與個人語塊資產庫（IKEA 效應）、透明保底寶箱、真實跨文化表達掌控感' }
+      ],
+      journeyStages: [
+        {
+          id: 'discovery',
+          order: 1,
+          name: '1. 發現階段 (Discovery)',
+          risk: '好奇但懷疑：「我零基礎真的能在幾天內聽懂並開口說印尼語嗎？」',
+          drives: 'CD7 好奇心（黑帽右腦）＋ CD1 跨文化重大使命（白帽）',
+          design: '首頁「90 秒極速首勝 TTFW」與「5 名詞頓悟實驗」，不背新單字立刻見證長句裂變，打破背單字迷思。',
+          recommendedView: 'skeleton-view'
+        },
+        {
+          id: 'onboarding',
+          order: 2,
+          name: '2. 加入階段 (Onboarding)',
+          risk: '容易因規則太繁瑣或詞綴太長感到愚蠢而退縮（反核心動力）',
+          drives: 'CD2 發展與成就（白帽左腦）＋ 隱性遊戲化新手破關感',
+          design: '透過「強調／排除法」先砍掉複雜環綴，15 分鐘內用 5 名詞＋核心骨架在自由沙盒成功造出 10 句道地印尼話！',
+          recommendedView: 'skeleton-view'
+        },
+        {
+          id: 'scaffolding',
+          order: 3,
+          name: '3. 攀登階段 (Scaffolding)',
+          risk: '進入重複練習與聽力／詞綴高原期，易拖延或對外在點數麻木（過度辯證風險）',
+          drives: 'CD3 賦予創造力（黃金角落白帽右腦）＋ CD5 社交共學 ＋ 自願開啟 CD6 週衝刺死線',
+          design: '開放語塊替換裂變工作台、經典雙語平行選書、五維瓶頸雷達單點鑽研與費曼白板自我解釋。',
+          recommendedView: 'output-drill-view'
+        },
+        {
+          id: 'endgame',
+          order: 4,
+          name: '4. 結束階段 (Endgame)',
+          risk: '達標後不知下一步，或厭倦被「中斷連勝即歸零」的黑帽沉沒成本綁架',
+          drives: '純白帽轉向：CD1 導師使命傳承 ＋ CD3 創造精通 ＋ CD4 個人語料庫所有權（IKEA 效應）',
+          design: '提供「🛡️ 休養保護盾」零懲罰保連勝、匯出專屬語塊與問題筆記本資產、擔任費曼教學者或轉入每週 30 分鐘輕鬆維持模式。',
+          recommendedView: 'ultralearning-view'
+        }
+      ],
+      playerTypes: [
+        {
+          id: 'achiever',
+          icon: '🏆',
+          name: '成就者 (Achiever)',
+          matrix: '精通與破關（CD2 成就 ＋ CD4 所有權 ＋ 自願 CD6 挑戰）',
+          tagline: '追求清晰進度條、徹底消滅弱點雷達紅區、收齊全套骨架與語塊圖鑑！',
+          coachTone: '以精準掌握度百分比、五維瓶頸消除進度與階段里程碑達標作為核心回饋。',
+          questTitle: '🎯 成就者專屬任務：消滅五維雷達最弱項 ＆ 收齊 50 骨架反射圖鑑',
+          ctaLabel: '前往五維瓶頸雷達與三步閉環驗收 →',
+          targetView: 'output-drill-view'
+        },
+        {
+          id: 'explorer',
+          icon: '🧭',
+          name: '探索者 (Explorer)',
+          matrix: '探索與發現（CD3 創造授權 ＋ CD7 未知驚喜）',
+          tagline: '熱愛在經典故事與當地報紙中免查字典破譯新語境，並實驗不同學習法！',
+          coachTone: '強調語源構詞奧秘、雙語文化彩蛋與 A/B 學習實驗發現的樂趣。',
+          questTitle: '🔭 探索者專屬任務：破譯《小王子》平行故事 ＆ 獵捕新聞 3+ 高頻活詞匯入工作台',
+          ctaLabel: '前往雙語平行書庫與報紙活詞獵場 →',
+          targetView: 'reading-view'
+        },
+        {
+          id: 'socializer',
+          icon: '🤝',
+          name: '社交者 (Socializer)',
+          matrix: '合作與連結（CD5 社會影響與感恩經濟 ＋ CD1 傳承）',
+          tagline: '透過模擬語伴對話、費曼教學講給朋友聽與共學戰報分享獲得最大動力！',
+          coachTone: '聚焦跨文化人際得體度（Pak/Bu/Kak 溫度、kita 連結感）與師徒式費曼互評回饋。',
+          questTitle: '💬 社交者專屬任務：用費曼白板寫下 1 則白話教學卡分享給共學夥伴',
+          ctaLabel: '開啟費曼直覺白板與共學挑戰卡 →',
+          targetView: 'ultralearning-view'
+        },
+        {
+          id: 'killer',
+          icon: '⚡',
+          name: '殺手／競技者 (Killer)',
+          matrix: '限時極速挑戰與實力展示（自願開啟 CD6 稀缺緊迫 ＋ CD2 實力突破）',
+          tagline: '渴望高腎上腺素的限時反應對決，在相對前 10% 區間證明極速開口實力！',
+          coachTone: '俐落直接、聚焦反應秒數與連擊效率；挑戰結束後立刻導回白帽真實溝通掌控感。',
+          questTitle: '⏱️ 競技者自願挑戰：60 秒骨架詞裂變極速賽（挑戰鄰近前 10% 段位）',
+          ctaLabel: '自願開啟 60 秒骨架裂變極速賽 →',
+          targetView: 'skeleton-view'
+        }
+      ]
+    },
+
+    fissionSpeedDeck: [
+      { q: '「我還沒吃午餐，因為還在辦公室開會。」缺哪組骨架？\nSaya ___ makan siang ___ masih rapat di kantor.', opts: ['belum ... karena', 'tidak ... tapi', 'bukan ... kalau'], ans: 'belum ... karena' },
+      { q: '「他不是觀光客，他住在雅加達。」\nDia ___ turis, dia tinggal ___ Jakarta.', opts: ['bukan ... di', 'tidak ... ke', 'belum ... dari'], ans: 'bukan ... di' },
+      { q: '「雖然外面下大雨，這家咖啡館仍然很熱鬧。」（防雙連詞陷阱！）\n___ di luar hujan deras, kafe ini ___ ramai.', opts: ['Walaupun ... tetap', 'Walaupun ... tapi', 'Karena ... jadi'], ans: 'Walaupun ... tetap' },
+      { q: '「如果明天有時間，咱們（含你）一起去喝熱咖啡吧！」\n___ besok ada waktu, ___ minum kopi panas ya!', opts: ['Kalau ... kita', 'Kalau ... kami', 'Waktu ... mereka'], ans: 'Kalau ... kita' },
+      { q: '「我喜歡一邊工作一邊聽印尼語播客。」\nSaya suka kerja ___ mendengarkan podcast.', opts: ['sambil', 'supaya', 'antara'], ans: 'sambil' },
+      { q: '「我們早點出門，以免（為了不要）遇上塞車！」\nKita berangkat lebih pagi ___ tidak kena macet.', opts: ['supaya', 'walaupun', 'sebelum'], ans: 'supaya' },
+      { q: '「這件白衣服多少錢？」（注意 D-M 後置法則！）\nBerapa harga ___?', opts: ['baju putih ini', 'ini putih baju', 'putih baju ini'], ans: 'baju putih ini' },
+      { q: '「我們早上七點半（07:30）在車站前面見！」\nKita ketemu jam ___ di depan stasiun!', opts: ['setengah delapan', 'setengah tujuh', 'delapan setengah'], ans: 'setengah delapan' },
+      { q: '「不好意思，我點的餐到現在還沒來。」\nMaaf, pesanan saya ___ datang sampai ___.', opts: ['belum ... sekarang', 'tidak ... kemarin', 'bukan ... nanti'], ans: 'belum ... sekarang' },
+      { q: '「你要在這裡內用，還是打包外帶？」\nMau makan di sini ___ dibungkus?', opts: ['atau', 'dan', 'karena'], ans: 'atau' },
+      { q: '「據我所知，那家店可以用 QRIS 付款。」\n___, toko ___ bisa bayar pakai QRIS.', opts: ['Setahu saya ... itu', 'Menurut ... ini toko', 'Masalahnya ... bukan'], ans: 'Setahu saya ... itu' },
+      { q: '「吃飯之前，我們先洗手吧。」\n___ makan, mari ___ cuci tangan.', opts: ['Sebelum ... kita', 'Setelah ... kami', 'Sambil ... bukan'], ans: 'Sebelum ... kita' }
+    ],
+
+    aiPromptEngineering: {
+      contextDimensions: [
+        { key: 'learnerStageAndGoal', label: '1. 學習者階段與目標類型', source: '《Ultralearning》後設學習 ×《遊戲化》第二級架構', role: '標明處於「發現／加入／攀登／結束」哪一階段與目標（旅遊應急／日常流利／商務／檢定），決定強調／排除法嚴格度。' },
+        { key: 'masteredSkeletonAndVerbs', label: '2. 已掌握骨架與動詞清單', source: '《7天學會全球最難語言》', role: '傳入用戶已熟練的 50 功能詞與 20 動詞真實子集，強制 AI 僅在已知骨架內進行 i+1 擴展，嚴禁超綱炫技。' },
+        { key: 'knowledgeColumnTag', label: '3. 知識三欄標籤', source: '《Ultralearning》知識分類', role: '標註當前任務屬於「概念（規則理解）」、「事實（語塊記憶）」或「程序（發音／語流）」，自動切換引導策略。' },
+        { key: 'playerMotivationType', label: '4. 玩家動機偏好標籤', source: '《遊戲化實戰全書》第三級架構', role: '標示用戶偏向「成就者／探索者／社交者／競技者」，動態調整挑戰提案與 CD3 賦能回饋語氣。' },
+        { key: 'errorTelemetryHistory', label: '5. 錯誤歸因歷史（遙測數據）', source: '《馬斯克原理》反饋迴路', role: '傳入本機實測最常犯的瓶頸（如 tidak/bukan、D-M 詞序、setengah 半點、Baku/Santai），主動設計單點鑽研。' },
+        { key: 'struggleSafetyMargin', label: '6. 容錯安全邊際設定', source: '《馬斯克原理》非災難性試錯', role: '設定 10 分鐘掙扎計時上限與單句生詞密度上限（≤ 1 個 i+1 新詞），防止超前劇透或認知過載崩潰。' }
+      ],
+      modes: [
+        {
+          id: 'pruner',
+          name: '模式一：後設減法與白痴指數裁剪器 (Metalearning Pruner)',
+          targetModule: '2.1 減法地圖與專案啟動大廳',
+          columnTag: '概念 (Concept) × 系統減法',
+          desc: '扮演「第一性原理課程工程師」，拆解印尼語三欄地圖、套用五步減法刪除冷門環綴與孤立名詞表，計算白痴指數並輸出明確延後清單（Exclude List）。',
+          userPromptSample: '我的目標是「30 天內在雅加達能獨立搭車、點餐、跟同事日常聊天並看懂生活短訊」，每天可投入 35 分鐘。請幫我執行五步減法裁剪並計算白痴指數。'
+        },
+        {
+          id: 'skeleton_drill',
+          name: '模式二：骨架詞與 Chunks 裂變教練 (Skeleton & Chunk Forge)',
+          targetModule: '2.2 骨架詞與語塊裂變引擎',
+          columnTag: '程序 (Procedure) × 條件反射',
+          desc: '嚴守「禁用孤立名詞教學」鐵律！每次僅鎖定 1 個黃金起手式或核心動詞，強制在我已掌握的 50 骨架詞內做時間、因果、轉折、條件高頻替換裂變。',
+          userPromptSample: '請鎖定黃金起手式「Menurut saya... / Sebenarnya...」與核心動詞「pergi / bayar」，只用我已掌握的骨架詞帶我做 5 輪因果與轉折替換裂變（每輪請等我先造句）！'
+        },
+        {
+          id: 'parallel_reader',
+          name: '模式三：平行對照與不查字典引導師 (Parallel Reading Scaffold)',
+          targetModule: '2.3 雙語平行沉浸閱讀器',
+          columnTag: '概念＋事實 (i+1 語境解碼)',
+          desc: '先給 2 句生動中文畫面摘要建立情境；當學習者問生詞時「嚴禁直接給字典翻譯」，必須引導回母語劇情與前後骨架詞自行猜義，並自動標記重複 ≥ 3 次的高頻活詞。',
+          userPromptSample: '請用印尼語寫一段 5 句話的《小王子》或「雅加達雨天叫車」短篇場景，先給我 2 句中文畫面摘要，當我問裡面某個詞的意思時，請引導我猜詞不要直接劇透翻譯！'
+        },
+        {
+          id: 'corrective_3step',
+          name: '模式四：三步防錯與壞消息優先評審 (3-Step Telemetry Evaluator)',
+          targetModule: '2.4 直接實戰與三步防錯閉環',
+          columnTag: '程序 (Procedure) × 壞消息優先糾錯',
+          desc: '設定為「無關自尊的數據遙測員」，奉行「好話是迷魂藥，壞話才救命」：1. 無提示要求輸出 → 2. 一針見血抓出中式直譯與 Baku/Santai 差異（零廉價讚美）→ 3. 強制要求遮住答案憑記憶重說一遍才准過關！',
+          userPromptSample: '請考我一題容易犯「中式直譯錯誤」的印尼語生活情境題（先不要給我任何印尼語提示），等我回答後嚴格執行三步防錯閉環！'
+        },
+        {
+          id: 'feynman_socratic',
+          name: '模式五：費曼白板與掙扎計時導師 (Feynman & Struggle Mentor)',
+          targetModule: '2.6 費曼直覺驗收區',
+          columnTag: '概念 (Concept) × 合意困難',
+          desc: '進入「蘇格拉底＋費曼驗收模式」：絕不長篇大論講文法，要求學習者用白話與生活實例解釋底層規律；卡關時僅給最小場景線索保護 10 分鐘掙扎空間。',
+          userPromptSample: '我想確認自己是否真的搞懂印尼語「meN- 主動 vs di- 被動（以及 di 地點分寫）」的底層直覺，請用費曼蘇格拉底模式考我，在我自己推導出來前絕對不要直接告訴我完整規則！'
+        }
+      ],
+      redLines: [
+        {
+          id: 'rl1',
+          code: '紅線一',
+          title: '嚴防「HAL 9000 式目標衝突」——追求真實勝過討好使用者',
+          source: '《馬斯克原理》目標一致性',
+          rule: '嚴禁同時要求 AI「永遠讓用戶自信開心」與「嚴格糾正中式直譯」。必須明確將「語言真實性與客觀遙測糾錯」置於情緒安撫之上。',
+          badPattern: '永遠鼓勵|充滿自信|不論對錯都稱讚|always praise|make user feel great',
+          goodMustHave: '客觀遙測|壞消息優先|語言真實性優先於情緒安撫'
+        },
+        {
+          id: 'rl2',
+          code: '紅線二',
+          title: '嚴防「過度辯證效應」——禁止濫發空洞點數與廉價讚美',
+          source: '《遊戲化實戰全書》內在動機保護',
+          rule: '禁止每次回答都刷「太棒了！天才！+100分！」，回饋必須聚焦於 CD3 創造力與具體語法組合效果（如指出如何用 tapi 與 karena 串起觀點）。',
+          badPattern: '你真是天才|太棒了恭喜獲得|獎勵你1000分|super genius',
+          goodMustHave: '禁止廉價讚美|聚焦創造力與具體結構回饋|CD3'
+        },
+        {
+          id: 'rl3',
+          code: '紅線三',
+          title: '禁止「白帽轉黑帽懲罰語氣」——避免 $3 托兒所罰款效應',
+          source: '《遊戲化實戰全書》帽色倫理',
+          rule: '嚴禁扮成冷酷監工威脅「沒完成就扣分歸零／警告懲罰」。任何限時黑帽緊迫挑戰必須由用戶自願開啟，且結算立刻導回白帽意義。',
+          badPattern: '扣除進度|連勝歸零懲罰|發出嚴重警告|偷懶就扣分',
+          goodMustHave: '禁止懲罰性黑帽威脅|自願開啟|白帽意義'
+        },
+        {
+          id: 'rl4',
+          code: '紅線四',
+          title: '禁止「局部優化與超前劇透」——嚴守五步減法與 10 分鐘掙扎原則',
+          source: '《馬斯克原理》五步減法 ×《Ultralearning》合意困難',
+          rule: '禁止炫技列出 5 個罕見同義詞或歷史詞源；用戶卡住時嚴禁立刻貼出完整翻譯解答，必須先給場景／骨架線索保護掙扎空間。',
+          badPattern: '順便列出所有同義詞與詞源|立刻給出完整翻譯與詳解|補充十種罕見用法',
+          goodMustHave: '禁止超綱炫技與罕見同義詞|保護掙扎空間|先給場景線索不直接劇透'
+        },
+        {
+          id: 'rl5',
+          code: '紅線五',
+          title: '強制執行「三步防錯閉環」——禁止在第一輪給完答案就結束',
+          source: '《7天學會全球最難語言》× 主動提取科學',
+          rule: '內建三步狀態機：只要給出修正後的道地印尼語，對話末尾必須要求學習者「不看剛才文字，憑記憶重新說或打出一遍」，確認完成第三步才算結案。',
+          badPattern: '改寫完直接結束本題|直接進入下一題不需複述',
+          goodMustHave: '三步防錯狀態機|遮住答案憑記憶重述|確認完成第三步主動複述'
+        },
+        {
+          id: 'rl6',
+          code: '紅線六',
+          title: '守住「非災難性試錯」底線——嚴控 i+1 生詞密度保護長期留存',
+          source: '《馬斯克原理》非災難性試錯 × Krashen i+1',
+          rule: '鼓勵低風險大膽犯錯並將錯誤轉為遙測數據；嚴格限制單次輸入生詞密度（僅限已掌握骨架 ＋ ≤ 1 個新實詞），防止認知負荷過載崩潰。',
+          badPattern: '一次塞入大量C2新聞長難句|測試越難越生僻越好',
+          goodMustHave: '嚴控 i+1 生詞密度|非災難性試錯|將錯誤轉化為遙測數據'
+        }
+      ]
+    }
   }
 };
 
