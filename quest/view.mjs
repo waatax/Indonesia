@@ -44,6 +44,8 @@ const ui = {
   showContextZh: false,
   closedBookHide: false,
   closedBookDone: false,
+  closedBookDraft: '',
+  closedBookMsg: '',
   rateMode: 0.95,
   isRecording: false,
   micHint: ''
@@ -646,10 +648,18 @@ function renderFeedbackSheet() {
             ${
               ui.closedBookHide
                 ? `<div class="closed-book-box" data-no-indo-tip="1">
-                    <strong>🙈 閉書重說模式（步驟 3）：答案已遮蔽！</strong>
-                    <p>請憑記憶「大聲重說一遍」剛才的正確印尼語，完成神經與口腔肌肉編碼！</p>
-                    <button type="button" class="feedback-audio-btn correct" data-act="confirm-closed-book">${ui.closedBookDone ? '✓ 已完成閉書重說！' : '✓ 我已閉書大聲重說完畢'}</button>
-                    <button type="button" class="feedback-audio-btn wrong alt" data-act="toggle-closed-book">👀 再偷看一次答案</button>
+                    <strong>🙈 閉書重說模式（紅線五強制步驟 3）：答案已遮蔽！</strong>
+                    <p style="margin:4px 0 8px;">請憑記憶「開口說出」或「盲打還原」剛才的正確印尼語，真正建立主動提取神經迴路：</p>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                      <input type="text" id="quest-closed-book-input" value="${esc(ui.closedBookDraft)}" placeholder="不看答案，輸入或語音說出剛才的印尼語正解..." style="flex:1 1 200px;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line-d);background:var(--card);color:var(--ink);font-size:14px;" lang="id" autocomplete="off" />
+                      <button type="button" class="feedback-audio-btn wrong" data-act="closed-book-mic">${ui.isRecording ? '⏹️ 收音中...' : '🎙️ 語音重說 (id-ID)'}</button>
+                    </div>
+                    ${ui.closedBookMsg ? `<div style="font-size:12.5px;font-weight:800;color:${ui.closedBookDone ? '#15803d' : '#b45309'};margin-bottom:6px;">${esc(ui.closedBookMsg)}</div>` : ''}
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="feedback-audio-btn correct" data-act="verify-closed-book">${ui.closedBookDone ? '✓ 閉書重說驗證通過！' : '✓ 驗證我的閉書重說'}</button>
+                      <button type="button" class="feedback-audio-btn correct" data-act="confirm-closed-book" title="無麥克風且純口頭朗讀者點此確認">🗣️ 我已純口頭大聲唸對 2 遍</button>
+                      <button type="button" class="feedback-audio-btn wrong alt" data-act="toggle-closed-book">👀 再偷看一次答案</button>
+                    </div>
                    </div>`
                 : `<p class="feedback-text" style="font-weight:800;color:var(--red-d);font-size:17px;">${esc(answerText(fb.item))}</p>`
             }
@@ -830,6 +840,24 @@ function renderPractice() {
             開始速刷
           </button>
         </div>
+
+        <!-- Nine-Source Cross-System Accelerator Bridge -->
+        <div style="padding:20px;border-radius:var(--radius);background:var(--card);border:2px solid var(--green);box-shadow:0 4px 0 var(--line-d);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:900;color:var(--green);">🌀 九大來源超速習得 × 跨站遙測聯動</span>
+            <span style="font-size:12px;font-weight:800;color:var(--orange);">
+              ${new Date().getDay() === 0 ? '🛡️ 今日為週日骨牌緩衝日（無罪惡感保連勝）' : '🗓️ 週一～週六內容推進日（週日享免費骨牌緩衝）'}
+            </span>
+          </div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--ink);margin:0 0 6px;">把闖關錯題送進主站「三重骨架、泡腦子與 AI 三階指令艙」加速突破！</h3>
+          <p style="font-size:13.5px;color:var(--ink-secondary);margin:0 0 12px;line-height:1.5;">你在 Quest 的所有答錯紀錄已自動同步至主站五維瓶頸雷達與 AI 六維遙測變數，一鍵切換深度訓練：</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="../#skeleton-view" class="unit-guide-btn" style="text-decoration:none;">🔬 12 句假人解剖 ＆ 9 秒千層派</a>
+            <a href="../#reading-view" class="unit-guide-btn" style="text-decoration:none;">🎧 泡腦子六階調頻 ＆ 重疊朗讀 WPM</a>
+            <a href="../#output-drill-view" class="unit-guide-btn" style="text-decoration:none;">✍️ 逆翻譯 20 遍 ＆ 五維瓶頸雷達</a>
+            <a href="../#ultralearning-view" class="unit-guide-btn" style="text-decoration:none;">🤖 13 週螺旋藍圖 ＆ AI 三階指令艙</a>
+          </div>
+        </div>
       </div>
     </div>
   `;
@@ -880,12 +908,27 @@ function renderLibrary() {
       <p style="color:var(--ink-secondary);margin-bottom:18px;">先立起骨架與語塊，再搭配主站的平行閱讀與三步開口訓練，聽說讀進步最快！</p>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
-        <a href="../#skeleton-view" class="unit-guide-btn" style="text-decoration:none;">⚡ 主站 50 骨架×20 動詞核裂變</a>
-        <a href="../#reading-view" class="unit-guide-btn" style="text-decoration:none;">📘 主站防查字典平行閱讀室</a>
-        <a href="../#output-drill-view" class="unit-guide-btn" style="text-decoration:none;">🎤 主站三步防錯開口閉環</a>
+        <a href="../#skeleton-view" class="unit-guide-btn" style="text-decoration:none;">⚡ 主站三重骨架（12句解剖＋50詞＋9秒千層派）</a>
+        <a href="../#reading-view" class="unit-guide-btn" style="text-decoration:none;">🎧 主站泡腦子調頻＆平行閱讀 WPM</a>
+        <a href="../#output-drill-view" class="unit-guide-btn" style="text-decoration:none;">✍️ 主站逆翻譯20遍＆三步防錯閉環</a>
+        <a href="../#ultralearning-view" class="unit-guide-btn" style="text-decoration:none;">🌀 主站 13 週螺旋藍圖＆AI 三階指令</a>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:16px;">
+        <details style="padding:16px;border-radius:var(--radius);background:var(--card);border:2px solid var(--orange);" open>
+          <summary style="font-weight:800;font-size:16px;cursor:pointer;">🔬 Tim Ferriss 12 句碰撞假人解剖 × 清野孝彌 1 天極簡文法 4 鐵則</summary>
+          <div style="margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-secondary);">
+            <p><strong>⚖️ 1 天上場 4 鐵則：</strong>① 發音＝拼音（重音倒數第二音節、字尾 -k 喉塞急煞）；② 語序 SVO＋D-M 主角永遠站最前（<em>kopi panas ini</em>）；③ 免變位三時態（動詞前貼 <em>sudah / belum / sedang / akan</em>）；④ 狀態句優先（A = B 零 be 動詞：<em>Buku ini sangat menarik</em>）！</p>
+            <p><strong>🍎 12 金句核心斷層速記（apel 蘋果 & Budi）：</strong></p>
+            <ul style="margin-left:18px;margin-top:4px;">
+              <li>零 be 動詞＋指示後置：<em>Apel itu merah.</em>（蘋果-那顆 紅的）</li>
+              <li>所有格名詞後置零「的」：<em>Itu apel Budi.</em>（那是 布迪的蘋果）</li>
+              <li>雙賓語與無「把」字句：<em>Saya memberi Budi apel.</em> ／ <em>Dia memberikannya kepada Budi.</em></li>
+              <li>數量詞免重疊鐵律：<em>Apel-apel itu merah.</em> 但有數量詞時單形：<em>Tiga apel / Banyak apel</em>（嚴禁 banyak apel-apel！）</li>
+              <li>零倒裝疑問與情態零變位：<em>Apakah apel itu merah?</em> ／ <em>Saya harus / ingin / akan memberikannya besok.</em></li>
+            </ul>
+          </div>
+        </details>
         <details style="padding:16px;border-radius:var(--radius);background:var(--card);border:2px solid var(--green);" open>
           <summary style="font-weight:800;font-size:16px;cursor:pointer;">🦴 50 高頻功能骨架詞（五大條件反射組）</summary>
           <div style="margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-secondary);">
@@ -1138,14 +1181,76 @@ function bindEvents() {
     }
     if (e.target.closest('[data-act="toggle-closed-book"]')) {
       ui.closedBookHide = !ui.closedBookHide;
+      ui.closedBookMsg = '';
       sound.sfx('tap');
       render();
       return;
     }
     if (e.target.closest('[data-act="confirm-closed-book"]')) {
       ui.closedBookDone = true;
+      ui.closedBookMsg = '✓ 已記錄純口頭無提示大聲複述 2 遍（神經迴路已強化）！';
       sound.sfx('combo');
       render();
+      return;
+    }
+    if (e.target.closest('[data-act="verify-closed-book"]')) {
+      const cbIn = root.querySelector('#quest-closed-book-input');
+      if (cbIn) ui.closedBookDraft = cbIn.value;
+      const target = spokenAnswer(ui.activeFeedback?.item) || answerText(ui.activeFeedback?.item);
+      const norm = s => String(s || '').toLowerCase().replace(/[.,!?;:"()[\]…—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+      const targetTokens = norm(target).split(' ').filter(w => w.length >= 2);
+      const userNorm = norm(ui.closedBookDraft);
+      if (!userNorm) {
+        ui.closedBookDone = false;
+        ui.closedBookMsg = '⛔ 紅線五提醒：請先用麥克風說出或盲打輸入剛才的正解，再點擊驗證！';
+        sound.sfx('wrong');
+        render();
+        return;
+      }
+      const hits = targetTokens.filter(w => userNorm.includes(w)).length;
+      const ratio = targetTokens.length ? (hits / targetTokens.length) : 1;
+      if (ratio >= 0.7 || userNorm === norm(target)) {
+        ui.closedBookDone = true;
+        ui.closedBookMsg = `✅ 閉書主動提取驗證通過（關鍵詞命中 ${Math.round(ratio * 100)}%）！`;
+        sound.sfx('combo');
+        window.IndoGameJuice?.rewardAction?.({ xp: 5, category: 'output' });
+      } else {
+        ui.closedBookDone = false;
+        ui.closedBookMsg = `↻ 閉書還原度 ${Math.round(ratio * 100)}%（未達 70%），試著回想語序再說／打一次！`;
+        sound.sfx('wrong');
+      }
+      render();
+      return;
+    }
+    if (e.target.closest('[data-act="closed-book-mic"]')) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        ui.closedBookMsg = '此瀏覽器不支援語音辨識，請直接在輸入框盲打驗證！';
+        render();
+        return;
+      }
+      try {
+        const rec = new SR();
+        rec.lang = 'id-ID';
+        rec.interimResults = false;
+        ui.isRecording = true;
+        ui.closedBookMsg = '🎙️ 正在聆聽你的閉書印尼語複述...';
+        render();
+        rec.onresult = evt => {
+          const text = evt.results?.[0]?.[0]?.transcript || '';
+          if (text) ui.closedBookDraft = text;
+          ui.isRecording = false;
+          ui.closedBookMsg = text ? `🎙️ 已辨識：「${text}」— 點擊「驗證我的閉書重說」核對！` : '未偵測到清晰語音，請再試一次';
+          render();
+        };
+        rec.onerror = () => { ui.isRecording = false; ui.closedBookMsg = '收音失敗，請改用鍵盤盲打驗證！'; render(); };
+        rec.onend = () => { if (ui.isRecording) { ui.isRecording = false; render(); } };
+        rec.start();
+      } catch {
+        ui.isRecording = false;
+        ui.closedBookMsg = '無法啟用麥克風，請直接盲打驗證！';
+        render();
+      }
       return;
     }
     if (e.target.closest('[data-act="quest-voice-input"]')) {
@@ -1339,6 +1444,10 @@ function bindEvents() {
     if (e.target.id === 'daily-goal') { game.setGoal(e.target.value); render(); }
   });
   root.addEventListener('input', e => {
+    if (e.target.id === 'quest-closed-book-input') {
+      ui.closedBookDraft = e.target.value;
+      return;
+    }
     if (e.target.id === 'quest-text-input') {
       ui.inputVal = e.target.value;
       const checkBtn = root.querySelector('[data-act="submit-answer"]');
@@ -1429,6 +1538,8 @@ function resetSessionUI() {
   ui.showContextZh = false;
   ui.closedBookHide = false;
   ui.closedBookDone = false;
+  ui.closedBookDraft = '';
+  ui.closedBookMsg = '';
   ui.isRecording = false;
   ui.micHint = '';
 }
@@ -1494,6 +1605,8 @@ function handleNextQuestion() {
   ui.showContextZh = false;
   ui.closedBookHide = false;
   ui.closedBookDone = false;
+  ui.closedBookDraft = '';
+  ui.closedBookMsg = '';
   ui.isRecording = false;
   ui.micHint = '';
 

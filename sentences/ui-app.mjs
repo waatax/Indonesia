@@ -210,8 +210,8 @@ export async function mountSentenceFirstApp(rootEl) {
     lsSessionRight: 0,
     lsSessionTotal: 0,
 
-    // Mode E & F: Speaking & Shadowing
-    spSubMode: 'speaking', // speaking | shadowing
+    // Mode E & F: Speaking, Shadowing/Overlapping & 3-Sec Pause Q&A Loop
+    spSubMode: 'speaking', // speaking | shadowing | pause3s
     spQueue: [],
     spIdx: 0,
     spShowHint: false,
@@ -221,8 +221,11 @@ export async function mountSentenceFirstApp(rootEl) {
     spResult: null,
     shSpeed: 0.9,
     shLooping: false,
+    shOverlapMode: true,
     shActiveChunk: -1,
     shPassCount: 0,
+    p3sRunning: false,
+    p3sPhase: '',
 
     // Mode G: Sentence Builder
     bdSubMode: 'matrix',   // scramble | cloze | matrix | transform | free
@@ -1257,12 +1260,13 @@ export async function mountSentenceFirstApp(rootEl) {
       <div class="sf-card">
         <div class="sf-card-head">
           <div>
-            <span class="sf-kicker">🗣️ Mode E & F · 主動口說輸出 × 分段與整句跟讀（Shadowing）</span>
-            <h3>${ui.spSubMode === 'speaking' ? '看中文主動說出印尼文（口腔反射訓練）' : '母語發音分段＋整句跟讀（語速節奏模仿）'}</h3>
+            <span class="sf-kicker">🗣️ Mode E & F · 主動口說 × Kazuma 重疊練習（Overlapping）× 3 秒暫停問答流</span>
+            <h3>${ui.spSubMode === 'speaking' ? '看中文主動說出印尼文（口腔反射訓練）' : ui.spSubMode === 'pause3s' ? '邊走邊捂耳搶答：3 秒暫停問答通勤連播流' : '母語發音分段＋Kazuma 同步疊音跟讀'}</h3>
           </div>
           <div class="sf-seg-group">
-            <button type="button" class="sf-seg-btn ${ui.spSubMode === 'speaking' ? 'active' : ''}" data-action="set-sp-submode" data-sub="speaking">🎤 Mode E 口說模式</button>
-            <button type="button" class="sf-seg-btn ${ui.spSubMode === 'shadowing' ? 'active' : ''}" data-action="set-sp-submode" data-sub="shadowing">🔁 Mode F 跟讀模式</button>
+            <button type="button" class="sf-seg-btn ${ui.spSubMode === 'speaking' ? 'active' : ''}" data-action="set-sp-submode" data-sub="speaking">🎤 Mode E 口說</button>
+            <button type="button" class="sf-seg-btn ${ui.spSubMode === 'shadowing' ? 'active' : ''}" data-action="set-sp-submode" data-sub="shadowing">🎧 Mode F 重疊跟讀</button>
+            <button type="button" class="sf-seg-btn ${ui.spSubMode === 'pause3s' ? 'active' : ''}" data-action="set-sp-submode" data-sub="pause3s">🚶 3 秒問答流</button>
           </div>
         </div>
 
@@ -1340,7 +1344,7 @@ export async function mountSentenceFirstApp(rootEl) {
               </div>
             `}
           </div>
-        ` : `
+        ` : ui.spSubMode === 'shadowing' ? `
           <!-- Mode F: Shadowing -->
           <div class="sf-shadowing-stage">
             <div class="sf-main-sentence-box">
@@ -1373,9 +1377,17 @@ export async function mountSentenceFirstApp(rootEl) {
             </div>
 
             <div class="sf-section-block">
-              <h4>步驟 2：完整句子反覆跟讀</h4>
+              <h4>步驟 2：完整句子反覆跟讀 × Kazuma「重疊練習（Overlapping）」</h4>
+              <p class="sf-muted-sm" style="margin-bottom:0.55rem;">
+                ${ui.shOverlapMode
+                  ? '🎧 <strong>Kazuma 重疊同步模式已開啟：</strong>請在按下播放的<strong>同一秒同步看著句子大聲疊音唸出來</strong>（聽、說、讀三感官合一，壓縮間隔至 0.45 秒）！'
+                  : '🔁 <strong>傳統影子跟讀模式：</strong>每句播完預留 1.6 秒空檔供你複誦。'}
+              </p>
               <div class="sf-audio-bar">
                 <button type="button" class="sf-btn primary" data-action="play-sh-full" data-text="${esc(item.spoken)}"><i class="fa-solid fa-play"></i> 完整播放 (${ui.shSpeed}x)</button>
+                <button type="button" class="sf-btn ${ui.shOverlapMode ? 'primary' : 'outline'}" data-action="toggle-sh-overlap">
+                  🎧 ${ui.shOverlapMode ? '重疊練習 Overlapping：開啟' : '切換重疊練習'}
+                </button>
                 <button type="button" class="sf-btn ${ui.shLooping ? 'danger' : 'secondary'}" data-action="toggle-sh-loop" data-text="${esc(item.spoken)}">
                   <i class="fa-solid ${ui.shLooping ? 'fa-stop' : 'fa-repeat'}"></i> ${ui.shLooping ? '停止反覆跟讀' : '開啟反覆跟讀循環'}
                 </button>
@@ -1385,6 +1397,25 @@ export async function mountSentenceFirstApp(rootEl) {
               </div>
             </div>
           </div>
+        ` : ui.spSubMode === 'pause3s' ? `
+          <!-- 3-Second Pause Q&A Commute Audio Loop (Kumehara x Seino) -->
+          <div class="sf-speaking-stage" data-no-indo-tip="1">
+            <div class="sf-prompt-box">
+              <span class="sf-kicker">🚶 粂原圭太郎 × 清野孝彌「3 秒暫停問答錄音連播法」（建議邊走路或輕捂單耳製造聽覺違和感！）</span>
+              <div class="sf-zh-headline">${esc(item.zh)}</div>
+              <p class="sf-muted-sm">情境：${esc(item.situation)} ｜ ${ui.p3sPhase ? `<strong style="color:var(--primary);">${esc(ui.p3sPhase)}</strong>` : '按下啟動後：系統顯示中文並停頓 3 秒讓你開口搶答 → 自動播母語正解 → 自動推進下一句！'}</p>
+              ${ui.p3sPhase.includes('正解') ? `<div class="sf-ref-ans" style="margin-top:0.55rem;"><strong>🇮🇩 原音核對：</strong>${esc(item.spoken)} <span class="sf-ipa sm">${esc(item.ipa)}</span></div>` : ''}
+            </div>
+            <div class="sf-audio-bar" style="justify-content:center;margin-top:0.9rem;">
+              <button type="button" class="sf-btn ${ui.p3sRunning ? 'danger' : 'primary'} lg" data-action="toggle-p3s-loop">
+                <i class="fa-solid ${ui.p3sRunning ? 'fa-stop' : 'fa-person-walking'}"></i>
+                ${ui.p3sRunning ? '停止 3 秒問答通勤連播' : '啟動 3 秒暫停問答自動連播'}
+              </button>
+            </div>
+          </div>
+        ` : `
+          <!-- Fallback -->
+          <div></div>
         `}
 
         <div class="sf-pager-bar">
@@ -2195,6 +2226,8 @@ export async function mountSentenceFirstApp(rootEl) {
     if (action === 'set-sp-submode') {
       stopLoop();
       stopRecognition();
+      ui.p3sRunning = false;
+      ui.p3sPhase = '';
       ui.spSubMode = btn.dataset.sub;
       resetSpeakingTurn();
       render();
@@ -2275,6 +2308,43 @@ export async function mountSentenceFirstApp(rootEl) {
       speakIndo(btn.dataset.text, ui.shSpeed);
       return;
     }
+    if (action === 'toggle-sh-overlap') {
+      ui.shOverlapMode = !ui.shOverlapMode;
+      render();
+      return;
+    }
+    if (action === 'toggle-p3s-loop') {
+      if (ui.p3sRunning) {
+        stopLoop();
+        ui.p3sRunning = false;
+        ui.p3sPhase = '';
+        render();
+      } else {
+        stopLoop();
+        ui.p3sRunning = true;
+        const stepP3s = () => {
+          if (!ui.p3sRunning) return;
+          const curItem = ui.spQueue[ui.spIdx % Math.max(1, ui.spQueue.length)] || curriculum.core30[0];
+          ui.p3sPhase = '⏳ 停頓 3 秒！請立刻開口搶答這句印尼文...';
+          render();
+          activeLoopTimer = setTimeout(() => {
+            if (!ui.p3sRunning) return;
+            ui.p3sPhase = '🔊 母語正解核對中（跟著重疊唸一遍！）';
+            render();
+            speakIndo(curItem.spoken, ui.shSpeed).then(() => {
+              if (!ui.p3sRunning) return;
+              activeLoopTimer = setTimeout(() => {
+                if (!ui.p3sRunning) return;
+                ui.spIdx = (ui.spIdx + 1) % Math.max(1, ui.spQueue.length);
+                stepP3s();
+              }, 1400);
+            });
+          }, 3000);
+        };
+        stepP3s();
+      }
+      return;
+    }
     if (action === 'toggle-sh-loop') {
       const text = btn.dataset.text;
       if (ui.shLooping) {
@@ -2288,7 +2358,7 @@ export async function mountSentenceFirstApp(rootEl) {
           if (!ui.shLooping) return;
           speakIndo(text, ui.shSpeed).then(() => {
             if (!ui.shLooping) return;
-            activeLoopTimer = setTimeout(runCycle, 1600);
+            activeLoopTimer = setTimeout(runCycle, ui.shOverlapMode ? 450 : 1600);
           });
         };
         runCycle();
@@ -2402,6 +2472,23 @@ export async function mountSentenceFirstApp(rootEl) {
         awardXp(progress, 10);
         addStudyMinutes(progress, 0.5);
         persist(10);
+      } else if (ui.bdFreeDiag.issues?.length) {
+        // Sync free-compose Chinese-interference trap to shared Four-Engine telemetry store
+        try {
+          const rawUltra = localStorage.getItem('indo_ultralearning_state_v1');
+          const uState = rawUltra ? JSON.parse(rawUltra) : { drillMistakes: {}, errorLog: [] };
+          uState.drillMistakes ||= { listening: 0, reading: 0, skeleton: 0, register: 0, output: 0 };
+          uState.drillMistakes.output = (uState.drillMistakes.output || 0) + 1;
+          uState.errorLog ||= [];
+          uState.errorLog.unshift({
+            at: Date.now(),
+            category: 'SentenceFirst:FreeCompose',
+            trap: String(ui.bdFreeDiag.issues[0]).slice(0, 80),
+            userRaw: String(ui.bdFreeInput || '').slice(0, 60)
+          });
+          if (uState.errorLog.length > 20) uState.errorLog.length = 20;
+          localStorage.setItem('indo_ultralearning_state_v1', JSON.stringify(uState));
+        } catch {}
       }
       render();
       return;

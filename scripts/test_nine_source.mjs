@@ -165,4 +165,56 @@ assert.ok(pStageB.includes('母語預編輯') && pStageB.includes('10 歲精神�
 assert.ok(pStageC.includes('20 遍') && pStageC.includes('憑記憶'), 'Stage C prompt must enforce Tammet 3-step closed-book 20x oral loop');
 
 console.log('✅ PASS 2: 1-Second Recall Gate, WPM Speedometer, Reverse Translation, Sunday Buffer Domino Protection & AI 3-Stage Prompts verified.');
+
+// =========================================================================
+// 3. Full 26-Subtab DOM Render & Zero-Undefined/NaN Leak Audit
+// =========================================================================
+const skTabs = ['ferriss12', 'statefirst', 'forward', 'aha', 'skeleton50', 'reflex', 'verbs20', 'workbench', 'mille9s', 'sandbox', 'chunks', 'speed60'];
+for (const tab of skTabs) {
+  fe.openSkTab(tab);
+  const html = els.get('skeleton-view-root')?.innerHTML || '';
+  assert.ok(html.length > 300, `Skeleton sub-tab "${tab}" failed to render content`);
+  assert.ok(!html.includes('undefined') && !html.includes('NaN'), `Skeleton sub-tab "${tab}" leaked undefined/NaN into DOM`);
+}
+
+const readModes = ['parallel', 'micro', 'news', 'soak'];
+for (const mode of readModes) {
+  fe.openReadingMode(mode);
+  const html = els.get('reading-view-root')?.innerHTML || '';
+  assert.ok(html.length > 300, `Reading mode "${mode}" failed to render content`);
+  assert.ok(!html.includes('undefined') && !html.includes('NaN'), `Reading mode "${mode}" leaked undefined/NaN into DOM`);
+}
+
+const drillTabs = ['loop', 'revtrans', 'drill'];
+for (const tab of drillTabs) {
+  fe.openDrillTab(tab);
+  const html = els.get('output-drill-view-root')?.innerHTML || '';
+  assert.ok(html.length > 300, `Output/Drill tab "${tab}" failed to render content`);
+  assert.ok(!html.includes('undefined') && !html.includes('NaN'), `Output/Drill tab "${tab}" leaked undefined/NaN into DOM`);
+}
+
+const ultraTabs = ['roadmap13w', 'planner', 'timer', 'srs', 'feynman', 'ai-prompt', 'audit'];
+for (const tab of ultraTabs) {
+  fe.openUltraTab(tab);
+  const html = els.get('ultralearning-view-root')?.innerHTML || '';
+  assert.ok(html.length > 300, `Ultralearning tab "${tab}" failed to render content`);
+  assert.ok(!html.includes('undefined') && !html.includes('NaN'), `Ultralearning tab "${tab}" leaked undefined/NaN into DOM`);
+}
+
+console.log('✅ PASS 3: All 26 interactive sub-tabs across Skeleton, Reading, Output/Drill & Ultralearning render cleanly with 0 undefined/NaN leaks.');
+
+// =========================================================================
+// 4. Cross-Subsystem Integration Audit (Indo Quest + Sentence-First 30->300)
+// =========================================================================
+const questViewSrc = read('quest/view.mjs');
+assert.ok(questViewSrc.includes('quest-closed-book-input') && questViewSrc.includes('verify-closed-book'), 'Indo Quest must enforce active closed-book recall verification');
+assert.ok(questViewSrc.includes('Tim Ferriss 12 句碰撞假人解剖'), 'Indo Quest library must include Tim Ferriss 12-sentence reference');
+assert.ok(questViewSrc.includes('九大來源超速習得 × 跨站遙測聯動'), 'Indo Quest practice hub must link Nine-Source accelerators');
+
+const sfUiSrc = read('sentences/ui-app.mjs');
+assert.ok(sfUiSrc.includes('toggle-sh-overlap') && sfUiSrc.includes('重疊練習 Overlapping'), 'Sentence-First Mode F must include Kazuma Overlapping sync mode');
+assert.ok(sfUiSrc.includes('toggle-p3s-loop') && sfUiSrc.includes('3 秒問答流'), 'Sentence-First Mode E/F must include 3-Second Pause Q&A commute loop');
+assert.ok(sfUiSrc.includes('SentenceFirst:FreeCompose'), 'Sentence-First Mode G must sync free-compose traps to shared telemetry store');
+
+console.log('✅ PASS 4: Indo Quest & Sentence-First 30->300 cross-subsystem Nine-Source integrations verified.');
 console.log('\n🎉 ALL NINE-SOURCE CROSS-DOMAIN SYNTHESIS TESTS PASSED!');
